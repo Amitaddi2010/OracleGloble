@@ -1,0 +1,137 @@
+{
+  "sourceTitle": "The Big Astrology Book of Research",
+  "author": "Renay Oshop",
+  "license": "CC0-1.0 (Public Domain)",
+  "repoUrl": "https://github.com/renayo/big_astrology_book",
+  "caveat": "These summaries reflect independent, open-data exploratory projects (not peer-reviewed consensus). Null results are highlighted to explain why Oracle Globe treats astrology strictly as fantasy entertainment rather than prediction.",
+  "projects": [
+    {
+      "id": "03",
+      "title": "Lunar Effects on Biological Events",
+      "category": "null",
+      "verdict": "Null",
+      "sample": "NYC daily ED visits",
+      "finding": "Definitively null; lunar phase showed no meaningful effect on births or biological visit counts."
+    },
+    {
+      "id": "05",
+      "title": "Mercury Retrograde — Real or Bias?",
+      "category": "null",
+      "verdict": "Null",
+      "sample": "Retrograde cycle analysis",
+      "finding": "Apparent effects collapsed as a calendar and observation artifact."
+    },
+    {
+      "id": "08",
+      "title": "Tropical vs. Sidereal Zodiac",
+      "category": "null",
+      "verdict": "Null",
+      "sample": "N = 86 celebrities",
+      "finding": "Sun sign alone performed worse than random chance in both Tropical and Sidereal zodiacs."
+    },
+    {
+      "id": "11",
+      "title": "Longitudinal Health & Longevity",
+      "category": "null",
+      "verdict": "Null",
+      "sample": "N = 936 celebrity records",
+      "finding": "Sun sign (p = 0.964) and Saturn placement (p = 0.71) showed no link to lifespan."
+    },
+    {
+      "id": "12",
+      "title": "Market Volatility & GARCH-X",
+      "category": "null",
+      "verdict": "Null",
+      "sample": "VIX index, 1990–2024",
+      "finding": "Adding planetary inputs worsened volatility forecasts compared to baseline models."
+    },
+    {
+      "id": "13",
+      "title": "Circular Statistics & Personality",
+      "category": "null",
+      "verdict": "Null",
+      "sample": "N = 211 celebrities",
+      "finding": "No significant zodiac clustering appeared by profession."
+    },
+    {
+      "id": "16",
+      "title": "Creativity, Genius & Astrology",
+      "category": "null",
+      "verdict": "Null",
+      "sample": "N = 758 creatives (7 fields)",
+      "finding": "Powered null result; traditional creative-planet placements did not elevate above chance."
+    },
+    {
+      "id": "21",
+      "title": "Eclipse Cycles & Seattle 911 Calls",
+      "category": "null",
+      "verdict": "Null",
+      "sample": "1.4M calls (2013–2026)",
+      "finding": "No elevation in emergency calls occurred on eclipse days."
+    },
+    {
+      "id": "24",
+      "title": "Electional Astrology & IPO Returns",
+      "category": "null",
+      "verdict": "Null",
+      "sample": "~10,000 IPOs",
+      "finding": "All tested electional timing rules showed less than 0.2% return difference."
+    },
+    {
+      "id": "26",
+      "title": "Compatibility & Relationship Survival",
+      "category": "null",
+      "verdict": "Null",
+      "sample": "N = 2,722 couples",
+      "finding": "Aggregate compatibility correlated near zero (r = 0.009); survival curves overlapped completely."
+    },
+    {
+      "id": "30",
+      "title": "Chinese Zodiac & Big Five Personality",
+      "category": "confounded",
+      "verdict": "Confounded",
+      "sample": "N = 19,632 Big Five",
+      "finding": "Tiny effect (eta² ≈ 0.002) explained by birth-year generational cohorts rather than animal signs."
+    },
+    {
+      "id": "32",
+      "title": "Historical Prediction Track Record",
+      "category": "null",
+      "verdict": "Null",
+      "sample": "N = 39 predictions (1555–2022)",
+      "finding": "56.4% hit rate (p = 0.26) — statistically indistinguishable from coin flips."
+    },
+    {
+      "id": "35",
+      "title": "Unsupervised Vocational Clustering",
+      "category": "null",
+      "verdict": "Null",
+      "sample": "N = 766 professionals",
+      "finding": "Six ML clustering algorithms returned Adjusted Rand Index near zero."
+    },
+    {
+      "id": "36",
+      "title": "Synastry Harmonics & Generational Confound",
+      "category": "confounded",
+      "verdict": "Confounded",
+      "sample": "~4,000 couples, 700+ features",
+      "finding": "Outer-planet machine-learning lift traced back to shared birth-cohort artifacts."
+    },
+    {
+      "id": "17",
+      "title": "Planetary Alignment & Historical Events",
+      "category": "exploratory",
+      "verdict": "Exploratory",
+      "sample": "N = 498 events (1666–2023)",
+      "finding": "Reported elevated continuous cosine clustering; requires independent replication before drawing claims."
+    },
+    {
+      "id": "18",
+      "title": "Solar House System (Surya Lagna)",
+      "category": "exploratory",
+      "verdict": "Exploratory",
+      "sample": "N = 86 celebrities",
+      "finding": "Small-sample exploratory lift over Sun-sign baseline without requiring birth times; unverified outside sample."
+    }
+  ]
+}

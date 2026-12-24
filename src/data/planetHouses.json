@@ -1,0 +1,530 @@
+{
+ "source": {
+  "title": "Brihat Jataka of Varahamihira, chapter XX (planets in the houses)",
+  "translator": "N. Chidambaram Iyer",
+  "year": 1885,
+  "licence": "Public Domain Mark",
+  "url": "https://wellcomecollection.org/works/afmgm695"
+ },
+ "note": "classical = short paraphrase of the translation, kept only where constructive. reflection = written for this app, not a translation. Read from OCR text; needs review by an astrologer.",
+ "planets": {
+  "sun": [
+   {
+    "house": 1,
+    "verse": "1",
+    "classical": null,
+    "reflection": "Notice where you want to lead, and lead gently. Confidence grows when you listen too."
+   },
+   {
+    "house": 2,
+    "verse": "1",
+    "classical": null,
+    "reflection": "Let your words and money reflect what you truly value."
+   },
+   {
+    "house": 3,
+    "verse": "2",
+    "classical": "intelligent and powerful",
+    "reflection": "Your courage is an asset. Put it behind one useful effort."
+   },
+   {
+    "house": 4,
+    "verse": "2",
+    "classical": null,
+    "reflection": "Give home the warmth you give your ambitions."
+   },
+   {
+    "house": 5,
+    "verse": "2",
+    "classical": null,
+    "reflection": "Create for the joy of it, not only to be seen."
+   },
+   {
+    "house": 6,
+    "verse": "2",
+    "classical": null,
+    "reflection": "Daily service builds quiet confidence. Choose one habit you can keep."
+   },
+   {
+    "house": 7,
+    "verse": "3",
+    "classical": null,
+    "reflection": "In partnership, share the spotlight and ask what the other person needs."
+   },
+   {
+    "house": 8,
+    "verse": "3",
+    "classical": null,
+    "reflection": "Change can reveal strength. Let one old expectation go."
+   },
+   {
+    "house": 9,
+    "verse": "3",
+    "classical": "comfort and prosperity",
+    "reflection": "Stay curious about what gives life meaning, and learn from a teacher."
+   },
+   {
+    "house": 10,
+    "verse": "3",
+    "classical": "comfortable and powerful",
+    "reflection": "Take responsibility for work you can be proud of."
+   },
+   {
+    "house": 11,
+    "verse": "3",
+    "classical": "very prosperous",
+    "reflection": "Use your gains and your circle to lift someone else."
+   },
+   {
+    "house": 12,
+    "verse": "3",
+    "classical": null,
+    "reflection": "Rest and quiet giving refill you. Time alone is not wasted."
+   }
+  ],
+  "moon": [
+   {
+    "house": 1,
+    "verse": "4",
+    "classical": null,
+    "reflection": "Your feelings show easily. Check in with yourself before you answer others."
+   },
+   {
+    "house": 2,
+    "verse": "4",
+    "classical": "a large family",
+    "reflection": "Comfort often comes from shared meals and kind talk."
+   },
+   {
+    "house": 3,
+    "verse": "4",
+    "classical": null,
+    "reflection": "Be gentle in how you use your energy, with people and animals alike."
+   },
+   {
+    "house": 4,
+    "verse": "4",
+    "classical": "happiness, relatives, homes and learning",
+    "reflection": "Home can be your place of calm. Care for it."
+   },
+   {
+    "house": 5,
+    "verse": "4",
+    "classical": "intelligence and children",
+    "reflection": "Let imagination and play have a regular place in your week."
+   },
+   {
+    "house": 6,
+    "verse": "4",
+    "classical": null,
+    "reflection": "Pace yourself. Regular sleep and food help more than pushing."
+   },
+   {
+    "house": 7,
+    "verse": "4",
+    "classical": null,
+    "reflection": "Celebrate another person’s good news; it softens comparison."
+   },
+   {
+    "house": 8,
+    "verse": "4",
+    "classical": null,
+    "reflection": "Moods move. A steady routine gives you somewhere to stand."
+   },
+   {
+    "house": 9,
+    "verse": "4",
+    "classical": "being liked, with family and means",
+    "reflection": "Your warmth draws people. Offer it freely."
+   },
+   {
+    "house": 10,
+    "verse": "4",
+    "classical": "success, virtue, intelligence and courage",
+    "reflection": "Care for people through your work."
+   },
+   {
+    "house": 11,
+    "verse": "4",
+    "classical": "recognition and gains",
+    "reflection": "Friendships and hopes feed you. Stay in touch."
+   },
+   {
+    "house": 12,
+    "verse": "4",
+    "classical": null,
+    "reflection": "Make room for quiet, reflection and kindness to yourself."
+   }
+  ],
+  "mars": [
+   {
+    "house": 1,
+    "verse": "6",
+    "classical": null,
+    "reflection": "You have energy to spend. Movement and a pause before reacting help."
+   },
+   {
+    "house": 2,
+    "verse": "6",
+    "classical": null,
+    "reflection": "Slow down over food and words; both benefit from care."
+   },
+   {
+    "house": 3,
+    "verse": "6",
+    "classical": "intelligent and powerful",
+    "reflection": "Courage suits you. Take the first step on something useful."
+   },
+   {
+    "house": 4,
+    "verse": "6",
+    "classical": null,
+    "reflection": "Bring patience home. Solve one small household friction."
+   },
+   {
+    "house": 5,
+    "verse": "6",
+    "classical": null,
+    "reflection": "Turn drive into a sport, craft or project."
+   },
+   {
+    "house": 6,
+    "verse": "6",
+    "classical": null,
+    "reflection": "You can clear obstacles. Ask for help before strain builds."
+   },
+   {
+    "house": 7,
+    "verse": "6",
+    "classical": null,
+    "reflection": "Say what you need calmly, then listen fully."
+   },
+   {
+    "house": 8,
+    "verse": "6",
+    "classical": null,
+    "reflection": "Put intensity into careful research or honest reflection."
+   },
+   {
+    "house": 9,
+    "verse": "6",
+    "classical": null,
+    "reflection": "Hold your beliefs with openness to other views."
+   },
+   {
+    "house": 10,
+    "verse": "6",
+    "classical": "comfortable and powerful",
+    "reflection": "Direct your effort toward one clear goal."
+   },
+   {
+    "house": 11,
+    "verse": "6",
+    "classical": "very prosperous",
+    "reflection": "Team efforts gain from your push. Share the credit."
+   },
+   {
+    "house": 12,
+    "verse": "6",
+    "classical": null,
+    "reflection": "Release tension through exercise and rest before it piles up."
+   }
+  ],
+  "mercury": [
+   {
+    "house": 1,
+    "verse": "6",
+    "classical": "learned",
+    "reflection": "Curiosity is part of how you meet the world. Keep asking."
+   },
+   {
+    "house": 2,
+    "verse": "6",
+    "classical": "prosperous",
+    "reflection": "Clear words and simple records serve you well."
+   },
+   {
+    "house": 3,
+    "verse": "6",
+    "classical": null,
+    "reflection": "Use a quick mind kindly. Think once before sending."
+   },
+   {
+    "house": 4,
+    "verse": "6",
+    "classical": "learned",
+    "reflection": "Read, study or talk things over at home."
+   },
+   {
+    "house": 5,
+    "verse": "6",
+    "classical": "an adviser to a ruler",
+    "reflection": "Your ideas can guide others. Share one."
+   },
+   {
+    "house": 6,
+    "verse": "6",
+    "classical": "without enemies",
+    "reflection": "Good communication can settle small problems early."
+   },
+   {
+    "house": 7,
+    "verse": "6",
+    "classical": "knowledge of the law",
+    "reflection": "Clear agreements make relationships easier."
+   },
+   {
+    "house": 8,
+    "verse": "6",
+    "classical": "known for virtue",
+    "reflection": "Look beneath the surface, then speak honestly."
+   },
+   {
+    "house": 9,
+    "verse": "6",
+    "classical": "comfort and prosperity",
+    "reflection": "Learn something that widens your view."
+   },
+   {
+    "house": 10,
+    "verse": "6",
+    "classical": "comfortable and capable",
+    "reflection": "Your way with words can help your work."
+   },
+   {
+    "house": 11,
+    "verse": "6",
+    "classical": "very prosperous",
+    "reflection": "Exchange ideas with friends who make you think."
+   },
+   {
+    "house": 12,
+    "verse": "6",
+    "classical": null,
+    "reflection": "Write things down to quiet a busy mind."
+   }
+  ],
+  "venus": [
+   {
+    "house": 1,
+    "verse": "8",
+    "classical": "comfortable",
+    "reflection": "Let kindness and good taste show in how you greet people."
+   },
+   {
+    "house": 2,
+    "verse": "8",
+    "classical": "good speech",
+    "reflection": "Sweet words and fair spending keep life pleasant."
+   },
+   {
+    "house": 3,
+    "verse": "8",
+    "classical": null,
+    "reflection": "Be generous with small compliments and your time."
+   },
+   {
+    "house": 4,
+    "verse": "8",
+    "classical": "comfortable",
+    "reflection": "Add one beautiful or comforting thing to your space."
+   },
+   {
+    "house": 5,
+    "verse": "8",
+    "classical": "comfort",
+    "reflection": "Music, art and play are good for you."
+   },
+   {
+    "house": 6,
+    "verse": "8",
+    "classical": "without enemies",
+    "reflection": "Harmony at work starts with small courtesies."
+   },
+   {
+    "house": 7,
+    "verse": "8",
+    "classical": null,
+    "reflection": "Disagreements can bring you closer when you stay respectful."
+   },
+   {
+    "house": 8,
+    "verse": "8",
+    "classical": null,
+    "reflection": "Trust grows through honesty about what you feel."
+   },
+   {
+    "house": 9,
+    "verse": "8",
+    "classical": "devoted",
+    "reflection": "Gratitude and devotion can give your days meaning."
+   },
+   {
+    "house": 10,
+    "verse": "8",
+    "classical": "prosperous",
+    "reflection": "Bring grace and fairness to your responsibilities."
+   },
+   {
+    "house": 11,
+    "verse": "8",
+    "classical": "full of gains",
+    "reflection": "Enjoy your friends and include someone new."
+   },
+   {
+    "house": 12,
+    "verse": "8",
+    "classical": null,
+    "reflection": "Quiet pleasures restore you. Choose ones that leave you well."
+   }
+  ],
+  "jupiter": [
+   {
+    "house": 1,
+    "verse": "7",
+    "classical": "learned",
+    "reflection": "Let learning and generosity shape how you show up."
+   },
+   {
+    "house": 2,
+    "verse": "7",
+    "classical": "good speech",
+    "reflection": "Your words can encourage. Use them for that."
+   },
+   {
+    "house": 3,
+    "verse": "7",
+    "classical": null,
+    "reflection": "Practise open-handedness with time, praise or knowledge."
+   },
+   {
+    "house": 4,
+    "verse": "7",
+    "classical": "a life of comfort",
+    "reflection": "Make home a place where others feel welcome."
+   },
+   {
+    "house": 5,
+    "verse": "7",
+    "classical": "intelligent",
+    "reflection": "Teach, create or mentor something small."
+   },
+   {
+    "house": 6,
+    "verse": "7",
+    "classical": "without enemies",
+    "reflection": "Patience and fairness help daily work run smoothly."
+   },
+   {
+    "house": 7,
+    "verse": "7",
+    "classical": "qualities beyond one’s father’s",
+    "reflection": "Partnerships can help you grow. Choose them with care."
+   },
+   {
+    "house": 8,
+    "verse": "7",
+    "classical": null,
+    "reflection": "Meet change with your values in view."
+   },
+   {
+    "house": 9,
+    "verse": "7",
+    "classical": "devoted",
+    "reflection": "Study and reflection may feel especially rewarding."
+   },
+   {
+    "house": 10,
+    "verse": "7",
+    "classical": "prosperous",
+    "reflection": "Let your work serve a purpose larger than yourself."
+   },
+   {
+    "house": 11,
+    "verse": "7",
+    "classical": "full of gains",
+    "reflection": "Support often flows both ways. Give as well as receive."
+   },
+   {
+    "house": 12,
+    "verse": "7",
+    "classical": null,
+    "reflection": "Give quietly, and keep time for rest."
+   }
+  ],
+  "saturn": [
+   {
+    "house": 1,
+    "verse": "9",
+    "classical": null,
+    "reflection": "Go steadily. What you build slowly can last."
+   },
+   {
+    "house": 2,
+    "verse": "9",
+    "classical": null,
+    "reflection": "A simple budget and measured words bring ease."
+   },
+   {
+    "house": 3,
+    "verse": "9",
+    "classical": "intelligent and powerful",
+    "reflection": "Persistence is your courage. Keep at one thing."
+   },
+   {
+    "house": 4,
+    "verse": "9",
+    "classical": null,
+    "reflection": "Small, regular care strengthens home ties."
+   },
+   {
+    "house": 5,
+    "verse": "9",
+    "classical": null,
+    "reflection": "Make space for play; not everything must be useful."
+   },
+   {
+    "house": 6,
+    "verse": "9",
+    "classical": null,
+    "reflection": "Discipline helps you work through problems, one at a time."
+   },
+   {
+    "house": 7,
+    "verse": "9",
+    "classical": null,
+    "reflection": "Commitment grows through reliability and patience."
+   },
+   {
+    "house": 8,
+    "verse": "9",
+    "classical": null,
+    "reflection": "Endings and changes take time. Be patient with yourself."
+   },
+   {
+    "house": 9,
+    "verse": "9",
+    "classical": "comfort and prosperity",
+    "reflection": "Test ideas through practice and lasting study."
+   },
+   {
+    "house": 10,
+    "verse": "9",
+    "classical": "comfortable and powerful",
+    "reflection": "Responsibility can become quiet strength."
+   },
+   {
+    "house": 11,
+    "verse": "9",
+    "classical": "very prosperous",
+    "reflection": "Long friendships and long plans reward you."
+   },
+   {
+    "house": 12,
+    "verse": "9",
+    "classical": null,
+    "reflection": "Solitude can be useful; stay in touch with someone you trust."
+   }
+  ]
+ }
+}

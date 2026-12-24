@@ -1,0 +1,99 @@
+{
+  "safetyNote": "Exercise safety note: Move gently within a comfortable, pain-free range and breathe steadily. Modify or skip any posture—especially forward folds, backbends, or planks—if you are pregnant, recovering from injury, or managing joint, back, neck, or blood-pressure concerns. This sequence is general cultural movement inspiration, not medical advice.",
+  "suryaNamaskarBase": [
+    "Pranamasana (Prayer posture) — Stand tall, palms together at the chest, one calm exhale.",
+    "Hasta Uttanasana (Raised arms) — Inhale and lift arms softly overhead without straining the lower back.",
+    "Uttanasana (Standing fold) — Exhale and hinge at the hips with bent knees as needed.",
+    "Ashwa Sanchalanasana (Low lunge) — Inhale, step one foot back, lower the knee gently for stability.",
+    "Phalakasana (Plank or knees-down plank) — Hold one steady breath, keeping shoulders soft.",
+    "Ashtanga Namaskara (Eight-limbed bow or child's pose) — Exhale and lower gently with control.",
+    "Bhujangasana (Low cobra) — Inhale, lift only the chest lightly while keeping elbows bent.",
+    "Adho Mukha Svanasana (Downward dog or tabletop) — Exhale, lengthen the spine and soften the jaw."
+  ],
+  "weekdays": [
+    {
+      "weekdayIndex": 0,
+      "dayName": "Sunday",
+      "planetaryRuler": "Sun (Surya)",
+      "colorName": "Ochre Saffron",
+      "colorHex": "#b57622",
+      "colorNote": "Traditional solar warmth, softened into an atlas-parchment ochre.",
+      "meditationTitle": "Horizon Light Breathing",
+      "meditationMinutes": 4,
+      "meditationPrompt": "Sit by natural daylight or a quiet lamp. Inhale for 4 counts imagining steady morning warmth across the brow; exhale for 6 counts releasing hurry.",
+      "suryaFocus": "Perform 2 slow, unhurried half-rounds facing natural light."
+    },
+    {
+      "weekdayIndex": 1,
+      "dayName": "Monday",
+      "planetaryRuler": "Moon (Chandra)",
+      "colorName": "Silvered Parchment",
+      "colorHex": "#6a748c",
+      "colorNote": "Muted slate-pearl echoing nocturnal lunar reflection.",
+      "meditationTitle": "Tidal Pause",
+      "meditationMinutes": 5,
+      "meditationPrompt": "Place one hand over the sternum. Notice the natural rise and pause of each breath without trying to steer it—simply count seven complete waves.",
+      "suryaFocus": "Linger an extra calm breath in low lunge and child's pose to keep the pace fluid."
+    },
+    {
+      "weekdayIndex": 2,
+      "dayName": "Tuesday",
+      "planetaryRuler": "Mars (Mangala)",
+      "colorName": "Vermilion Clay",
+      "colorHex": "#a8361f",
+      "colorNote": "Terracotta vermilion—echoing the atlas rubric ink.",
+      "meditationTitle": "Boxed Steadiness",
+      "meditationMinutes": 4,
+      "meditationPrompt": "Breathe in for 4 counts, rest gently for 4, exhale for 4, rest for 4. Repeat six times to convert restlessness into clear poise.",
+      "suryaFocus": "Pause softly in tabletop or plank for one steady breath, keeping the jaw unclenched."
+    },
+    {
+      "weekdayIndex": 3,
+      "dayName": "Wednesday",
+      "planetaryRuler": "Mercury (Budha)",
+      "colorName": "Verdigris Sage",
+      "colorHex": "#3e6451",
+      "colorNote": "Restrained mineral green drawn from historic copperplate maps.",
+      "meditationTitle": "Quiet Ledger Listening",
+      "meditationMinutes": 4,
+      "meditationPrompt": "Close your eyes and name five quiet sounds around you without judging them, then return attention to the cool air at the tip of the nose.",
+      "suryaFocus": "Coordinate each small transition cleanly with the start of your inhale or exhale."
+    },
+    {
+      "weekdayIndex": 4,
+      "dayName": "Thursday",
+      "planetaryRuler": "Jupiter (Brihaspati)",
+      "colorName": "Aged Brass Gold",
+      "colorHex": "#8a6d29",
+      "colorNote": "Antique armillary brass, muted for calm legibility.",
+      "meditationTitle": "Spacious Gratitude",
+      "meditationMinutes": 5,
+      "meditationPrompt": "Recall one small piece of craft, kindness, or curiosity that expanded your week. Let each exhale lengthen the space around the shoulders.",
+      "suryaFocus": "Keep the chest open in raised arms and low cobra while keeping the neck long."
+    },
+    {
+      "weekdayIndex": 5,
+      "dayName": "Friday",
+      "planetaryRuler": "Venus (Shukra)",
+      "colorName": "Madder Rose Ink",
+      "colorHex": "#8d4352",
+      "colorNote": "Subdued manuscript madder lake for warmth and grace.",
+      "meditationTitle": "Soft Gaze & Sympathy",
+      "meditationMinutes": 5,
+      "meditationPrompt": "Soften your gaze toward a quiet object across the room. Silently offer a plain wish of ease—first to yourself, then to one person you spoke with recently.",
+      "suryaFocus": "Move slowly enough that every transition feels continuous and unhurried."
+    },
+    {
+      "weekdayIndex": 6,
+      "dayName": "Saturday",
+      "planetaryRuler": "Saturn (Shani)",
+      "colorName": "Lapis Night",
+      "colorHex": "#24478f",
+      "colorNote": "Deep celestial lapis honoring structure, patience, and stillness.",
+      "meditationTitle": "Stone & Stillness",
+      "meditationMinutes": 6,
+      "meditationPrompt": "Feel the exact weight of feet on the floor and spine rising above them. Sit quietly through ten slow exhales, letting unfinished tasks wait until Monday.",
+      "suryaFocus": "Hold Prayer posture and Standing fold (knees bent) for three grounded breaths each."
+    }
+  ]
+}

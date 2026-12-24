@@ -1,0 +1,17 @@
+{
+  "name": "Oracle Globe — Six-Tradition Celestial Atlas",
+  "short_name": "Oracle Globe",
+  "description": "Compare symbolic themes across six traditions on a monochrome editorial 3D armillary globe. Fantasy entertainment only; birth data stays on device.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

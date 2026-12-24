@@ -1,0 +1,108 @@
+{
+  "disclaimer": "All affirmations, meal ideas, and kindness prompts are general reflective wellness inspiration — not medical, veterinary, financial, or psychological treatment advice.",
+  "animalSafetyNote": "Animal care note: Offer clean fresh water and species-safe food only (plain grains/seeds for birds, vet-safe food for pets/strays — never chocolate, onions, grapes, excess salt, or spicy cooked leftovers).",
+  "themeReframes": {
+    "career": {
+      "quietMotif": "When vocation or outward structure feels low-energy or heavy",
+      "positiveLens": "A slower outward cycle is an invitation to refine craftsmanship behind the scenes without rushing. Steady, unhurried work builds deeper roots than loud sprints.",
+      "mindsetTweak": "Progress is still progress when it is quiet. You are doing great work by showing up steadily.",
+      "encouragement": "Pause and acknowledge one ordinary task you already carried well this week."
+    },
+    "growth": {
+      "quietMotif": "When curiosity or momentum feels scattered or paused",
+      "positiveLens": "Pause periods are where lessons quietly settle. Your mind is consolidating what you already learned so your next step feels lighter and clearer.",
+      "mindsetTweak": "Not every day needs a breakthrough — gentle maintenance is how real growth endures.",
+      "encouragement": "You have already navigated harder chapters than today. Trust your quiet pacing."
+    },
+    "connection": {
+      "quietMotif": "When social energy feels thin or you feel misunderstood",
+      "positiveLens": "Lower connection scores remind you to prioritize quality over noise. One sincere check-in or kind listening ear carries more warmth than a crowded room.",
+      "mindsetTweak": "Solitude is not loneliness when you treat yourself with steady kindness.",
+      "encouragement": "Your presence matters quietly to people who rarely say it out loud."
+    },
+    "creativity": {
+      "quietMotif": "When inspiration feels dry or perfectionism stalls ideas",
+      "positiveLens": "A quiet creative season is soil resting between harvests. Low pressure frees you to sketch small, imperfect ideas purely for curiosity.",
+      "mindsetTweak": "Done and honest beats spotless and postponed. Small sparks count.",
+      "encouragement": "You are allowed to create simply to enjoy the act of making."
+    },
+    "calm": {
+      "quietMotif": "When life feels brisk, loud, or emotionally stretched",
+      "positiveLens": "Restlessness is simply care looking for a steady channel. Stepping back for three slow breaths lets you steer the day rather than be swept by it.",
+      "mindsetTweak": "Calm is a practice you return to — never a test you fail when busy.",
+      "encouragement": "You are doing great work just by choosing to pause and reset right now."
+    }
+  },
+  "weekdayCare": [
+    {
+      "weekdayIndex": 0,
+      "dayName": "Sunday",
+      "foodTip": "Warm golden bowl: oats or khichdi with seasonal fruit, turmeric-ginger herbal tea, and a glass of plain water in morning light.",
+      "helpOthers": "Send a brief, sincere thank-you message to someone who quietly helped you recently — with zero expectation of a reply.",
+      "animalCare": "Place a shallow bowl of clean, cool water on a shaded balcony, ledge, or garden corner for visiting birds.",
+      "mindsetTip": "Let Sunday be unmeasured. Resting well is part of doing great work.",
+      "meditationTip": "Sit by morning light for 4 slow breaths: inhale warmth, exhale unfinished to-do lists."
+    },
+    {
+      "weekdayIndex": 1,
+      "dayName": "Monday",
+      "foodTip": "Light, hydrating start: steamed rice or millet, cucumber-mint salad, curd or plant yogurt, and steady water between tasks.",
+      "helpOthers": "Hold space to listen for two extra minutes without interrupting someone speaking to you today.",
+      "animalCare": "Top up fresh drinking water for neighborhood birds or a pet, washing the bowl cleanly first.",
+      "mindsetTip": "You do not have to finish the whole week on Monday morning — pick one kind first step.",
+      "meditationTip": "Count seven natural waves of breath with one relaxed hand over your chest."
+    },
+    {
+      "weekdayIndex": 2,
+      "dayName": "Tuesday",
+      "foodTip": "Steady fuel: lentils or chickpeas with warm whole grains, leafy greens, roasted seeds, and citrus for brightness.",
+      "helpOthers": "Offer to share one small piece of practical help — carrying groceries, reviewing a draft, or clearing a shared table.",
+      "animalCare": "Offer plain unsalted seeds or grains in a clean bird tray; avoid bread or spiced snacks.",
+      "mindsetTip": "Restless energy is just courage looking for one clear, positive task. Channel it gently.",
+      "meditationTip": "Boxed steadiness: inhale 4, rest 4, exhale 4, rest 4 for six calm rounds."
+    },
+    {
+      "weekdayIndex": 3,
+      "dayName": "Wednesday",
+      "foodTip": "Fresh crisp plate: green vegetables, sprouted moong or edamame, herbs, and warm water with lemon.",
+      "helpOthers": "Leave an encouraging review or note for a small local maker, teacher, or colleague whose craft helped you.",
+      "animalCare": "Spend two quiet minutes checking your pet's or local strays' shade and clean water bowl.",
+      "mindsetTip": "Midweek pause: name three small things that already went quietly right since Monday.",
+      "meditationTip": "Eyes closed, gently notice five ordinary sounds around you without judging any of them."
+    },
+    {
+      "weekdayIndex": 4,
+      "dayName": "Thursday",
+      "foodTip": "Comforting nourishment: roasted sweet potato or dal soup, a handful of soaked almonds or walnuts, and chamomile tea.",
+      "helpOthers": "Share a book, recipe, or helpful link with a friend who is learning something new right now.",
+      "animalCare": "Keep a small dry food pouch or fresh water handy if you regularly pass friendly community dogs (only species-safe food).",
+      "mindsetTip": "Look at how far you have grown from last year — quiet growth is easy to overlook until you pause.",
+      "meditationTip": "Recall one small moment of kindness this week and breathe softly around your shoulders."
+    },
+    {
+      "weekdayIndex": 5,
+      "dayName": "Friday",
+      "foodTip": "Warm, colorful meal: fresh seasonal berries or pomegranate, light vegetable pulao, and an unhurried cup of herbal tea.",
+      "helpOthers": "Compliment someone specifically for their kindness, patience, or care — not just their output.",
+      "animalCare": "Brush, play gently with, or sit calmly beside a pet — or sweep a clean quiet spot for birds to perch.",
+      "mindsetTip": "Release perfectionism before the weekend arrives. What you completed this week is enough.",
+      "meditationTip": "Offer one silent wish of ease to yourself, then to one person you spoke with today."
+    },
+    {
+      "weekdayIndex": 6,
+      "dayName": "Saturday",
+      "foodTip": "Simple grounded supper: roasted root vegetables, black beans or sesame flatbread, and early evening hydration.",
+      "helpOthers": "Donate a small tidy item you no longer use, or check in kindly on an elder or neighbor.",
+      "animalCare": "Clean and refill any outdoor water dish thoroughly so visiting birds and stray animals have fresh cool water.",
+      "mindsetTip": "Discipline becomes joyful when it protects your rest. You are doing great work.",
+      "meditationTip": "Ten slow, grounded exhales feeling the steady support of the floor beneath your feet."
+    }
+  ],
+  "reframerResponses": [
+    "This feels heavy right now — yet heaviness passes like weather. Pick one gentle 5-minute action today, let the rest wait, and honor yourself for staying kind while carrying it.",
+    "Notice the effort behind your worry: you care deeply about doing well. Step back, take three slow exhales, and ask: 'What is one kind, workable step I can take right now?'",
+    "Even when today feels slow or uncertain, nothing about your worth shrinks. Quiet patience, clean water, warm food, and one small kindness reset more than overthinking ever can.",
+    "You are not behind — you are in a transitional chapter. Speak to yourself the exact way you would encourage a close friend carrying the same moment.",
+    "When a plan bends, it creates room for a simpler, kinder route. Release the urge to solve the entire month tonight; tend to this single hour steadily."
+  ]
+}

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oracle Globe prototype</title>
+<style>
+  :root { --ink:#161412; --muted:#6b645d; --line:#e4ded6; --paper:#fbf8f3; --card:#fff; --warm:#8a5a18; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font:16px/1.5 Inter,system-ui,sans-serif; color:var(--ink); background:var(--paper); }
+  button, input { font:inherit; color:inherit; }
+  button { cursor:pointer; }
+  button:focus-visible, input:focus-visible { outline:2px solid var(--warm); outline-offset:2px; }
+  .switch { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; padding:12px; border-bottom:1px solid var(--line); font-size:13px; }
+  .chip { border:1px solid var(--line); background:var(--card); border-radius:99px; padding:8px 16px; }
+  .chip[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .screen { display:none; max-width:460px; margin:0 auto; padding:24px 20px 96px; }
+  .screen.on { display:block; }
+  .hero { background:linear-gradient(150deg,#2f4136,#8a5a18 55%,#4d1915); color:#fff; border-radius:24px; padding:40px 24px; }
+  h1 { font-weight:300; font-size:40px; line-height:1.08; letter-spacing:-.02em; }
+  h2 { font-weight:400; font-size:24px; line-height:1.25; margin-bottom:8px; }
+  h3 { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  .hero p { margin:16px 0 24px; opacity:.9; }
+  .primary { display:block; width:100%; background:var(--ink); color:#fff; border:0; border-radius:99px; padding:14px; margin-top:16px; }
+  .hero .primary { background:#fff; color:var(--ink); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; margin-top:16px; }
+  .muted { color:var(--muted); font-size:14px; }
+  label { display:block; margin-top:14px; font-size:14px; color:var(--muted); }
+  input[type=text], input[type=date], input[type=time], input[type=email] { width:100%; border:1px solid var(--line); border-radius:12px; padding:12px; background:#fff; margin-top:4px; }
+  dl div { padding:12px 0; border-top:1px solid var(--line); }
+  dt { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--warm); }
+  .choice { display:block; width:100%; text-align:left; border:1px solid var(--line); background:#fff; border-radius:12px; padding:12px 14px; margin-top:8px; }
+  .choice[aria-pressed="true"] { border:2px solid var(--warm); padding:11px 13px; background:#fdf6ea; }
+  .stars { display:grid; grid-template-columns:repeat(10,1fr); gap:8px; margin-top:8px; }
+  .stars i { aspect-ratio:1; border-radius:50%; border:1px solid var(--line); }
+  .stars i.lit { background:var(--warm); border-color:var(--warm); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .tabs { position:fixed; bottom:0; left:0; right:0; display:none; justify-content:center; gap:4px; background:#fff; border-top:1px solid var(--line); padding:10px; }
+  .tabs.on { display:flex; }
+  .tabs button { border:0; background:none; padding:8px 18px; color:var(--muted); font-size:14px; }
+  .tabs button[aria-current="page"] { color:var(--ink); font-weight:600; }
+  .note { text-align:center; font-size:12px; color:var(--muted); margin-top:16px; }
+</style>
+</head>
+<body>
+<nav class="switch" aria-label="Prototype screens">
+  <button class="chip" data-go="landing" aria-pressed="true">1. Landing</button>
+  <button class="chip" data-go="start">2. Birth details</button>
+  <button class="chip" data-go="first">3. First reading and sign-up</button>
+  <button class="chip" data-go="today">4. Today</button>
+</nav>
+
+<main>
+  <section class="screen on" id="landing">
+    <div class="hero">
+      <h1>A fresh way to look at today.</h1>
+      <p>Your birth sky, explained in everyday words, with one good thing you can do with it.</p>
+      <button class="primary" data-go="start">See my reading</button>
+    </div>
+    <div class="card"><h3>Sample reading</h3><h2>A steady day for finishing things.</h2><p class="muted">Try this: send the one message you have been putting off.</p></div>
+    <div class="card"><h3>Our promises</h3><p class="muted">No frightening predictions. No paid remedies. Astrology here is for reflection, not fact or forecast.</p></div>
+  </section>
+
+  <section class="screen" id="start">
+    <h2>Three details, then your reading</h2>
+    <p class="muted">Your birth place sets the correct time zone, which changes the chart.</p>
+    <div class="card">
+      <label>Date of birth<input type="date" value="1994-05-18"></label>
+      <label>Place of birth<input type="text" placeholder="City, country"></label>
+      <label>Time of birth, if you know it<input type="time"></label>
+      <p class="muted" style="margin-top:8px">Without a time, we leave out the parts that depend on it.</p>
+      <button class="primary" data-go="first">Show my reading</button>
+    </div>
+  </section>
+
+  <section class="screen" id="first">
+    <h3>Your first reading (sample)</h3>
+    <h2>Slow and steady suits you today.</h2>
+    <p class="muted">You did not need an account to see this.</p>
+    <div class="card">
+      <h3>Save it and come back tomorrow</h3>
+      <label>Email<input type="email" placeholder="you@example.com"></label>
+      <p class="muted" style="margin-top:8px">We send a one-time code. No password.</p>
+      <button class="primary" data-go="today">Email me a code</button>
+      <p class="note">18+ only. Prototype: nothing is sent or stored.</p>
+    </div>
+  </section>
+
+  <section class="screen" id="today">
+    <p class="muted">Good morning. Sample day.</p>
+    <h2>A slower, steadier stretch for work.</h2>
+    <div class="card">
+      <dl>
+        <div style="border:0;padding-top:0"><dt>What it means</dt><dd>Progress may feel quiet today. It still counts.</dd></div>
+        <div><dt>Why it matters</dt><dd>Saturn, linked in astrology with patience, is prominent in your chart.</dd></div>
+        <div><dt>What you might notice</dt><dd>Something may ask for a second try. Your choices still shape the outcome.</dd></div>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>Pick one thing to do</h3>
+      <button class="choice" aria-pressed="false">Finish one small task (10 minutes)</button>
+      <button class="choice" aria-pressed="false">Ask someone you trust for advice</button>
+      <button class="choice" aria-pressed="false">Take a short walk outside</button>
+      <button class="primary" id="done" disabled style="opacity:.4">I did it</button>
+      <p class="note" id="done-msg" role="status"></p>
+    </div>
+    <div class="card">
+      <h3>Evening check-in</h3>
+      <p class="muted">How was your day?</p>
+      <div class="row" id="mood"><button class="chip">Heavy</button><button class="chip">Okay</button><button class="chip">Good</button></div>
+      <p class="note" id="mood-msg" role="status"></p>
+    </div>
+    <div class="card">
+      <h3>Your constellation</h3>
+      <p class="muted">A star for each day you act. Missed days cost nothing.</p>
+      <div class="stars" id="stars"></div>
+    </div>
+    <p class="note">That's enough for today. See you tomorrow.</p>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Main"><button aria-current="page">Today</button><button>Explore</button><button>Journey</button><button>Me</button></nav>
+
+<script>
+  const $ = (s) => [...document.querySelectorAll(s)];
+  function go(id) {
+    $('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
+    $('.switch button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.go === id));
+    document.querySelector('.tabs').classList.toggle('on', id === 'today');
+    window.scrollTo(0, 0);
+  }
+  $('[data-go]').forEach((b) => b.addEventListener('click', () => go(b.dataset.go)));
+
+  const stars = document.getElementById('stars');
+  const lit = [1, 2, 4, 5, 8, 9, 11, 12];
+  for (let i = 0; i < 30; i++) {
+    const s = document.createElement('i');
+    if (lit.includes(i)) s.className = 'lit';
+    stars.appendChild(s);
+  }
+
+  const done = document.getElementById('done');
+  $('.choice').forEach((c) => c.addEventListener('click', () => {
+    $('.choice').forEach((o) => o.setAttribute('aria-pressed', o === c));
+    done.disabled = false; done.style.opacity = 1;
+  }));
+  done.addEventListener('click', () => {
+    stars.children[13].className = 'lit';
+    done.disabled = true; done.style.opacity = .4;
+    document.getElementById('done-msg').textContent = 'Nicely done. One new star.';
+  });
+  $('#mood button').forEach((b) => b.addEventListener('click', () => {
+    $('#mood button').forEach((o) => o.setAttribute('aria-pressed', o === b));
+    document.getElementById('mood-msg').textContent = b.textContent === 'Heavy'
+      ? 'Thank you for saying so. Be gentle with yourself, and talk to someone if it stays heavy.'
+      : 'Noted. This helps us learn what works for you.';
+  }));
+</script>
+</body>
+</html>
