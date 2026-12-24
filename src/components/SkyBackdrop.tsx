@@ -9,6 +9,13 @@ const STARS = Array.from({ length: 90 }, (_, i) => ({
   delay: (i % 9) * 0.7,
 }));
 
+export const SkyHorizon: React.FC = () => (
+  <svg className="sky-horizon" aria-hidden="true" viewBox="0 0 1200 200" preserveAspectRatio="none">
+    <path className="far" d="M0 90C120 60 210 40 330 74S560 118 700 66s260-52 500 22v112H0Z" />
+    <path className="near" d="M0 130c160-34 300 12 460 2s250-58 410-30 200 44 330 18v80H0Z" />
+  </svg>
+);
+
 /** A sky in the colours of the reader's hour, with a dark horizon to stand on. */
 export const SkyBackdrop: React.FC<{ period?: SkyPeriod; horizon?: boolean }> = ({
   period = skyPeriod(new Date().getHours()),
@@ -20,11 +27,6 @@ export const SkyBackdrop: React.FC<{ period?: SkyPeriod; horizon?: boolean }> = 
         <i key={i} style={{ left: `${s.x}%`, top: `${s.y}%`, width: s.size, height: s.size, animationDelay: `${s.delay}s` }} />
       ))}
     </div>
-    {horizon && (
-      <svg className="sky-horizon" viewBox="0 0 1200 200" preserveAspectRatio="none">
-        <path className="far" d="M0 90C120 60 210 40 330 74S560 118 700 66s260-52 500 22v112H0Z" />
-        <path className="near" d="M0 130c160-34 300 12 460 2s250-58 410-30 200 44 330 18v80H0Z" />
-      </svg>
-    )}
+    {horizon && <SkyHorizon />}
   </div>
 );

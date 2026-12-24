@@ -1,17 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { daysInMonth } from '../engine/astroCalc';
 import type { BirthInput, RankedThemeResult, ThemeKey } from '../engine/types';
 import { AboutUs } from './AboutUs';
+import { DateFields } from './DateFields';
 import { OracleLogo } from './OracleLogo';
 import { SkyBackdrop } from './SkyBackdrop';
 import { SkyDial } from './SkyDial';
 import { TodayReadingCard } from './TodayReadingCard';
-import { YearInput } from './YearInput';
-
-const MONTHS = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
-];
 
 const MOMENTS = [
   { period: 'dawn', when: 'Morning', title: 'Read one kind thought', text: 'A short reflection from where the Moon is today, in plain words.' },
@@ -64,10 +58,6 @@ export const LandingPage: React.FC<LandingPageProps> = (props) => {
     return () => io.disconnect();
   }, []);
 
-  const days = daysInMonth(birthInput.year, birthInput.month);
-  const setDate = (year: number, month: number, day: number) =>
-    onChangeBirth({ ...birthInput, year, month, day: Math.min(day, daysInMonth(year, month)) });
-
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to today&apos;s reading</a>
@@ -107,28 +97,7 @@ export const LandingPage: React.FC<LandingPageProps> = (props) => {
                 <button type="button" className="solo-clear-btn" onClick={props.onLeaveSharedView}>Back to mine</button>
               </p>
             )}
-            <div className="date-fields" role="group" aria-label="Your birth date">
-              <select
-                aria-label="Birth day"
-                value={birthInput.day}
-                onChange={(e) => setDate(birthInput.year, birthInput.month, Number(e.target.value))}
-              >
-                {Array.from({ length: days }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
-              </select>
-              <select
-                aria-label="Birth month"
-                value={birthInput.month}
-                onChange={(e) => setDate(birthInput.year, Number(e.target.value), birthInput.day)}
-              >
-                {MONTHS.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
-              </select>
-              <YearInput
-                aria-label="Birth year"
-                inputMode="numeric"
-                value={birthInput.year}
-                onCommit={(year) => setDate(year, birthInput.month, birthInput.day)}
-              />
-            </div>
+            <DateFields value={birthInput} onChange={onChangeBirth} />
             <button type="button" className="sky-btn sky-btn-sun" onClick={props.onOpenApp}>{openLabel}</button>
             <p className="land-small">For reflection and enjoyment. No account needed.</p>
           </div>

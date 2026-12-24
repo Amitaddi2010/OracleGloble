@@ -262,3 +262,5 @@
 .auth-heading { font-family: var(--font-display); font-size: clamp(2.2rem, 8vw, 3rem); letter-spacing: 0; }
 .auth-submit { background: var(--sun) !important; border-color: var(--sun) !important; color: #1c1305 !important; }
 .auth-privacy-note { font-size: 13px; color: rgba(255, 255, 255, 0.8); }
+
+.gift-wait { min-height: 100svh; background: #060a19; }

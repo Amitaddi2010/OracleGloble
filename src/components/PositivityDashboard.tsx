@@ -56,6 +56,7 @@ interface PositivityDashboardProps {
   tab: DashTab;
   onChangeTab: (tab: DashTab) => void;
   user: UserProfile | null; // null = Guest session
+  onOpenStudio?: () => void;
   guestHabits: DailyHabitState;
   onToggleGuestHabit: (key: keyof DailyHabitState) => void;
   onToggleUserHabit: (key: keyof DailyHabitState) => void;
@@ -131,6 +132,7 @@ export const PositivityDashboard: React.FC<PositivityDashboardProps> = ({
   globeNode,
   tab,
   onChangeTab,
+  onOpenStudio,
 }) => {
   const [thought, setThought] = useState('');
   const [lastReframe, setLastReframe] = useState<string | null>(null);
@@ -254,6 +256,9 @@ export const PositivityDashboard: React.FC<PositivityDashboardProps> = ({
               <p>{reading.simpleMeaning}</p>
               <div className="app-hero-actions">
                 <button type="button" className="sky-btn sky-btn-sun" onClick={shareReading}>Share this thought</button>
+                {onOpenStudio && (
+                  <button type="button" className="sky-btn sky-btn-line" onClick={onOpenStudio}>Open my studio</button>
+                )}
                 <span role="status">{shareNote}</span>
               </div>
               <p className="app-for">

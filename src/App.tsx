@@ -26,6 +26,7 @@ import {
   type DailyHabitState,
   type UserProfile,
 } from './engine/auth';
+import { clearGift, giftRoleFor, giftSeen, markGiftSeen, type GiftRole } from './gift/access';
 import { rankThemes } from './engine/ranking';
 import type { Mood } from './engine/checkin';
 import { decodePlace, encodePlace } from './data/places';
@@ -36,11 +37,15 @@ const OracleGlobe3D = React.lazy(() =>
   import('./components/OracleGlobe3D').then((m) => ({ default: m.OracleGlobe3D })),
 );
 
+// Private to two accounts, so nobody else downloads them
+const GiftOpening = React.lazy(() => import('./gift/GiftOpening').then((m) => ({ default: m.GiftOpening })));
+const Studio = React.lazy(() => import('./gift/Studio').then((m) => ({ default: m.Studio })));
+
 const STORAGE_KEY = 'oracle-globe-local-v1';
 const DEFAULT_BIRTH: BirthInput = { year: 1994, month: 5, day: 18 };
 const WEIGHT_KEYS: TraditionKey[] = ['western', 'vedic', 'chinese', 'numerology', 'mayan', 'celtic'];
 
-type AppView = 'landing' | 'auth' | 'dashboard';
+type AppView = 'landing' | 'auth' | 'dashboard' | 'studio';
 
 function parseHashState(): {
   birth?: BirthInput;
@@ -304,6 +309,36 @@ export default function App() {
     };
   }, [hasExplicitHash, restoreOwnProfile]);
 
+  const [giftRole, setGiftRole] = useState<GiftRole | null>(null);
+  const [giftOpen, setGiftOpen] = useState(false);
+  const userId = currentUser?.id;
+  const userEmail = currentUser?.email;
+  useEffect(() => {
+    setGiftRole(null);
+    setGiftOpen(false);
+    if (!userId || !userEmail) return;
+    let cancelled = false;
+    void giftRoleFor(userEmail).then((role) => {
+      if (cancelled || !role) return;
+      setGiftRole(role);
+      setGiftOpen(!giftSeen(userId));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [userId, userEmail]);
+
+  const closeGift = useCallback(() => {
+    if (userId) markGiftSeen(userId);
+    setGiftOpen(false);
+  }, [userId]);
+
+  const openStudio = useCallback(() => {
+    closeGift();
+    setView('studio');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [closeGift]);
+
   const handleSaveCheckin = useCallback((dateKey: string, mood: Mood) => {
     if (!currentUser) return;
     const updated = setUserCheckin(currentUser.id, dateKey, mood);
@@ -319,8 +354,10 @@ export default function App() {
   const handleDeleteAccount = useCallback(async () => {
     if (!currentUser) return;
     const result = await deleteAccount();
-    if (result.ok) resetToAnonymous();
-    else setAccountNotice(result.error);
+    if (result.ok) {
+      clearGift(currentUser.id);
+      resetToAnonymous();
+    } else setAccountNotice(result.error);
   }, [currentUser, resetToAnonymous]);
 
   const handleToggleUserHabit = useCallback((key: keyof DailyHabitState) => {
@@ -383,8 +420,41 @@ export default function App() {
     );
   }
 
+  // Private gift: shown on its own, in place of the page
+  if (giftRole && giftOpen && (view === 'dashboard' || view === 'studio')) {
+    return (
+      <div className={`monopo-shell${reducedMotion ? ' reduced-motion' : ''}`}>
+        <Suspense fallback={<div className="gift-wait" />}>
+          <GiftOpening
+            birthInput={birthInput}
+            isPreview={giftRole === 'preview'}
+            reducedMotion={reducedMotion}
+            // A preview must not change the giver's own birth details
+            onBirth={giftRole === 'recipient' ? handleChangeBirth : undefined}
+            onOpenStudio={openStudio}
+            onClose={closeGift}
+          />
+        </Suspense>
+      </div>
+    );
+  }
+
+  if (view === 'studio' && giftRole && currentUser) {
+    return (
+      <div className={`monopo-shell${reducedMotion ? ' reduced-motion' : ''}`}>
+        <Suspense fallback={<div className="gift-wait" />}>
+          <Studio
+            userId={currentUser.id}
+            onReplay={() => setGiftOpen(true)}
+            onBack={() => openDashboard()}
+          />
+        </Suspense>
+      </div>
+    );
+  }
+
   // Route 2: Authenticated / Guest Positivity Dashboard
-  if (view === 'dashboard') {
+  if (view === 'dashboard' || view === 'studio') {
     return (
       <div className={`monopo-shell${reducedMotion ? ' reduced-motion' : ''}`}>
         {accountNotice && (
@@ -402,6 +472,7 @@ export default function App() {
             window.scrollTo({ top: 0, behavior: 'instant' });
           }}
           user={currentUser}
+          onOpenStudio={giftRole ? openStudio : undefined}
           guestHabits={guestHabits}
           onToggleGuestHabit={(k) => setGuestHabits((prev) => ({ ...prev, [k]: !prev[k] }))}
           onToggleUserHabit={handleToggleUserHabit}
