@@ -3423,3 +3423,4 @@ details[open] > .math-formula-summary::before {
 .place-credit { font-size: 11px; opacity: 0.65; }
 .place-credit a { color: inherit; }
 .auth-birth-grid .place-search { grid-column: 1 / -1; }
+.auth-privacy-note a, .footer-col a { color: inherit; text-decoration: underline; }

@@ -767,6 +767,9 @@ export default function App() {
               Calculations run in your browser. Guest data stays on your device; if you create an
             account, your birth details, progress and journal are saved online.
             </p>
+            <p>
+              <a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms of use</a>
+            </p>
           </div>
           <div className="footer-col">
             <div className="footer-heading">Typography &amp; System</div>

@@ -1,0 +1,35 @@
+// Writes every reading text to one spreadsheet file for an astrologer to review.
+// Usage: npm run export:review
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { ACTIONS, MOON_PLACES, STAR_TONES } from '../src/engine/dailyContent.ts';
+
+const rows = [['Set', 'Item', 'Field', 'Current text', 'OK? (yes/no)', 'Suggested change']];
+const add = (set, item, field, text) => rows.push([set, item, field, text, '', '']);
+
+MOON_PLACES.forEach((p, i) => {
+  const item = `Moon ${i + 1} from birth Moon sign`;
+  add('Daily: Moon position', item, 'About', p.about);
+  add('Daily: Moon position', item, 'Meaning', p.meaning);
+  p.headlines.forEach((h, n) => add('Daily: Moon position', item, `Headline ${n + 1}`, h));
+});
+STAR_TONES.forEach((s, i) => {
+  add('Daily: birth star', `Step ${i + 1} of 9`, 'What to expect', s.expect);
+  add('Daily: birth star', `Step ${i + 1} of 9`, 'Nudge', s.nudge);
+});
+for (const [habit, list] of Object.entries(ACTIONS)) {
+  list.forEach((text, i) => add('Daily: action', `${habit} ${i + 1}`, 'Action', text));
+}
+const houses = JSON.parse(readFileSync('src/data/planetHouses.json', 'utf8'));
+for (const [planet, list] of Object.entries(houses.planets)) {
+  for (const note of list) {
+    const item = `${planet} in house ${note.house}`;
+    add('House wheel', item, 'Gentle note (written for app)', note.reflection);
+    if (note.classical) add('House wheel', item, `Paraphrase of ch. XX st. ${note.verse}`, note.classical);
+  }
+}
+
+const csv = rows.map((r) => r.map((v) => `"${String(v).replaceAll('"', '""')}"`).join(',')).join('\r\n');
+mkdirSync('review', { recursive: true });
+// The leading mark lets Excel read the accents and apostrophes correctly
+writeFileSync('review/reading-text-review.csv', `\uFEFF${csv}\r\n`);
+console.log(`${rows.length - 1} lines written to review/reading-text-review.csv`);

@@ -295,6 +295,11 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
               Your birth details, progress and journal are saved online with Google Firebase. Other users
               cannot see them; the people who run this app can. Guest mode keeps everything on this device.
             </p>
+            <p className="auth-privacy-note">
+              Accounts are for ages 18 and over. By creating one you agree to the{' '}
+              <a href="/terms.html" target="_blank" rel="noreferrer">terms</a> and{' '}
+              <a href="/privacy.html" target="_blank" rel="noreferrer">privacy policy</a>.
+            </p>
           </div>
         </div>
       </main>
