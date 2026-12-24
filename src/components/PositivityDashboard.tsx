@@ -13,14 +13,17 @@ import type { BirthInput, MatchedTraditionResult, RankedThemeResult, ThemeKey, T
 import { BirthDateForm } from './BirthDateForm';
 import { birthTimeLabel } from '../engine/birthTime';
 import { CompareDates } from './CompareDates';
+import { computeDailyReading } from '../engine/dailyGuidance';
+import { MoonDisc } from './MoonDisc';
 import { OracleLogo } from './OracleLogo';
 import { PlanetaryAtlas } from './PlanetaryAtlas';
 import { PosterExport } from './PosterExport';
 import { ResearchEvidence } from './ResearchEvidence';
+import { SkyBackdrop } from './SkyBackdrop';
 import { SourceLedger } from './SourceLedger';
 import { ThemePanel } from './ThemePanel';
 import { TodayScreen } from './TodayScreen';
-import { YourSigns } from './Zodiac';
+import { YourSigns, ZodiacStrip } from './Zodiac';
 import type { Mood } from '../engine/checkin';
 import { TraditionWeightsBar } from './TraditionWeightsBar';
 
@@ -47,9 +50,11 @@ interface PositivityData {
 
 const POSITIVITY = positivityRaw as PositivityData;
 
-type DashTab = 'today' | 'atlas' | 'traditions' | 'research' | 'tools';
+export type DashTab = 'today' | 'atlas' | 'traditions' | 'research' | 'tools';
 
 interface PositivityDashboardProps {
+  tab: DashTab;
+  onChangeTab: (tab: DashTab) => void;
   user: UserProfile | null; // null = Guest session
   guestHabits: DailyHabitState;
   onToggleGuestHabit: (key: keyof DailyHabitState) => void;
@@ -78,6 +83,16 @@ interface PositivityDashboardProps {
   onViewLanding: () => void;
   globeNode: React.ReactNode;
 }
+
+const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+const TABS: Array<{ id: DashTab; label: string; title: string; icon: string }> = [
+  { id: 'today', label: 'Today', title: 'Today', icon: 'M3 18h18M7 18a5 5 0 0 1 10 0M12 4v4M4.5 9.5l2 2M19.5 9.5l-2 2' },
+  { id: 'atlas', label: 'Globe', title: 'Your globe', icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18' },
+  { id: 'traditions', label: 'Traditions', title: 'Six traditions', icon: 'M12 3l7.800 4.500v9L12 21l-7.800-4.500v-9ZM12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9' },
+  { id: 'research', label: 'Chart', title: 'Your house chart', icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM12 3v6M12 15v6M3 12h6M15 12h6' },
+  { id: 'tools', label: 'You', title: 'Your details', icon: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21c0-4 3.500-6 8-6s8 2 8 6' },
+];
 
 function getGreeting(): string {
   const hr = new Date().getHours();
@@ -114,8 +129,9 @@ export const PositivityDashboard: React.FC<PositivityDashboardProps> = ({
   onSignOut,
   onViewLanding,
   globeNode,
+  tab,
+  onChangeTab,
 }) => {
-  const [tab, setTab] = useState<DashTab>('today');
   const [thought, setThought] = useState('');
   const [lastReframe, setLastReframe] = useState<string | null>(null);
   const [selectedStarIdx, setSelectedStarIdx] = useState<number>(29);
@@ -124,7 +140,6 @@ export const PositivityDashboard: React.FC<PositivityDashboardProps> = ({
   const today = todayKey();
   // Always pin "Today & Positivity" checklist to the actual calendar day (never drifts when browsing other planets!)
   const realTodayWeekday = new Date().getDay();
-  const care = POSITIVITY.weekdayCare[realTodayWeekday] ?? POSITIVITY.weekdayCare[0];
   const todayPlanet = getPlanetByWeekday(realTodayWeekday);
   const topTheme = rankedThemes[0];
   const quietestTheme = rankedThemes[rankedThemes.length - 1];
@@ -193,113 +208,87 @@ export const PositivityDashboard: React.FC<PositivityDashboardProps> = ({
     setThought('');
   };
 
-  const displayName = user ? user.name : 'Guest Explorer';
+  const reading = useMemo(() => computeDailyReading(birthInput, rankedThemes), [birthInput, rankedThemes]);
+  const [shareNote, setShareNote] = useState('');
+  const shareReading = async () => {
+    const text = `${reading.headline} ${reading.simpleMeaning}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'Oracle Globe', text, url: window.location.origin });
+      } else {
+        await navigator.clipboard.writeText(`${text} ${window.location.origin}`);
+        setShareNote('Copied. Paste it anywhere.');
+      }
+    } catch (error) {
+      if ((error as { name?: string })?.name !== 'AbortError') setShareNote('Could not share from this browser.');
+    }
+  };
 
   return (
     <div className="dash-shell">
-      {/* Persistent sleek monochrome top bar */}
-      <header className="dash-topbar">
-        <div className="dash-topbar-inner">
-          <button type="button" className="brand-mark brand-btn-dark" onClick={onViewLanding}>
-            <OracleLogo size={20} showWordmark />
+      <section className={`app-hero${tab === 'today' ? '' : ' is-short'}`}>
+        <SkyBackdrop />
+        <header className="land-nav">
+          <button type="button" className="brand-mark brand-btn" onClick={onViewLanding} aria-label="Oracle Globe home">
+            <OracleLogo size={24} showWordmark />
           </button>
+          {user ? (
+            <button type="button" className="sky-btn sky-btn-line" onClick={onSignOut}>Sign out</button>
+          ) : (
+            <button type="button" className="sky-btn sky-btn-line" onClick={() => onOpenAuth('signup')}>Save my days</button>
+          )}
+        </header>
 
-          <div className="dash-topbar-actions">
-            <button type="button" className="text-link-clean" onClick={onToggleMotion}>
-              {reducedMotion ? 'Motion: Reduced' : 'Motion: On'}
-            </button>
-            <button type="button" className="text-link-clean" onClick={onViewLanding}>
-              Landing
-            </button>
-            {user ? (
-              <button type="button" className="ghost-pill ghost-pill-light dash-sm-pill" onClick={onSignOut}>
-                Sign out
-              </button>
-            ) : (
-              <button type="button" className="ghost-pill ghost-pill-light dash-sm-pill" onClick={() => onOpenAuth('signup')}>
-                Save profile
-              </button>
-            )}
+        {tab === 'today' ? (
+          <div className="app-hero-grid">
+            <div className="app-moon">
+              <MoonDisc phaseDeg={reading.moonPhaseDeg} label={`${reading.moonPhaseName} tonight`} />
+              <span>{reading.moonPhaseName}</span>
+            </div>
+            <div className="app-hero-words">
+              <p className="app-greeting">
+                {getGreeting()}{user ? `, ${user.name}` : ''}.{' '}
+                {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}
+              </p>
+              <h1>{reading.headline}</h1>
+              <p>{reading.simpleMeaning}</p>
+              <div className="app-hero-actions">
+                <button type="button" className="sky-btn sky-btn-sun" onClick={shareReading}>Share this thought</button>
+                <span role="status">{shareNote}</span>
+              </div>
+              <p className="app-for">
+                For a birth date of {birthInput.day} {MONTH_NAMES[birthInput.month - 1]} {birthInput.year}
+                {birthTimeLabel(birthInput) ? `, ${birthTimeLabel(birthInput)}` : ''}.{' '}
+                <button type="button" className="solo-clear-btn" onClick={() => onChangeTab('tools')}>Change</button>
+              </p>
+            </div>
           </div>
-        </div>
-      </header>
+        ) : (
+          <h1 className="app-title">{TABS.find((t) => t.id === tab)?.title}</h1>
+        )}
+      </section>
+
+      <nav className="app-tabs" aria-label="Sections">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            aria-current={tab === t.id ? 'page' : undefined}
+            onClick={() => onChangeTab(t.id)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={t.icon} /></svg>
+            {t.label}
+          </button>
+        ))}
+      </nav>
 
       <main className="dash-main">
-        {/* Compact monochrome welcome header */}
-        <section className="dash-hero">
-          <div className="container dash-hero-grid">
-            <div>
-              <span className="pill-tag pill-tag-dark">Fantasy Entertainment · Positive Reframing</span>
-              <h1 className="dash-greeting">
-                {getGreeting()}, {displayName}.
-              </h1>
-              <p className="dash-affirm">
-                {positiveReframe.encouragement} Today&apos;s strongest shared theme is{' '}
-                <strong>{topTheme.theme.label} ({topTheme.score})</strong>, guided by{' '}
-                <strong>{todayPlanet.name} ({todayPlanet.sanskrit})</strong>.
-              </p>
-              <YourSigns birthInput={birthInput} />
-              <p className="dash-birth-summary">
-                Birth chart: {birthInput.year}-{String(birthInput.month).padStart(2, '0')}-{String(birthInput.day).padStart(2, '0')}
-                {birthTimeLabel(birthInput) ? ` · ${birthTimeLabel(birthInput)}` : ''} ·{' '}
-                <button type="button" className="solo-clear-btn" onClick={() => setTab('tools')}>
-                  Edit date
-                </button>
-              </p>
-              {!user && (
-                <p className="dash-guest-note">
-                  Guest mode —{' '}
-                  <button type="button" className="solo-clear-btn" onClick={() => onOpenAuth('signup')}>
-                    create a free account
-                  </button>{' '}
-                  to save your 30-day constellation and private journal.
-                </p>
-              )}
-            </div>
-
-            <div className="dash-planet-badge">
-              <img src={todayPlanet.image} alt={`${todayPlanet.name} (${todayPlanet.sanskrit})`} className="dash-planet-img" />
-              <div className="dash-planet-info">
-                <span className="micro-label on-dark-label">{care.dayName} Ruler</span>
-                <strong>{todayPlanet.name}</strong>
-                <span>{todayPlanet.sanskrit}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Dashboard workspace tab strip */}
-          <div className="container">
-            <nav className="dash-tabs" aria-label="Dashboard sections">
-              {(
-                [
-                  ['today', 'Today & Positivity'],
-                  ['atlas', '3D Globe & Ranking'],
-                  ['traditions', 'Six Traditions & Planets'],
-                  ['research', 'Surya Lagna & Evidence'],
-                  ['tools', 'Compare & Export'],
-                ] as Array<[DashTab, string]>
-              ).map(([id, label]) => (
-                <button
-                  key={id}
-                  type="button"
-                  className={`dash-tab${tab === id ? ' is-active' : ''}`}
-                  aria-current={tab === id ? 'page' : undefined}
-                  onClick={() => setTab(id)}
-                >
-                  {label}
-                </button>
-              ))}
-            </nav>
-          </div>
-        </section>
-
         {/* Active Dashboard View */}
         {tab === 'today' && (
           <div className="band band-paper">
             <div className="container dash-today-stack">
               <TodayScreen
-                birthInput={birthInput}
-                rankedBlueprint={rankedThemes}
+                reading={reading}
                 habits={todayHabits}
                 onToggleHabit={toggleHabit}
                 checkins={user?.checkins}
@@ -313,8 +302,8 @@ export const PositivityDashboard: React.FC<PositivityDashboardProps> = ({
                       Your Constellation
                     </h2>
                     <p className="section-note">
-                      No broken-streak guilt. Every day you show up lights one quiet star —{' '}
-                      <strong>{starsLit} of 30 stars lit this cycle.</strong>
+                      Every day you do one thing lights a star. Missed days never take one away.{' '}
+                      <strong>{starsLit} of the last 30 days lit.</strong>
                     </p>
                   </div>
                 </div>
@@ -331,8 +320,8 @@ export const PositivityDashboard: React.FC<PositivityDashboardProps> = ({
                   ))}
                 </div>
                 <p className="constellation-readout" aria-live="polite">
-                  {selectedStar.label}{selectedStarIdx === 29 ? ' (Today)' : ''} —{' '}
-                  <strong>{selectedStar.count} of 5</strong> daily kindness actions completed.
+                  {selectedStarIdx === 29 ? 'Today' : selectedStar.label}:{' '}
+                  <strong>{selectedStar.count} of 5</strong> kinds of action done.
                 </p>
               </section>
 
@@ -342,7 +331,7 @@ export const PositivityDashboard: React.FC<PositivityDashboardProps> = ({
                   Reframer Journal
                 </h2>
                 <p className="section-note">
-                  Write any worry or heavy thought — translate it into a calm, encouraging next step.
+                  Write down a worry and get a calmer way to look at it.
                 </p>
 
                 <form className="reframer-form" onSubmit={handleReframeSubmit}>
@@ -481,6 +470,10 @@ export const PositivityDashboard: React.FC<PositivityDashboardProps> = ({
                 onClearLocal={onClearLocal}
                 onApplyPreset={onChangeBirth}
               />
+              <div className="signs-block">
+                <YourSigns birthInput={birthInput} />
+                <ZodiacStrip birthInput={birthInput} />
+              </div>
               <PosterExport
                 birthInput={birthInput}
                 rankedThemes={rankedThemes}
@@ -492,6 +485,11 @@ export const PositivityDashboard: React.FC<PositivityDashboardProps> = ({
                 primaryRanked={rankedThemes}
                 userWeights={userWeights}
               />
+              <p className="app-note">
+                <button type="button" className="ghost-pill ghost-pill-light" aria-pressed={reducedMotion} onClick={onToggleMotion}>
+                  {reducedMotion ? 'Motion is reduced' : 'Reduce motion'}
+                </button>
+              </p>
               {user && (
                 <div className="account-danger-row">
                   <div>
@@ -523,8 +521,8 @@ export const PositivityDashboard: React.FC<PositivityDashboardProps> = ({
 
       <footer className="site-footer">
         <div className="container footer-credit-bar" style={{ marginTop: 0, borderTop: 'none', paddingTop: 0 }}>
-          <span>Designed and developed by <strong>Amit Raj Saraswat</strong> · Created by <strong>Prachi Singh Shekhawat</strong></span>
-          <span>Oracle Globe · Fantasy Entertainment · Local-only privacy</span>
+          <span>Created by <strong>Prachi Singh Shekhawat</strong> · Designed and developed by <strong>Amit Raj Saraswat</strong></span>
+          <span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span>
         </div>
       </footer>
     </div>

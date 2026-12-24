@@ -1,23 +1,9 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
-import { AboutUs } from './components/AboutUs';
 import { AuthScreen } from './components/AuthScreen';
-import { BirthDateForm } from './components/BirthDateForm';
-import { CompareDates } from './components/CompareDates';
 import { GlobeErrorBoundary } from './components/GlobeErrorBoundary';
-import { IridescentBackdrop } from './components/IridescentBackdrop';
 import { OracleGlobe2D } from './components/OracleGlobe2D';
-import { OracleLogo } from './components/OracleLogo';
-import { PlanetaryAtlas } from './components/PlanetaryAtlas';
-import { PositivityDashboard } from './components/PositivityDashboard';
-import { PosterExport } from './components/PosterExport';
-import { ResearchEvidence } from './components/ResearchEvidence';
-import { ScrollIndicator } from './components/ScrollIndicator';
-import { SourceLedger } from './components/SourceLedger';
-import { ThemePanel } from './components/ThemePanel';
-import { TodayReadingCard } from './components/TodayReadingCard';
-import { YourSigns, ZodiacStrip } from './components/Zodiac';
-import { TraditionWeightsBar } from './components/TraditionWeightsBar';
-import { CLASSICAL_PLANETS, getPlanetByWeekday } from './data/planets';
+import { LandingPage } from './components/LandingPage';
+import { PositivityDashboard, type DashTab } from './components/PositivityDashboard';
 import {
   calculateAllTraditions,
   clampBirthInput,
@@ -42,7 +28,6 @@ import {
 } from './engine/auth';
 import { rankThemes } from './engine/ranking';
 import type { Mood } from './engine/checkin';
-import { birthTimeLabel } from './engine/birthTime';
 import { decodePlace, encodePlace } from './data/places';
 import type { BirthInput, ThemeKey, TraditionKey } from './engine/types';
 
@@ -54,7 +39,6 @@ const OracleGlobe3D = React.lazy(() =>
 const STORAGE_KEY = 'oracle-globe-local-v1';
 const DEFAULT_BIRTH: BirthInput = { year: 1994, month: 5, day: 18 };
 const WEIGHT_KEYS: TraditionKey[] = ['western', 'vedic', 'chinese', 'numerology', 'mayan', 'celtic'];
-const NAV_SECTIONS = ['ephemeris', 'ranking', 'traditions', 'ritual', 'about', 'evidence', 'sources'] as const;
 
 type AppView = 'landing' | 'auth' | 'dashboard';
 
@@ -135,6 +119,7 @@ export default function App() {
   const hasExplicitHash = useMemo(() => typeof window !== 'undefined' && Boolean(parseHashState().birth), []);
 
   const [view, setView] = useState<AppView>('landing');
+  const [dashTab, setDashTab] = useState<DashTab>('today');
   const [authMode, setAuthMode] = useState<'signin' | 'signup'>('signup');
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(null);
   const [accountNotice, setAccountNotice] = useState<string | null>(null);
@@ -148,7 +133,6 @@ export default function App() {
   const [weekdayIdx, setWeekdayIdx] = useState<number>(() => new Date().getDay());
   const [use2D, setUse2D] = useState(false);
   const [webglReason, setWebglReason] = useState<string | undefined>(undefined);
-  const [activeNav, setActiveNav] = useState<string>('ephemeris');
   const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false;
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -161,24 +145,6 @@ export default function App() {
     mq.addEventListener?.('change', onChange);
     return () => mq.removeEventListener?.('change', onChange);
   }, []);
-
-  // Scroll-spy active section highlighter on Landing page
-  useEffect(() => {
-    if (view !== 'landing' || typeof IntersectionObserver === 'undefined') return;
-    const els = NAV_SECTIONS.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-    if (!els.length) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveNav(visible[0].target.id);
-        }
-      },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.4] },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [view]);
 
   useEffect(() => {
     try {
@@ -210,7 +176,6 @@ export default function App() {
   );
 
   const activeThemeKey = selectedTheme ?? rankedThemes[0].theme.key;
-  const activePlanet = getPlanetByWeekday(weekdayIdx);
 
   const handleAdjustWeight = useCallback((key: TraditionKey, delta: number) => {
     setUserWeights((prev) => {
@@ -260,10 +225,6 @@ export default function App() {
     setWebglReason('WebGL unavailable — showing the 2D celestial planisphere.');
   }, []);
 
-  const scrollToSection = useCallback((id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-  }, [reducedMotion]);
-
   const shareUrlBuilder = useCallback(() => {
     const d = `${birthInput.year}-${String(birthInput.month).padStart(2, '0')}-${String(birthInput.day).padStart(2, '0')}`;
     const params = new URLSearchParams();
@@ -295,7 +256,8 @@ export default function App() {
   }, [endSharedView]);
 
   // The dashboard is personal, so a signed-in user always sees their own data there
-  const openDashboard = useCallback(() => {
+  const openDashboard = useCallback((tab: DashTab = 'today') => {
+    setDashTab(tab);
     if (currentUser && isSharedView) restoreOwnProfile(currentUser);
     setView('dashboard');
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -316,6 +278,7 @@ export default function App() {
   const handleAuthSuccess = useCallback((user: UserProfile) => {
     setCurrentUser(user);
     restoreOwnProfile(user);
+    setDashTab('today');
     setView('dashboard');
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [restoreOwnProfile]);
@@ -372,15 +335,6 @@ export default function App() {
     if (updated) setCurrentUser(updated);
   }, [currentUser]);
 
-  const formattedBirthDate = new Date(
-    Date.UTC(birthInput.year, birthInput.month - 1, birthInput.day),
-  ).toLocaleDateString('en-US', {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-
   const globeFallback2D = (
     <OracleGlobe2D
       rankedThemes={rankedThemes}
@@ -415,7 +369,6 @@ export default function App() {
         <AuthScreen
           initialMode={authMode}
           defaultBirth={birthInput}
-          reducedMotion={reducedMotion}
           onSuccess={handleAuthSuccess}
           onGuestContinue={() => {
             setView('dashboard');
@@ -443,6 +396,11 @@ export default function App() {
           </div>
         )}
         <PositivityDashboard
+          tab={dashTab}
+          onChangeTab={(tab) => {
+            setDashTab(tab);
+            window.scrollTo({ top: 0, behavior: 'instant' });
+          }}
           user={currentUser}
           guestHabits={guestHabits}
           onToggleGuestHabit={(k) => setGuestHabits((prev) => ({ ...prev, [k]: !prev[k] }))}
@@ -478,312 +436,34 @@ export default function App() {
     );
   }
 
-  // Route 3: Public Landing Page
+  // Route 3: Public landing page
   return (
     <div className={`monopo-shell${reducedMotion ? ' reduced-motion' : ''}`}>
-      <a className="skip-link" href="#main-content">
-        Skip to Oracle Globe content
-      </a>
-
-      <div className="sr-only" aria-live="polite">
-        {`Top agreement theme for ${formattedBirthDate}: ${rankedThemes[0].theme.label} with index ${rankedThemes[0].score}.`}
-      </div>
-
-      {/* Full-bleed iridescent hero band with monochrome transparent top navigation */}
-      <section className="hero-band" aria-label="Oracle Globe hero and 3D celestial sphere">
-        <IridescentBackdrop reducedMotion={reducedMotion} />
-
-        <header className="top-nav">
-          <a href="#top" className="brand-mark" aria-label="Oracle Globe home">
-            <OracleLogo size={22} showWordmark />
-          </a>
-
-          <div className="nav-modes" role="group" aria-label="Display mode">
-            <button
-              type="button"
-              className={`nav-mode-link${!use2D ? ' is-active' : ''}`}
-              aria-pressed={!use2D}
-              onClick={() => {
-                setWebglReason(undefined);
-                setUse2D(false);
-              }}
-            >
-              3D Globe
-            </button>
-            <button
-              type="button"
-              className={`nav-mode-link${use2D ? ' is-active' : ''}`}
-              aria-pressed={use2D}
-              onClick={() => setUse2D(true)}
-            >
-              2D Chart
-            </button>
-            <button
-              type="button"
-              className={`nav-mode-link${reducedMotion ? ' is-active' : ''}`}
-              aria-pressed={reducedMotion}
-              onClick={() => setReducedMotion((v) => !v)}
-            >
-              {reducedMotion ? 'Motion: Reduced' : 'Motion: On'}
-            </button>
-          </div>
-
-          <nav className="nav-links" aria-label="Section navigation">
-            {(['ephemeris', 'ranking', 'traditions', 'about', 'evidence'] as const).map((id) => (
-              <a
-                key={id}
-                href={`#${id}`}
-                className={`nav-link${activeNav === id ? ' is-current' : ''}`}
-              >
-                {id === 'ephemeris' ? 'DATE' : id.toUpperCase()}
-              </a>
-            ))}
-            {currentUser ? (
-              <button
-                type="button"
-                className="ghost-pill ghost-pill-dark nav-cta-pill"
-                onClick={openDashboard}
-              >
-                Dashboard
-              </button>
-            ) : (
-              <button
-                type="button"
-                className="ghost-pill ghost-pill-dark nav-cta-pill"
-                onClick={() => openAuth('signin')}
-              >
-                Sign In
-              </button>
-            )}
-          </nav>
-        </header>
-
-        <div id="top" className="hero-content">
-          <div className="hero-meta-row">
-            <span className="pill-tag pill-tag-dark">Fantasy Entertainment · Positive Reframing</span>
-            <span className="hero-date-note">
-              {formattedBirthDate}
-              {birthInput.time ? ` · ${birthTimeLabel(birthInput)}` : ''}{currentUser ? '' : ' · Local on device'}
-            </span>
-          </div>
-
-          {currentUser && isSharedView && (
-            <p className="hero-date-note" role="status">
-              Viewing a shared date. Changes here are not saved to your profile.{' '}
-              <button type="button" className="solo-clear-btn" onClick={() => restoreOwnProfile(currentUser)}>
-                Back to my date
-              </button>
-            </p>
-          )}
-
-          <div className="hero-stage-grid">
-            <div className="hero-headline-col">
-              <h1 className="hero-display">
-                Oracle
-                <br />
-                Globe
-              </h1>
-              <p className="hero-whisper">
-                Six traditions turned toward light — daily meditation, kindness, wholesome care, and positive perspective.
-              </p>
-
-              {/* Clear Landing -> Sign Up / Dashboard CTA flow */}
-              <YourSigns birthInput={birthInput} />
-              <div className="hero-cta-row">
-                <button
-                  type="button"
-                  className="ghost-pill ghost-pill-dark is-active hero-primary-cta"
-                  onClick={() => {
-                    if (currentUser) {
-                      openDashboard();
-                    } else {
-                      openAuth('signup');
-                    }
-                  }}
-                >
-                  {currentUser ? `Open Dashboard (${currentUser.name})` : 'Start Free · Sign Up'}
-                </button>
-                <button
-                  type="button"
-                  className="ghost-pill ghost-pill-dark hero-secondary-cta"
-                  onClick={openDashboard}
-                >
-                  {currentUser ? 'View Daily Positivity' : 'Try Dashboard as Guest'}
-                </button>
-              </div>
-
-              <div className="pillar-jump-bar" role="group" aria-label="Fly to theme pillar">
-                {rankedThemes.map((rt) => (
-                  <button
-                    key={rt.theme.key}
-                    type="button"
-                    className={`ghost-pill ghost-pill-dark${activeThemeKey === rt.theme.key ? ' is-active' : ''}`}
-                    onClick={() => setSelectedTheme(rt.theme.key)}
-                  >
-                    <span>#{rt.rank} {rt.theme.label}</span>
-                    <span className="pill-score">{rt.score}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="hero-globe-col">{globeNode}</div>
-          </div>
-
-          <div className="hero-bottom-bar">
-            <ScrollIndicator
-              reducedMotion={reducedMotion}
-              onClick={() => scrollToSection('ephemeris')}
-            />
-            <div className="hero-planet-rail" role="group" aria-label="Jump to classical planet ritual">
-              {CLASSICAL_PLANETS.map((planet) => (
-                <button
-                  key={planet.id}
-                  type="button"
-                  className={`hero-planet-orb${weekdayIdx === planet.weekdayIndex ? ' is-active' : ''}`}
-                  onClick={() => {
-                    setWeekdayIdx(planet.weekdayIndex);
-                    scrollToSection('ritual');
-                  }}
-                  title={`${planet.name} (${planet.sanskrit}) — ${planet.weekdayLabel}`}
-                  aria-label={`${planet.name} (${planet.sanskrit}) ritual`}
-                >
-                  <img src={planet.image} alt="" aria-hidden="true" />
-                </button>
-              ))}
-            </div>
-            <span className="hero-focus-note">
-              Focus — <strong>{rankedThemes.find((r) => r.theme.key === activeThemeKey)?.theme.label}</strong>
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <main id="main-content">
-        {/* White paper band: Ephemeris Input + Compare + Export + Agreement Ranking */}
-        <div className="band band-paper">
-          <div className="container">
-            <div id="ephemeris" className="band-block">
-              <ZodiacStrip birthInput={birthInput} />
-              <BirthDateForm
-                value={birthInput}
-                onChange={handleChangeBirth}
-                onClearLocal={handleClearLocal}
-                onApplyPreset={handleChangeBirth}
-              />
-              <PosterExport
-                birthInput={birthInput}
-                rankedThemes={rankedThemes}
-                planet={activePlanet}
-                shareUrlBuilder={shareUrlBuilder}
-              />
-              <CompareDates
-                primaryInput={birthInput}
-                primaryRanked={rankedThemes}
-                userWeights={userWeights}
-              />
-            </div>
-
-            <div id="ranking" className="band-block below-fold">
-              <TodayReadingCard birthInput={birthInput} rankedBlueprint={rankedThemes} compact />
-              <div className="ranking-spacer" />
-              <ThemePanel
-                rankedThemes={rankedThemes}
-                selectedTheme={activeThemeKey}
-                onSelectTheme={setSelectedTheme}
-                reducedMotion={reducedMotion}
-                showRitual={false}
-                weekdayIdx={weekdayIdx}
-                onChangeWeekday={setWeekdayIdx}
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Inverted obsidian band: Six Traditions & Weight Controls + Seven Classical Planets */}
-        <div id="traditions" className="band band-obsidian below-fold">
-          <div className="container">
-            <TraditionWeightsBar
-              matches={matches}
-              onAdjustWeight={handleAdjustWeight}
-              onResetWeights={handleResetWeights}
-            />
-            <div id="planets" className="band-block-dark">
-              <PlanetaryAtlas
-                activeWeekday={weekdayIdx}
-                onSelectWeekday={(idx) => {
-                  setWeekdayIdx(idx);
-                  scrollToSection('ritual');
-                }}
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* White paper band: Daily Ritual + About Us + Empirical Notes + Source Ledger */}
-        <div className="band band-paper below-fold">
-          <div className="container">
-            <div id="ritual" className="band-block">
-              <ThemePanel
-                rankedThemes={rankedThemes}
-                selectedTheme={activeThemeKey}
-                onSelectTheme={setSelectedTheme}
-                reducedMotion={reducedMotion}
-                showRanking={false}
-                weekdayIdx={weekdayIdx}
-                onChangeWeekday={setWeekdayIdx}
-              />
-            </div>
-
-            <div id="about" className="band-block">
-              <AboutUs />
-            </div>
-
-            <div id="evidence" className="band-block">
-              <ResearchEvidence birthInput={birthInput} />
-            </div>
-
-            <div id="sources" className="band-block">
-              <SourceLedger />
-            </div>
-          </div>
-        </div>
-      </main>
-
-      <footer className="site-footer">
-        <div className="container footer-grid">
-          <div className="footer-col">
-            <div className="footer-brand">
-              <OracleLogo size={18} showWordmark />
-            </div>
-            <p>
-              Fantasy entertainment &amp; positive reflection only. Never makes health,
-              money, or death predictions. Scores measure weighted agreement, never accuracy.
-            </p>
-          </div>
-          <div className="footer-col">
-            <div className="footer-heading">Privacy</div>
-            <p>
-              Calculations run in your browser. Guest data stays on your device; if you create an
-            account, your birth details, progress and journal are saved online.
-            </p>
-            <p>
-              <a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms of use</a>
-            </p>
-          </div>
-          <div className="footer-col">
-            <div className="footer-heading">Typography &amp; System</div>
-            <p>
-              Set in Inter (Roobert substitute) &amp; Raleway accent. WebP-optimized imagery,
-              offline PWA support, true ephemeris via astronomy-engine.
-            </p>
-          </div>
-        </div>
-        <div className="container footer-credit-bar">
-          <span>Designed and developed by <strong>Amit Raj Saraswat</strong></span>
-          <span>Oracle Globe · Fantasy Entertainment</span>
-        </div>
-      </footer>
+      <LandingPage
+        userName={currentUser?.name ?? null}
+        isSharedView={isSharedView}
+        onLeaveSharedView={() => currentUser && restoreOwnProfile(currentUser)}
+        birthInput={birthInput}
+        onChangeBirth={handleChangeBirth}
+        rankedThemes={rankedThemes}
+        selectedTheme={activeThemeKey}
+        onSelectTheme={setSelectedTheme}
+        use2D={use2D}
+        onUse2D={(flat) => {
+          setWebglReason(undefined);
+          setUse2D(flat);
+        }}
+        reducedMotion={reducedMotion}
+        onToggleMotion={() => setReducedMotion((v) => !v)}
+        globeNode={globeNode}
+        onOpenApp={() => openDashboard()}
+        onOpenEvidence={() => {
+          openDashboard('research');
+          // The heading exists only once the dashboard has been drawn
+          window.setTimeout(() => document.getElementById('evidence-heading')?.scrollIntoView(), 100);
+        }}
+        onOpenAuth={openAuth}
+      />
     </div>
   );
 }

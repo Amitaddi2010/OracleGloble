@@ -14,7 +14,7 @@ export const TodayReadingView: React.FC<{ reading: DailyReading; compact?: boole
 }) => (
   <section className="today-reading-card" aria-labelledby="today-reading-heading">
     <div>
-      <div className="micro-label">Today&apos;s reflection · {reading.dateKey}</div>
+      <div className="micro-label">Today, {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
       <h2 id="today-reading-heading" className="today-reading-headline">
         {reading.headline}
       </h2>

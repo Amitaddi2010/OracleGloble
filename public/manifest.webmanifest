@@ -1,17 +1,14 @@
 {
   "name": "Oracle Globe — Six-Tradition Celestial Atlas",
   "short_name": "Oracle Globe",
-  "description": "Compare symbolic themes across six traditions on a monochrome editorial 3D armillary globe. Fantasy entertainment only; birth data stays on device.",
+  "description": "See the sky you were born under and read one kind thought a day. For entertainment and reflection.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#0b1428",
+  "theme_color": "#0b1428",
   "icons": [
-    {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

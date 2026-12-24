@@ -77,13 +77,16 @@ export const ResearchEvidence: React.FC<ResearchEvidenceProps> = ({ birthInput }
 
   return (
     <section className="editorial-section research-section" aria-labelledby="evidence-heading">
+      {/* Surya Lagna (Solar House) whole-sign wheel + Generational Confound toggle */}
+      <SuryaLagnaWheel birthInput={birthInput} />
+
       <div className="section-head section-head-row">
         <div>
           <h2 id="evidence-heading" className="whisper-heading">
-            Empirical Notes
+            What the research says
           </h2>
           <p className="section-note">
-            Why Oracle Globe never predicts health, wealth, lifespan, or compatibility — grounded in open empirical testing.
+            Why this app never predicts health, wealth, lifespan or compatibility.
           </p>
         </div>
         <a
@@ -114,9 +117,6 @@ export const ResearchEvidence: React.FC<ResearchEvidenceProps> = ({ birthInput }
           ))}
         </div>
       </div>
-
-      {/* Surya Lagna (Solar House) whole-sign wheel + Generational Confound toggle */}
-      <SuryaLagnaWheel birthInput={birthInput} />
 
       <p className="research-caveat">
         Attributed to <strong>{DATA.author}</strong>, <em>{DATA.sourceTitle}</em> ({DATA.license}).{' '}

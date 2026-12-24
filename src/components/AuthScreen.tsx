@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { daysInMonth } from '../engine/astroCalc';
 import { sendPasswordReset, signIn, signInWithGoogle, signUp, type UserProfile } from '../engine/auth';
 import type { BirthInput } from '../engine/types';
-import { IridescentBackdrop } from './IridescentBackdrop';
+import { SkyBackdrop } from './SkyBackdrop';
 import { OracleLogo } from './OracleLogo';
 import { YearInput } from './YearInput';
 import { PlaceSelect } from './PlaceSelect';
@@ -10,7 +10,6 @@ import { PlaceSelect } from './PlaceSelect';
 interface AuthScreenProps {
   initialMode: 'signin' | 'signup';
   defaultBirth: BirthInput;
-  reducedMotion: boolean;
   onSuccess: (user: UserProfile) => void;
   onGuestContinue: () => void;
   onBackToLanding: () => void;
@@ -24,7 +23,6 @@ const MONTHS = [
 export const AuthScreen: React.FC<AuthScreenProps> = ({
   initialMode,
   defaultBirth,
-  reducedMotion,
   onSuccess,
   onGuestContinue,
   onBackToLanding,
@@ -83,7 +81,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
   return (
     <div className="auth-page">
-      <IridescentBackdrop reducedMotion={reducedMotion} />
+      <SkyBackdrop />
 
       <header className="top-nav auth-nav">
         <button

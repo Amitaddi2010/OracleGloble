@@ -31,10 +31,10 @@ export const BirthDateForm: React.FC<BirthDateFormProps> = ({
       <div className="section-head section-head-row">
         <div>
           <h2 id="birth-form-heading" className="whisper-heading">
-            Natal Date
+            Birth details
           </h2>
           <p className="section-note">
-            Enter a birth date and scrub the year dial to watch agreement pillars shift live.
+            Add your birth time and city for a closer reading and your rising sign.
           </p>
         </div>
         <span className="pill-tag pill-tag-light">No account needed</span>

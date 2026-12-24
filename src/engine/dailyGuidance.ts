@@ -16,6 +16,8 @@ export interface DailyAreaReading {
 
 export interface DailyReading {
   dateKey: string;
+  /** 0 new, 90 first quarter, 180 full */
+  moonPhaseDeg: number;
   moonPhaseName: string;
   moonIlluminationPct: number;
   moonAdvice: string;
@@ -154,6 +156,7 @@ export function computeDailyReading(
 
   return {
     dateKey,
+    moonPhaseDeg: phaseDeg,
     moonPhaseName: moonMeta.name,
     moonIlluminationPct: illumPct,
     moonAdvice: moonMeta.advice,
