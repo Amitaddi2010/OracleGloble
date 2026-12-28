@@ -1,39 +1,82 @@
 .dasha { margin-top: 56px; }
 .dasha-node { display: block; border-radius: 50%; border: 3px solid var(--sun); background: radial-gradient(circle, #04071a 45%, #2b3a66); }
 .dasha-now { display: flex; align-items: center; gap: 16px; margin-top: 22px; }
-.dasha-now img, .dasha-now .dasha-node { flex: none; width: 60px; height: 60px; object-fit: contain; }
 .dasha-now p { font-size: 16px; line-height: 1.5; }
+.dasha-ring { position: relative; flex: none; display: grid; place-items: center; width: 80px; height: 80px; }
+.dasha-ring > svg { position: absolute; inset: 0; transform: rotate(-90deg); fill: none; stroke: #e6e1d6; stroke-width: 4; }
+.dasha-ring circle + circle { stroke: #d08a1c; stroke-linecap: round; stroke-dasharray: var(--share) 100; animation: dasha-fill 1.6s cubic-bezier(0.3, 0.7, 0.2, 1) backwards; }
+.dasha-ring img, .dasha-ring .dasha-node { width: 50px; height: 50px; object-fit: contain; }
+@keyframes dasha-fill { from { stroke-dasharray: 0 100; } }
 
-.dasha-ribbon { margin-top: 20px; overflow-x: auto; border-radius: 6px; background: var(--ground); scrollbar-color: #8d9bc4 var(--ground); }
-.dasha-track { display: flex; width: max-content; min-width: 100%; }
-.dasha-track button { position: relative; flex: 1 0 auto; display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 142px; padding: 14px 0; border: 0; border-left: 1px solid rgba(255, 195, 101, 0.55); background: transparent; color: #fff; font: 400 14px/1.2 var(--font-roobert); cursor: pointer; }
-.dasha-track button:first-child { border-left: 0; }
-.dasha-track img, .dasha-track .dasha-node { width: 46px; height: 46px; margin-bottom: 6px; object-fit: contain; }
-.dasha-track .is-short img, .dasha-track .is-short .dasha-node { width: 30px; height: 30px; }
-.dasha-track .is-short { font-size: 12px; }
-.dasha-track strong { font-weight: 600; }
-.dasha-track span:not(.dasha-node) { color: #c3cbe0; font-variant-numeric: tabular-nums; }
-.dasha-track button[aria-pressed='true'] { background: var(--sun); color: #1c1305; }
-.dasha-track button[aria-pressed='true'] span:not(.dasha-node) { color: #1c1305; }
-.dasha-track button[aria-pressed='true'] .dasha-node { border-color: #1c1305; }
+/* The path of life across a night sky */
+.dasha-sky { margin-top: 20px; border-radius: 16px; overflow: hidden; color: #fff; background:
+  radial-gradient(1px 1px at 8% 22%, #fff, transparent), radial-gradient(1.5px 1.5px at 23% 58%, #cfd9f5, transparent),
+  radial-gradient(1px 1px at 37% 14%, #fff, transparent), radial-gradient(1px 1px at 52% 64%, #fff, transparent),
+  radial-gradient(1.5px 1.5px at 68% 18%, #ffe7bd, transparent), radial-gradient(1px 1px at 81% 52%, #fff, transparent),
+  radial-gradient(1px 1px at 93% 26%, #cfd9f5, transparent), linear-gradient(#0b1428, #1a2f58); }
+.dasha-ribbon { overflow-x: auto; scrollbar-width: none; }
+.dasha-ribbon::-webkit-scrollbar { display: none; }
+.dasha-track { position: relative; overflow: hidden; }
+.dasha-glow { position: absolute; inset: 0 auto 0 0; background: linear-gradient(rgba(255, 195, 101, 0), rgba(255, 195, 101, 0.24)); transition: transform 0.6s cubic-bezier(0.3, 0.9, 0.3, 1), width 0.6s cubic-bezier(0.3, 0.9, 0.3, 1); }
+.dasha-line { position: absolute; left: 0; top: 0; max-width: none; fill: none; stroke: rgba(255, 255, 255, 0.34); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
+.dasha-done { position: absolute; inset: 0 auto 0 0; overflow: hidden; }
+.dasha-done .dasha-line { stroke: var(--sun); stroke-width: 3; stroke-dasharray: none; }
+.dasha-track button { position: absolute; top: 0; bottom: 0; display: grid; justify-items: center; align-content: start; gap: 3px; padding: 0; border: 0; background: transparent; color: #fff; font: 400 14px/1.2 var(--font-roobert); cursor: pointer; }
+.dasha-planet { display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 8px; transition: transform 0.5s cubic-bezier(0.3, 1.9, 0.5, 1); }
+.dasha-planet img, .dasha-planet .dasha-node { width: 46px; height: 46px; object-fit: contain; }
+.dasha-track .is-short .dasha-planet img, .dasha-track .is-short .dasha-node { width: 34px; height: 34px; }
+.dasha-track strong { font-weight: 600; transition: color 0.3s; }
+.dasha-track small { font-size: 13px; color: #c3cbe0; font-variant-numeric: tabular-nums; }
+.dasha-track button[aria-pressed='true'] .dasha-planet { transform: scale(1.28); }
+.dasha-track button[aria-pressed='true'] strong { color: var(--sun); }
+.dasha-track button:active .dasha-planet { transform: scale(0.88); transition-duration: 0.12s; }
 .dasha-track button:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
-.dasha-track i { position: absolute; top: 0; width: 18px; height: 11px; margin-left: -9px; background: #fff; clip-path: polygon(0 0, 100% 0, 50% 100%); pointer-events: none; }
-.dasha-track button[aria-pressed='true'] i { background: #1c1305; }
+@media (hover: hover) { .dasha-track button[aria-pressed='false']:hover:not(:active) .dasha-planet { transform: translateY(-5px) scale(1.1); } }
+.dasha-today { position: absolute; top: 10px; transform: translateX(-50%); color: var(--sun); font-size: 13px; font-weight: 600; pointer-events: none; }
+.dasha-marker { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--sun), 0 0 20px 7px rgba(255, 195, 101, 0.65); pointer-events: none; will-change: transform; }
+.dasha-marker::after { content: ''; position: absolute; inset: -3px; border: 2px solid var(--sun); border-radius: 50%; animation: dasha-pulse 2.6s ease-out infinite; }
+@keyframes dasha-pulse { from { opacity: 0.9; } 70%, to { transform: scale(2.6); opacity: 0; } }
 /* The picture has a dark halo that only suits a night sky */
 .dasha .is-sun { clip-path: circle(38%); transform: scale(1.25); }
-@media (hover: hover) { .dasha-track button[aria-pressed='false']:hover { background: #1a2a50; } }
+
+.dasha-slide { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 14px; min-height: 44px; padding: 10px 20px 12px; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+.dasha-slide p { min-height: 44px; display: flex; align-items: center; white-space: pre; font-size: 17px; font-variant-numeric: tabular-nums; }
+.dasha-slide p strong { font-weight: 600; color: var(--sun); }
+.dasha-slide > span { grid-column: 1 / -1; font-size: 15px; color: #d5dcee; }
+.dasha-slide button { min-height: 44px; padding: 0 16px; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: var(--radius-pill); background: transparent; color: #fff; font: 500 14px var(--font-roobert); cursor: pointer; transition: opacity 0.3s, transform 0.3s, visibility 0.3s; }
+.dasha-slide button:active { transform: scale(0.95); }
+.dasha-slide button.is-away { opacity: 0; visibility: hidden; transform: translateX(10px); }
+.dasha-slide input { grid-column: 1 / -1; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: grab; }
+.dasha-slide input:active { cursor: grabbing; }
+.dasha-slide input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--sun) var(--at), rgba(255, 255, 255, 0.28) var(--at)); }
+.dasha-slide input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--sun) var(--at), rgba(255, 255, 255, 0.28) var(--at)); }
+.dasha-slide input::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: -11px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255, 195, 101, 0.5); transition: transform 0.25s, box-shadow 0.25s; }
+.dasha-slide input::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255, 195, 101, 0.5); }
+.dasha-slide input:active::-webkit-slider-thumb { transform: scale(1.18); box-shadow: 0 0 0 8px rgba(255, 195, 101, 0.35); }
+.dasha-slide button:focus-visible, .dasha-slide input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .dasha-hint { margin-top: 10px; font-size: 14px; color: #55524d; }
 
-.dasha-open { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 26px; font-size: 16px; line-height: 1.55; }
-.dasha-open > div:first-child { display: grid; gap: 12px; align-content: start; }
+.dasha-open { --from: 26px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 26px; font-size: 16px; line-height: 1.55; }
+.dasha-open.is-back { --from: -26px; }
+.dasha-text { display: grid; gap: 12px; align-content: start; animation: dasha-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+@keyframes dasha-in { from { opacity: 0; transform: translateX(var(--from)); } }
 .dasha-dates { font-size: 15px; color: #55524d; }
-.dasha-open ol { list-style: none; margin: 0; padding: 0; }
-.dasha-open li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 9px 12px; border-top: 1px solid #ddd8cf; font-size: 15px; }
+.dasha-open ol { list-style: none; margin: 0; padding: 0; overflow: hidden; }
+.dasha-open li { border-top: 1px solid #ddd8cf; animation: dasha-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-delay: calc(var(--i) * 35ms); }
+.dasha-open li button { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; width: 100%; min-height: 56px; align-content: center; padding: 9px 12px; border: 0; border-radius: 10px; background: transparent; color: inherit; font: 400 15px/1.5 var(--font-roobert); text-align: left; cursor: pointer; transition: background-color 0.3s, padding 0.3s; }
+.dasha-open li button[aria-pressed='true'] { background: #fff3dc; padding-left: 18px; }
+.dasha-open li button:focus-visible { outline: 2px solid var(--ground); outline-offset: -2px; }
+@media (hover: hover) { .dasha-open li button[aria-pressed='false']:hover { background: #f6f3ec; padding-left: 18px; } }
 .dasha-open li span { grid-column: 1; font-size: 14px; color: #55524d; }
 .dasha-open li time { grid-column: 2; grid-row: 1; font-variant-numeric: tabular-nums; }
-.dasha-open li.is-now { background: #fff3dc; border-radius: 10px; }
+.dasha-open li i { grid-column: 1 / -1; height: 4px; margin-top: 6px; border-radius: 2px; background: linear-gradient(90deg, #d08a1c calc(var(--share) * 100%), #e6dcc6 0); }
 .dasha-open em { margin-left: 8px; font-style: normal; font-weight: 500; font-size: 13px; }
 
+@media (max-width: 359px) {
+  .dasha-slide { gap: 0 8px; padding-inline: 14px; }
+  .dasha-slide p { font-size: 15px; }
+  .dasha-slide button { padding: 0 10px; font-size: 13px; }
+}
 @media (min-width: 800px) {
   .dasha-open { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
 }
