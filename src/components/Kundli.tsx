@@ -247,7 +247,8 @@ export const Kundli: React.FC<{
         </div>
       </div>
 
-      <h3 className="kundli-table-title">Every placement</h3>
+      <details className="kundli-fold">
+        <summary>Every placement, with degrees and stars</summary>
       <div className="kundli-table" role="region" aria-label="Every placement" tabIndex={0}>
         <table>
           <thead>
@@ -280,6 +281,7 @@ export const Kundli: React.FC<{
         {!birthInput.time && ' With no birth time, positions are for noon, so the Moon can be up to about 7° away.'}
         {' '}A prompt for reflection, not a forecast.
       </p>
+      </details>
     </section>
   );
 };

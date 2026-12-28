@@ -1142,7 +1142,7 @@ export const OracleGlobe3D: React.FC<OracleGlobe3DProps> = ({
       <div className="globe-caption-strip" aria-live="polite">
         {soloTradition ? (
           <>
-            Showing arcs for <strong>{soloTradition}</strong> ·{' '}
+            Showing lines for <strong>{soloTradition}</strong> ·{' '}
             <button
               type="button"
               className="solo-clear-btn"
@@ -1152,7 +1152,7 @@ export const OracleGlobe3D: React.FC<OracleGlobe3DProps> = ({
             </button>
           </>
         ) : (
-          'Drag or arrow keys to turn · Tap pillar to focus · Tap diamond to solo arcs · * Modern invention'
+          'Drag to turn the globe. Tap a theme or a sign to follow its lines.'
         )}
       </div>
     </div>

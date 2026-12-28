@@ -264,3 +264,5 @@
 .auth-privacy-note { font-size: 13px; color: rgba(255, 255, 255, 0.8); }
 
 .gift-wait { min-height: 100svh; background: #060a19; }
+
+.trad-meta summary { min-height: 32px; cursor: pointer; font-size: 14px; }

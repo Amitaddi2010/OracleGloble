@@ -1,9 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { TRADITIONS_DB } from '../engine/astroCalc';
 
 export const SourceLedger: React.FC = () => {
-  const [open, setOpen] = useState(false);
-
   const flaggedCount = TRADITIONS_DB.traditions.reduce(
     (sum, t) => sum + t.entries.filter((e) => !e.source || e.sourceStatus === 'flagged_no_source').length,
     0,
@@ -15,24 +13,15 @@ export const SourceLedger: React.FC = () => {
       <div className="section-head section-head-row">
         <div>
           <h2 id="sources-heading" className="whisper-heading">
-            Provenance
+            Where the meanings come from
           </h2>
           <p className="section-note">
-            {flaggedCount} entries flagged without a verified primary source · {modernCount} tradition labeled a modern invention.
+            We found no old source for {flaggedCount} of the meanings, and {modernCount} of the six traditions is a modern invention. Both are marked.
           </p>
         </div>
-        <button
-          type="button"
-          className="ghost-pill ghost-pill-light"
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? 'Hide ledger' : 'Inspect sources'}
-        </button>
       </div>
 
-      {open && (
-        <div className="ledger-body">
+      <div className="ledger-body">
           <p className="ledger-disclaimer">{TRADITIONS_DB.editorialDisclaimer}</p>
           {TRADITIONS_DB.traditions.map((trad) => {
             const sample = trad.entries[0];
@@ -44,29 +33,29 @@ export const SourceLedger: React.FC = () => {
                     {trad.roman}. {trad.name}
                   </h3>
                   {trad.modernInvention && (
-                    <span className="pill-tag pill-tag-solid-black">Modern invention (1948)</span>
+                    <span className="pill-tag pill-tag-solid-black">Invented in 1948</span>
                   )}
                   {noSourceEntries.length > 0 && (
                     <span className="pill-tag pill-tag-light">
-                      {noSourceEntries.length} flagged: no source
+                      {noSourceEntries.length} with no source
                     </span>
                   )}
                 </div>
                 <p className="ledger-line">
-                  <span className="micro-inline">Era / Basis — </span>
+                  <span className="micro-inline">Background: </span>
                   {trad.eraNote}
                 </p>
                 <p className="ledger-line">
-                  <span className="micro-inline">Boundary — </span>
+                  <span className="micro-inline">How dates are matched: </span>
                   {trad.boundaryNote}
                 </p>
                 <p className="ledger-line">
-                  <span className="micro-inline">Citation — </span>
+                  <span className="micro-inline">Source: </span>
                   {sample.source ? (
                     <span>{sample.source}</span>
                   ) : (
                     <strong className="flag-text">
-                      FLAGGED — No primary ancient source verified (never invented). {sample.sourceNote}
+                      No old source found. {sample.sourceNote}
                     </strong>
                   )}
                 </p>
@@ -74,8 +63,7 @@ export const SourceLedger: React.FC = () => {
               </article>
             );
           })}
-        </div>
-      )}
+      </div>
     </section>
   );
 };

@@ -21,6 +21,7 @@ import { OracleLogo } from './OracleLogo';
 import { PlanetaryAtlas } from './PlanetaryAtlas';
 import { PosterExport } from './PosterExport';
 import { ResearchEvidence } from './ResearchEvidence';
+import { SuryaLagnaWheel } from './SuryaLagnaWheel';
 import { SkyBackdrop } from './SkyBackdrop';
 import { SourceLedger } from './SourceLedger';
 import { ThemePanel } from './ThemePanel';
@@ -92,7 +93,7 @@ const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Se
 const TABS: Array<{ id: DashTab; label: string; title: string; icon: string }> = [
   { id: 'today', label: 'Today', title: 'Today', icon: 'M3 18h18M7 18a5 5 0 0 1 10 0M12 4v4M4.5 9.5l2 2M19.5 9.5l-2 2' },
   { id: 'atlas', label: 'Globe', title: 'Your globe', icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18' },
-  { id: 'traditions', label: 'Traditions', title: 'Six traditions', icon: 'M12 3l7.800 4.500v9L12 21l-7.800-4.500v-9ZM12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9' },
+  { id: 'traditions', label: 'Signs', title: 'Your six signs', icon: 'M12 3l7.800 4.500v9L12 21l-7.800-4.500v-9ZM12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9' },
   { id: 'research', label: 'Chart', title: 'Your birth chart', icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM12 3v6M12 15v6M3 12h6M15 12h6' },
   { id: 'tools', label: 'You', title: 'Your details', icon: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21c0-4 3.500-6 8-6s8 2 8 6' },
 ];
@@ -462,11 +463,19 @@ export const PositivityDashboard: React.FC<PositivityDashboardProps> = ({
             <div className="container">
               <Kundli birthInput={birthInput} title="Your kundli" onEditBirth={() => onChangeTab('tools')} />
               <Dasha birthInput={birthInput} />
-              <div className="band-block">
-                <ResearchEvidence birthInput={birthInput} />
-              </div>
-              <div className="band-block">
-                <SourceLedger />
+              <div className="folds">
+                <details>
+                  <summary>See your chart as a wheel</summary>
+                  <SuryaLagnaWheel birthInput={birthInput} />
+                </details>
+                <details id="evidence">
+                  <summary>Does astrology work? What studies found</summary>
+                  <ResearchEvidence />
+                </details>
+                <details>
+                  <summary>Where the meanings come from</summary>
+                  <SourceLedger />
+                </details>
               </div>
             </div>
           </div>
@@ -479,7 +488,6 @@ export const PositivityDashboard: React.FC<PositivityDashboardProps> = ({
                 value={birthInput}
                 onChange={onChangeBirth}
                 onClearLocal={onClearLocal}
-                onApplyPreset={onChangeBirth}
               />
               <div className="signs-block">
                 <YourSigns birthInput={birthInput} />

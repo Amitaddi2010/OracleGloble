@@ -35,36 +35,32 @@ export const AboutUs: React.FC = () => {
           <div className="micro-label">Founder &amp; Creator</div>
           <h3 className="about-name">Prachi Singh Shekhawat</h3>
           <p className="about-bio">
-            Oracle Globe began with a simple curiosity: when six distinct calendars and
-            symbolic traditions look at the same birth date, where do their stories quietly
-            echo one another — and where do they diverge?
+            Oracle Globe began with a simple question: when six traditions look at the
+            same birth date, what do they agree on?
           </p>
           <p className="about-bio">
-            Designed as a serene, monochrome gallery floating on molten light, this project
-            keeps every calculation inspectable, flags modern inventions and missing sources
-            openly, and holds strict guardrails so it stays what it is meant to be: thoughtful
-            fantasy entertainment and a moment of daily stillness.
+            It is a calm place to look at your birth sky and take one kind thought into
+            your day. It does not predict events or try to frighten you.
           </p>
 
           <dl className="about-pillars">
             <div className="about-pillar-row">
               <dt>01</dt>
               <dd>
-                <strong>Honest provenance</strong> — Primary citations are shown plainly;
-                modern inventions and unverified entries are never disguised.
+                <strong>Honest sources</strong>: we show where the meanings come from, and we say so
+                when we found no old source.
               </dd>
             </div>
             <div className="about-pillar-row">
               <dt>02</dt>
               <dd>
-                <strong>Readable math</strong> — Every score opens into its exact weighted
-                sum so agreement never hides behind mystique.
+                <strong>Nothing hidden</strong>: you can open any score to see how it was worked out.
               </dd>
             </div>
             <div className="about-pillar-row">
               <dt>03</dt>
               <dd>
-                <strong>Your choice</strong> — Use it as a guest and your details stay on your device.
+                <strong>Your choice</strong>: use it as a guest and your details stay on your device.
                 Create an account only if you want them saved online.
               </dd>
             </div>
@@ -78,13 +74,12 @@ export const AboutUs: React.FC = () => {
           <div className="micro-label">Designed &amp; Developed by</div>
           <h3 className="about-name">Amit Raj Saraswat</h3>
           <p className="about-bio">
-            Crafted end-to-end as a responsive, accessible web instrument — uniting the
-            real-time Three.js armillary sphere, liquid iridescent shader backdrop, 2D
-            planisphere fallback, weighted consensus engine, and editorial typography.
+            Amit designed and built the whole app, from the turning globe and the kundli to
+            the daily reading.
           </p>
           <p className="about-bio">
-            Engineered to run smoothly at 60 fps down to 400 px mobile screens with zero
-            external data tracking and full keyboard and reduced-motion support.
+            It is made to work well on phones, with a keyboard, and for people who prefer
+            less motion. It has no adverts and no trackers.
           </p>
           <div className="about-signature">
             <OracleLogo size={26} />

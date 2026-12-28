@@ -203,7 +203,7 @@ export const OracleGlobe2D: React.FC<OracleGlobe2DProps> = ({
         </svg>
       </div>
       <div className="globe-caption-strip" aria-live="polite">
-        {hovered ?? '2D Planisphere · Select a theme pillar to inspect · * Modern invention'}
+        {hovered ?? 'Tap a theme to see more about it.'}
       </div>
     </div>
   );

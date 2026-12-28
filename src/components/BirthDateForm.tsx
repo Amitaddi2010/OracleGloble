@@ -9,7 +9,6 @@ interface BirthDateFormProps {
   value: BirthInput;
   onChange: (next: BirthInput) => void;
   onClearLocal: () => void;
-  onApplyPreset: (preset: BirthInput) => void;
 }
 
 const MONTHS = [
@@ -21,7 +20,6 @@ export const BirthDateForm: React.FC<BirthDateFormProps> = ({
   value,
   onChange,
   onClearLocal,
-  onApplyPreset,
 }) => {
   const maxDays = daysInMonth(value.year, value.month);
   const days = Array.from({ length: maxDays }, (_, i) => i + 1);
@@ -88,7 +86,7 @@ export const BirthDateForm: React.FC<BirthDateFormProps> = ({
         </label>
 
         <label className="field">
-          <span className="micro-label">{value.place ? 'Local time (optional)' : 'Time (UTC, optional)'}</span>
+          <span className="micro-label">Birth time (optional)</span>
           <input
             className="hairline-input"
             type="time"
@@ -108,6 +106,10 @@ export const BirthDateForm: React.FC<BirthDateFormProps> = ({
         </div>
       </div>
 
+      {value.time && !value.place && (
+        <p className="kundli-notice" role="status">Add your birth city too. Without it, we can’t tell which time zone your birth time is in.</p>
+      )}
+
       <YearDial
         year={Math.min(2030, Math.max(1950, value.year))}
         onChange={(year) => {
@@ -116,37 +118,11 @@ export const BirthDateForm: React.FC<BirthDateFormProps> = ({
         }}
       />
 
-      <div className="boundary-presets" aria-label="Boundary sample dates">
-        <span className="micro-inline">Boundary presets</span>
-        <button
-          type="button"
-          className="text-link-clean"
-          onClick={() => onApplyPreset({ year: 2024, month: 2, day: 9 })}
-        >
-          CNY Eve 2024
+      <p className="app-note">
+        <button type="button" className="text-link-clean" onClick={onClearLocal}>
+          Clear my birth details
         </button>
-        <button
-          type="button"
-          className="text-link-clean"
-          onClick={() => onApplyPreset({ year: 2012, month: 12, day: 21 })}
-        >
-          4 Ajaw 2012
-        </button>
-        <button
-          type="button"
-          className="text-link-clean"
-          onClick={() => onApplyPreset({ year: 2000, month: 12, day: 23 })}
-        >
-          Nameless Day
-        </button>
-        <button
-          type="button"
-          className="text-link-clean"
-          onClick={onClearLocal}
-        >
-          Reset date
-        </button>
-      </div>
+      </p>
     </section>
   );
 };

@@ -3,135 +3,134 @@
   "author": "Renay Oshop",
   "license": "CC0-1.0 (Public Domain)",
   "repoUrl": "https://github.com/renayo/big_astrology_book",
-  "caveat": "These summaries reflect independent, open-data exploratory projects (not peer-reviewed consensus). Null results are highlighted to explain why Oracle Globe treats astrology strictly as fantasy entertainment rather than prediction.",
   "projects": [
     {
       "id": "03",
-      "title": "Lunar Effects on Biological Events",
+      "title": "The Moon and births",
       "category": "null",
-      "verdict": "Null",
-      "sample": "NYC daily ED visits",
-      "finding": "Definitively null; lunar phase showed no meaningful effect on births or biological visit counts."
+      "verdict": "No link found",
+      "sample": "Daily hospital emergency visits in New York City",
+      "finding": "The phase of the Moon made no meaningful difference to births or hospital visits."
     },
     {
       "id": "05",
-      "title": "Mercury Retrograde — Real or Bias?",
+      "title": "Mercury retrograde: real or not?",
       "category": "null",
-      "verdict": "Null",
-      "sample": "Retrograde cycle analysis",
-      "finding": "Apparent effects collapsed as a calendar and observation artifact."
+      "verdict": "No link found",
+      "sample": "A study of retrograde dates",
+      "finding": "What looked like an effect came from the calendar and from how people notice things."
     },
     {
       "id": "08",
-      "title": "Tropical vs. Sidereal Zodiac",
+      "title": "Western or Vedic Sun signs",
       "category": "null",
-      "verdict": "Null",
-      "sample": "N = 86 celebrities",
-      "finding": "Sun sign alone performed worse than random chance in both Tropical and Sidereal zodiacs."
+      "verdict": "No link found",
+      "sample": "86 celebrities",
+      "finding": "Guessing from the Sun sign alone did worse than chance in both systems."
     },
     {
       "id": "11",
-      "title": "Longitudinal Health & Longevity",
+      "title": "Signs and length of life",
       "category": "null",
-      "verdict": "Null",
-      "sample": "N = 936 celebrity records",
-      "finding": "Sun sign (p = 0.964) and Saturn placement (p = 0.71) showed no link to lifespan."
+      "verdict": "No link found",
+      "sample": "936 celebrity records",
+      "finding": "Neither the Sun sign nor Saturn’s position was linked to how long people lived."
     },
     {
       "id": "12",
-      "title": "Market Volatility & GARCH-X",
+      "title": "Planets and the stock market",
       "category": "null",
-      "verdict": "Null",
-      "sample": "VIX index, 1990–2024",
-      "finding": "Adding planetary inputs worsened volatility forecasts compared to baseline models."
+      "verdict": "No link found",
+      "sample": "A market index, 1990 to 2024",
+      "finding": "Adding planets made the forecasts worse."
     },
     {
       "id": "13",
-      "title": "Circular Statistics & Personality",
+      "title": "Signs and professions",
       "category": "null",
-      "verdict": "Null",
-      "sample": "N = 211 celebrities",
-      "finding": "No significant zodiac clustering appeared by profession."
+      "verdict": "No link found",
+      "sample": "211 celebrities",
+      "finding": "No profession had more of one sign than chance would give."
     },
     {
       "id": "16",
-      "title": "Creativity, Genius & Astrology",
+      "title": "Signs and creative talent",
       "category": "null",
-      "verdict": "Null",
-      "sample": "N = 758 creatives (7 fields)",
-      "finding": "Powered null result; traditional creative-planet placements did not elevate above chance."
+      "verdict": "No link found",
+      "sample": "758 creative people in 7 fields",
+      "finding": "The placements said to show creativity were no more common than chance."
     },
     {
       "id": "21",
-      "title": "Eclipse Cycles & Seattle 911 Calls",
+      "title": "Eclipses and emergencies",
       "category": "null",
-      "verdict": "Null",
-      "sample": "1.4M calls (2013–2026)",
-      "finding": "No elevation in emergency calls occurred on eclipse days."
+      "verdict": "No link found",
+      "sample": "1.4 million Seattle emergency calls, 2013 to 2026",
+      "finding": "There were no extra emergency calls on eclipse days."
     },
     {
       "id": "24",
-      "title": "Electional Astrology & IPO Returns",
+      "title": "Lucky dates for business",
       "category": "null",
-      "verdict": "Null",
-      "sample": "~10,000 IPOs",
-      "finding": "All tested electional timing rules showed less than 0.2% return difference."
+      "verdict": "No link found",
+      "sample": "About 10,000 company share launches",
+      "finding": "Choosing dates by astrology changed the returns by less than 0.2%."
     },
     {
       "id": "26",
-      "title": "Compatibility & Relationship Survival",
+      "title": "Compatibility and lasting relationships",
       "category": "null",
-      "verdict": "Null",
-      "sample": "N = 2,722 couples",
-      "finding": "Aggregate compatibility correlated near zero (r = 0.009); survival curves overlapped completely."
+      "verdict": "No link found",
+      "sample": "2,722 couples",
+      "finding": "Compatibility scores had almost no link with whether couples stayed together."
     },
     {
       "id": "30",
-      "title": "Chinese Zodiac & Big Five Personality",
+      "title": "Chinese signs and personality",
       "category": "confounded",
-      "verdict": "Confounded",
-      "sample": "N = 19,632 Big Five",
-      "finding": "Tiny effect (eta² ≈ 0.002) explained by birth-year generational cohorts rather than animal signs."
+      "verdict": "Other causes",
+      "sample": "19,632 personality tests",
+      "finding": "A tiny difference appeared, but the generation people were born into explains it."
     },
     {
       "id": "32",
-      "title": "Historical Prediction Track Record",
+      "title": "How often past predictions came true",
       "category": "null",
-      "verdict": "Null",
-      "sample": "N = 39 predictions (1555–2022)",
-      "finding": "56.4% hit rate (p = 0.26) — statistically indistinguishable from coin flips."
+      "verdict": "No link found",
+      "sample": "39 predictions, 1555 to 2022",
+      "finding": "About 56% came true, which is too close to a coin flip to tell apart."
     },
     {
       "id": "35",
-      "title": "Unsupervised Vocational Clustering",
+      "title": "Finding careers from charts",
       "category": "null",
-      "verdict": "Null",
-      "sample": "N = 766 professionals",
-      "finding": "Six ML clustering algorithms returned Adjusted Rand Index near zero."
+      "verdict": "No link found",
+      "sample": "766 professionals",
+      "finding": "Six computer methods could not match charts to careers."
     },
     {
       "id": "36",
-      "title": "Synastry Harmonics & Generational Confound",
+      "title": "Couples’ charts and age",
       "category": "confounded",
-      "verdict": "Confounded",
-      "sample": "~4,000 couples, 700+ features",
-      "finding": "Outer-planet machine-learning lift traced back to shared birth-cohort artifacts."
+      "verdict": "Other causes",
+      "sample": "About 4,000 couples",
+      "finding": "What looked like a pattern came from couples being born around the same time."
     },
     {
       "id": "17",
-      "title": "Planetary Alignment & Historical Events",
+      "title": "Planet line-ups and history",
       "category": "exploratory",
-      "verdict": "Exploratory",
-      "sample": "N = 498 events (1666–2023)",
-      "finding": "Reported elevated continuous cosine clustering; requires independent replication before drawing claims."
+      "verdict": "Early idea",
+      "sample": "498 events, 1666 to 2023",
+      "finding": "One study reported a pattern. Others need to repeat it before anyone can rely on it."
     },
     {
       "id": "18",
-      "title": "Solar House System (Surya Lagna)",
+      "title": "Houses counted from the Sun",
       "category": "exploratory",
-      "verdict": "Exploratory",
-      "sample": "N = 86 celebrities",
-      "finding": "Small-sample exploratory lift over Sun-sign baseline without requiring birth times; unverified outside sample."
+      "verdict": "Early idea",
+      "sample": "86 celebrities",
+      "finding": "It did slightly better than Sun signs in a very small group. Nobody has confirmed it yet."
     }
   ]
 }

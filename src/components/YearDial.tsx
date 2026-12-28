@@ -61,7 +61,7 @@ export const YearDial: React.FC<YearDialProps> = ({
   return (
     <div className="year-dial-wrap">
       <div className="year-dial-header">
-        <span className="micro-label">Year Dial (Scrub Live)</span>
+        <span className="micro-label">Slide to change the year</span>
         <span className="year-dial-readout" aria-live="polite">
           {year}
         </span>
@@ -80,7 +80,7 @@ export const YearDial: React.FC<YearDialProps> = ({
           className={`year-dial-track${dragging ? ' is-dragging' : ''}`}
           role="slider"
           tabIndex={0}
-          aria-label="Scrub birth year"
+          aria-label="Birth year slider"
           aria-valuemin={min}
           aria-valuemax={max}
           aria-valuenow={year}
@@ -121,7 +121,7 @@ export const YearDial: React.FC<YearDialProps> = ({
         </button>
       </div>
       <p className="year-dial-hint">
-        Drag ruler or use arrow keys ({min}–{max} verified lunar-new-year span)
+        Drag the ruler, or type any year above.
       </p>
     </div>
   );

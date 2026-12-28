@@ -15,6 +15,8 @@ const MONTHS = [
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
 ];
 
+const dateLabel = (d: BirthInput) => `${d.day} ${MONTHS[d.month - 1]} ${d.year}`;
+
 export const CompareDates: React.FC<CompareDatesProps> = ({
   primaryInput,
   primaryRanked,
@@ -51,9 +53,9 @@ export const CompareDates: React.FC<CompareDatesProps> = ({
     <div className="compare-wrap">
       <div className="compare-toggle-row">
         <div>
-          <span className="micro-inline">Compare Two Dates</span>
+          <span className="micro-inline">Compare two birth dates</span>
           <span className="compare-sub">
-            Creative thematic overlap only — never relationship compatibility.
+            See which themes they share. This is for fun, not a relationship score.
           </span>
         </div>
         <button
@@ -62,7 +64,7 @@ export const CompareDates: React.FC<CompareDatesProps> = ({
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? 'Hide comparison' : 'Compare date'}
+          {open ? 'Hide comparison' : 'Compare'}
         </button>
       </div>
 
@@ -70,7 +72,7 @@ export const CompareDates: React.FC<CompareDatesProps> = ({
         <div className="compare-panel">
           <div className="compare-inputs">
             <label className="field">
-              <span className="micro-label">Second Month</span>
+              <span className="micro-label">Second month</span>
               <select
                 className="hairline-input"
                 value={other.month}
@@ -109,11 +111,11 @@ export const CompareDates: React.FC<CompareDatesProps> = ({
           </div>
 
           <p className="compare-note">
-            Comparing <strong>{primaryInput.year}-{String(primaryInput.month).padStart(2, '0')}-{String(primaryInput.day).padStart(2, '0')}</strong> (solid bar) against{' '}
-            <strong>{other.year}-{String(other.month).padStart(2, '0')}-{String(other.day).padStart(2, '0')}</strong> (muted bar).{' '}
+            Comparing <strong>{dateLabel(primaryInput)}</strong> (dark bar) with{' '}
+            <strong>{dateLabel(other)}</strong> (light bar).{' '}
             {sharedTop
-              ? `Both share ${sharedTop} as their top-ranked theme.`
-              : `Top themes differ: ${primaryRanked[0].theme.label} vs. ${otherRanked[0].theme.label}.`}
+              ? `Both share ${sharedTop} as their strongest theme.`
+              : `The strongest themes are ${primaryRanked[0].theme.label} and ${otherRanked[0].theme.label}.`}
           </p>
 
           <div className="compare-bars">

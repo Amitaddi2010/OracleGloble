@@ -19,13 +19,12 @@ export const PlanetaryAtlas: React.FC<PlanetaryAtlasProps> = ({
       <div className="section-head section-head-row">
         <div>
           <h2 id="planets-heading" className="whisper-heading on-dark">
-            Seven Planets
+            Seven planets, seven days
           </h2>
           <p className="section-note on-dark-muted">
-            Classical rulers shared by Western astrology and Jyotisha. Select any sphere to focus its daily ritual.
+            Each day of the week belongs to a planet. Tap one to see its small ritual.
           </p>
         </div>
-        <span className="pill-tag pill-tag-dark">Navagraha · Classical VII</span>
       </div>
 
       <div className="planet-gallery" role="list">

@@ -24,6 +24,11 @@ function loadImage(src: string): Promise<HTMLImageElement> {
  * Exports a crisp 1080×1350 editorial PNG atlas card purely on-device via Canvas,
  * plus an opt-in shareable URL hash copier.
  */
+const MONTHS = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+];
+
 export const PosterExport: React.FC<PosterExportProps> = ({
   birthInput,
   rankedThemes,
@@ -86,17 +91,17 @@ export const PosterExport: React.FC<PosterExportProps> = ({
       ctx.stroke();
       ctx.font = '400 13px Inter, Arial, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('FANTASY ENTERTAINMENT', 886, 96);
+      ctx.fillText('FOR REFLECTION', 886, 96);
       ctx.textAlign = 'left';
 
       // Display Title & Date
-      const dateStr = `${birthInput.year}-${String(birthInput.month).padStart(2, '0')}-${String(birthInput.day).padStart(2, '0')}${birthInput.time ? ` · ${birthTimeLabel(birthInput)}` : ''}`;
+      const dateStr = `${birthInput.day} ${MONTHS[birthInput.month - 1]} ${birthInput.year}${birthInput.time ? ` · ${birthTimeLabel(birthInput)}` : ''}`;
       ctx.font = '300 92px Inter, Arial, sans-serif';
       ctx.fillText('Oracle Globe', 68, 300);
       ctx.font = '300 28px Inter, Arial, sans-serif';
       ctx.fillStyle = 'rgba(255,255,255,0.88)';
       ctx.fillText(dateStr, 72, 360);
-      ctx.fillText(`Ruling sphere — ${planet.name} (${planet.sanskrit})`, 72, 405);
+      ctx.fillText(`Planet of the day: ${planet.name} (${planet.sanskrit})`, 72, 405);
 
       // Draw planet image inside upper right
       try {
@@ -112,10 +117,10 @@ export const PosterExport: React.FC<PosterExportProps> = ({
       // Rankings on pure white lower field
       ctx.fillStyle = '#000000';
       ctx.font = '300 44px Inter, Arial, sans-serif';
-      ctx.fillText('Agreement Index', 68, 660);
+      ctx.fillText('My main themes', 68, 660);
       ctx.fillStyle = '#6d6d6d';
       ctx.font = '400 18px Inter, Arial, sans-serif';
-      ctx.fillText('Weighted symbolic consensus across six traditions — never accuracy.', 68, 698);
+      ctx.fillText('How strongly six traditions agree on each theme. For reflection, not prediction.', 68, 698);
 
       let y = 768;
       ctx.strokeStyle = '#000000';
@@ -157,7 +162,7 @@ export const PosterExport: React.FC<PosterExportProps> = ({
       // Footer credit
       ctx.fillStyle = '#6d6d6d';
       ctx.font = '400 17px Inter, Arial, sans-serif';
-      ctx.fillText('Created by Prachi Singh Shekhawat · Designed & developed by Amit Raj Saraswat', 68, H - 72);
+      ctx.fillText('Created by Prachi Singh Shekhawat · Designed and developed by Amit Raj Saraswat', 68, H - 72);
       ctx.fillText('Generated in your browser', 68, H - 42);
 
       const url = canvas.toDataURL('image/png');
@@ -165,9 +170,9 @@ export const PosterExport: React.FC<PosterExportProps> = ({
       a.href = url;
       a.download = `oracle-globe-${birthInput.year}-${String(birthInput.month).padStart(2, '0')}-${String(birthInput.day).padStart(2, '0')}.png`;
       a.click();
-      setStatus('Poster downloaded locally.');
+      setStatus('Saved to your downloads.');
     } catch {
-      setStatus('Could not export poster in this browser.');
+      setStatus('The picture could not be made in this browser.');
     }
   };
 
@@ -175,20 +180,20 @@ export const PosterExport: React.FC<PosterExportProps> = ({
     const shareUrl = shareUrlBuilder();
     try {
       await navigator.clipboard.writeText(shareUrl);
-      setStatus('Local hash link copied (date & weights encoded in URL fragment only).');
+      setStatus('Link copied. It includes the birth details shown here.');
     } catch {
       window.history.replaceState(null, '', shareUrl);
-      setStatus('URL hash updated in address bar.');
+      setStatus('The link is now in the address bar. It includes the birth details shown here.');
     }
   };
 
   return (
     <div className="poster-bar">
       <button type="button" className="ghost-pill ghost-pill-light" onClick={handleDownloadPoster}>
-        Download Atlas Card (PNG)
+        Save as a picture
       </button>
       <button type="button" className="ghost-pill ghost-pill-light" onClick={handleCopyShareLink}>
-        Copy shareable link
+        Copy a link
       </button>
       {status && (
         <span className="poster-status" role="status" aria-live="polite">

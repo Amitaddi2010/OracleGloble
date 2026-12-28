@@ -104,7 +104,7 @@ export const SuryaLagnaWheel: React.FC<SuryaLagnaWheelProps> = ({ birthInput }) 
       <div className="surya-header">
         <div>
           <span className="micro-label">
-            {rising ? 'Lagna · Your rising-sign house wheel' : 'Surya Lagna · Your Sun-based house wheel (exploratory)'}
+            {rising ? 'Lagna · Your rising-sign house wheel' : 'Surya Lagna · Your Sun-based house wheel'}
           </span>
           <p className="surya-sub">
             {rising
@@ -132,8 +132,8 @@ export const SuryaLagnaWheel: React.FC<SuryaLagnaWheelProps> = ({ birthInput }) 
         <div className="confound-banner" role="note">
           <strong>Why people born close together look alike:</strong> Jupiter stays in a sign for about a
           year, Saturn for 2.5, Uranus for 7 and Neptune for 14. They are highlighted here and the fast
-          planets are faded. A study that ignores this can mistake shared birth years for an astrological
-          pattern (Projects 30 and 36).
+          planets are faded. A study that ignores this can mistake shared birth years for an
+          astrological pattern.
         </div>
       )}
 
@@ -303,7 +303,7 @@ export const SuryaLagnaWheel: React.FC<SuryaLagnaWheelProps> = ({ birthInput }) 
               ))}
             </ul>
             <p className="surya-note-small">
-              Independent exploratory projects, not peer reviewed. None of them tests this exact house.
+              One author’s own studies, not formally checked by others. None of them tests this exact house.
             </p>
           </details>
 

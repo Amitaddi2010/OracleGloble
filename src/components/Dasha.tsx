@@ -26,6 +26,8 @@ const LordArt: React.FC<{ lord: DashaLord }> = ({ lord }) => {
 export const Dasha: React.FC<{ birthInput: BirthInput }> = ({ birthInput }) => {
   const headingId = useId();
   const [now] = useState(() => new Date());
+  // Open beside the text on wide screens, folded under it on phones
+  const [wide] = useState(() => window.matchMedia('(min-width: 800px)').matches);
   const { nakshatra, birth, periods, unsure } = useMemo(() => computeDasha(birthInput, now), [birthInput, now]);
   const current = periodAt(periods, now);
   const currentSub = current && periodAt(current.subs, now);
@@ -108,8 +110,8 @@ export const Dasha: React.FC<{ birthInput: BirthInput }> = ({ birthInput }) => {
           <p>{theme.about}</p>
           <p><strong>Ask yourself:</strong> {theme.ask}</p>
         </div>
-        <div>
-          <h4>Sub-periods (antardasha)</h4>
+        <details className="kundli-fold" open={wide}>
+          <summary>Sub-periods (antardasha)</summary>
           <ol>
             {shown.subs.map((s) => (
               <li key={s.lord} className={s === currentSub ? 'is-now' : undefined}>
@@ -119,7 +121,7 @@ export const Dasha: React.FC<{ birthInput: BirthInput }> = ({ birthInput }) => {
               </li>
             ))}
           </ol>
-        </div>
+        </details>
       </div>
 
       <p className="kundli-method">

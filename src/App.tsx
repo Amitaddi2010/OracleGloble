@@ -227,7 +227,7 @@ export default function App() {
 
   const handleWebGLUnavailable = useCallback(() => {
     setUse2D(true);
-    setWebglReason('WebGL unavailable — showing the 2D celestial planisphere.');
+    setWebglReason('This browser can’t show the 3D globe, so here is the flat chart.');
   }, []);
 
   const shareUrlBuilder = useCallback(() => {
@@ -530,8 +530,13 @@ export default function App() {
         onOpenApp={() => openDashboard()}
         onOpenEvidence={() => {
           openDashboard('research');
-          // The heading exists only once the dashboard has been drawn
-          window.setTimeout(() => document.getElementById('evidence-heading')?.scrollIntoView(), 100);
+          // The section exists only once the dashboard has been drawn
+          window.setTimeout(() => {
+            const evidence = document.getElementById('evidence') as HTMLDetailsElement | null;
+            if (!evidence) return;
+            evidence.open = true;
+            evidence.scrollIntoView();
+          }, 100);
         }}
         onOpenAuth={openAuth}
       />

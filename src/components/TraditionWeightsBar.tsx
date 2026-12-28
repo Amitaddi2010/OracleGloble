@@ -21,10 +21,10 @@ export const TraditionWeightsBar: React.FC<TraditionWeightsBarProps> = ({
       <div className="section-head section-head-row">
         <div>
           <h2 id="traditions-heading" className="whisper-heading on-dark">
-            Six Traditions
+            Your sign in each tradition
           </h2>
           <p className="section-note on-dark-muted">
-            Adjust weights from 0.25× to 2.00× with Less and Like. Shifts agreement scores only.
+            Tap Like on the ones that speak to you, and they count for more in your main themes.
           </p>
         </div>
         <button
@@ -33,7 +33,7 @@ export const TraditionWeightsBar: React.FC<TraditionWeightsBarProps> = ({
           onClick={onResetWeights}
           disabled={isDefault}
         >
-          Reset weights
+          Count all equally
         </button>
       </div>
 
@@ -53,10 +53,10 @@ export const TraditionWeightsBar: React.FC<TraditionWeightsBarProps> = ({
                     <span className="trad-index">{m.tradition.roman}</span>
                     <span className="trad-name">{m.tradition.shortName}</span>
                     {m.tradition.modernInvention && (
-                      <span className="pill-tag pill-tag-solid-white">Modern invention</span>
+                      <span className="pill-tag pill-tag-solid-white">Invented in 1948</span>
                     )}
                     {m.entry.sourceStatus === 'flagged_no_source' && (
-                      <span className="pill-tag pill-tag-dark">No primary source</span>
+                      <span className="pill-tag pill-tag-dark">No old source found</span>
                     )}
                   </div>
                   <div className="trad-sign">{m.entry.sign}</div>
@@ -70,12 +70,16 @@ export const TraditionWeightsBar: React.FC<TraditionWeightsBarProps> = ({
                 />
               </div>
               <p className="trad-interp">{m.entry.interpretation}</p>
-              <div className="trad-meta">{m.computedDetail}</div>
               {m.boundaryFlag && (
                 <div className="trad-boundary" role="note">
-                  Boundary — {m.boundaryFlag}
+                  {m.boundaryFlag}
                 </div>
               )}
+
+              <details className="trad-meta">
+                <summary>How this was worked out</summary>
+                {m.computedDetail}
+              </details>
 
               <div className="trad-controls">
                 <button
@@ -88,7 +92,7 @@ export const TraditionWeightsBar: React.FC<TraditionWeightsBarProps> = ({
                   Less
                 </button>
                 <span className="trad-weight-readout" aria-live="polite">
-                  {m.userWeight.toFixed(2)}×
+                  Counts {Number(m.userWeight.toFixed(2))}×
                 </span>
                 <button
                   type="button"

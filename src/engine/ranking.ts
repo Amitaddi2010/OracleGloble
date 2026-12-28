@@ -110,22 +110,22 @@ function buildWhyThisRank(
   diverging: ThemeContributionRow[],
 ): string {
   const top = sorted.slice(0, 2);
-  const topPhrase = top.map((c) => `${c.traditionName} (${c.sign}, ${c.entryWeight}/10)`).join(' and ');
+  const topPhrase = top.map((c) => `${c.traditionName} (${c.sign})`).join(' and ');
 
   if (agreeingCount >= 5) {
-    return `${agreeingCount} of 6 traditions emphasize ${themeLabel.toLowerCase()} (7+/10), led by ${topPhrase}.`;
+    return `${agreeingCount} of 6 traditions point strongly to ${themeLabel.toLowerCase()}, led by ${topPhrase}.`;
   }
   if (agreeingCount >= 3) {
     const contrast =
       diverging.length > 0
-        ? ` ${diverging[0].traditionName} (${diverging[0].entryWeight}/10) pulls least toward it.`
+        ? ` ${diverging[0].traditionName} points to it least.`
         : '';
-    return `${agreeingCount} of 6 traditions lean toward ${themeLabel.toLowerCase()}, headed by ${topPhrase}.${contrast}`;
+    return `${agreeingCount} of 6 traditions point to ${themeLabel.toLowerCase()}, led by ${topPhrase}.${contrast}`;
   }
   if (agreeingCount >= 1) {
-    return `Only ${agreeingCount} of 6 traditions place strong emphasis on ${themeLabel.toLowerCase()} — chiefly ${topPhrase} — keeping this lower on the shared index.`;
+    return `Only ${agreeingCount} of 6 traditions ${agreeingCount === 1 ? 'points' : 'point'} strongly to ${themeLabel.toLowerCase()}. ${topPhrase} come closest.`;
   }
-  return `No tradition scores ${themeLabel.toLowerCase()} at 7 or above for this date; ${topPhrase} remain the modest leaders.`;
+  return `No tradition points strongly to ${themeLabel.toLowerCase()} for this date. ${topPhrase} come closest.`;
 }
 
 /** Get daily ritual for a given JS weekday index (0 = Sunday .. 6 = Saturday). */

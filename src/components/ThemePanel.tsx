@@ -69,18 +69,17 @@ export const ThemePanel: React.FC<ThemePanelProps> = ({
         <section className="editorial-section" aria-labelledby="ranked-themes-heading">
           <div className="section-head">
             <h2 id="ranked-themes-heading" className="whisper-heading">
-              Your Birth Blueprint
+              Your main themes
             </h2>
             <p className="section-note">
-              Your long-term themes across all six traditions — open any row to see why it ranked here and check the exact math.
+              The themes that all six traditions suggest for your birth date, strongest first. Tap one to see why.
             </p>
           </div>
 
           <details className="math-formula-details">
             <summary className="math-formula-summary">How this score is calculated</summary>
             <p className="formula-line">
-              <span>Each tradition scores a theme from 1–10. We average those scores using your custom weights (never called accuracy):</span>
-              <code>Score = (Σ (entryWeight × userWeight) ÷ Σ (10 × userWeight)) × 100</code>
+              <span>Each tradition gives a theme 1 to 10 points. We average them, counting the traditions you like more. The score shows how much they agree, not how true it is.</span>
             </p>
           </details>
 
@@ -107,7 +106,7 @@ export const ThemePanel: React.FC<ThemePanelProps> = ({
                     <span className="rank-name-block">
                       <span className="rank-title">{rt.theme.label}</span>
                       <span className="rank-meta">
-                        {rt.theme.latin} · {rt.agreeingCount}/6 agree (7+)
+                        {rt.agreeingCount} of 6 agree
                       </span>
                     </span>
                     <span className="rank-meter" aria-hidden="true">
@@ -123,18 +122,18 @@ export const ThemePanel: React.FC<ThemePanelProps> = ({
                     <div className="rank-body">
                       <div className="rank-editorial-cols">
                         <p className="why-block">
-                          <span className="micro-label">Why this rank</span>
+                          <span className="micro-label">Why it is here</span>
                           {rt.whyThisRank}
                         </p>
                         <p className="action-block">
-                          <span className="micro-label">One positive action</span>
+                          <span className="micro-label">One thing to try</span>
                           {rt.positiveAction}
                         </p>
                       </div>
 
                       <details className="calc-details">
                         <summary className="math-formula-summary">
-                          See exact math for {rt.theme.label}
+                          See the sums for {rt.theme.label}
                         </summary>
                         <div className="calc-wrap">
                           <table className="calc-table">
@@ -142,9 +141,9 @@ export const ThemePanel: React.FC<ThemePanelProps> = ({
                               <tr>
                                 <th scope="col">Tradition</th>
                                 <th scope="col">Sign</th>
-                                <th scope="col" className="num">Entry</th>
-                                <th scope="col" className="num">Wt.</th>
-                                <th scope="col" className="num">Contrib.</th>
+                                <th scope="col" className="num">Points</th>
+                                <th scope="col" className="num">Counts</th>
+                                <th scope="col" className="num">Total</th>
                               </tr>
                             </thead>
                             <tbody>
@@ -174,7 +173,7 @@ export const ThemePanel: React.FC<ThemePanelProps> = ({
                             </tfoot>
                           </table>
                           <p className="calc-footnotes">
-                            * Modern invention (1948) · † No primary ancient source verified
+                            * Invented in 1948 · † No old source found
                           </p>
                         </div>
                       </details>
@@ -191,10 +190,10 @@ export const ThemePanel: React.FC<ThemePanelProps> = ({
         <section className="editorial-section ritual-section" aria-labelledby="ritual-heading">
           <div className="section-head">
             <h2 id="ritual-heading" className="whisper-heading">
-              Daily Ritual
+              A small ritual for each day
             </h2>
             <p className="section-note">
-              {ritual.dayName} — {ritual.planetaryRuler}
+              {ritual.dayName} belongs to {ritual.planetaryRuler}
             </p>
           </div>
 
@@ -223,7 +222,7 @@ export const ThemePanel: React.FC<ThemePanelProps> = ({
                 />
                 <div className="ritual-planet-caption">
                   <div>
-                    <div className="micro-label on-dark-label">Ruling sphere · {ritual.dayName}</div>
+                    <div className="micro-label on-dark-label">Planet of {ritual.dayName}</div>
                     <div className="ritual-planet-title">
                       {planet.name} <span>({planet.sanskrit})</span>
                     </div>
@@ -241,9 +240,8 @@ export const ThemePanel: React.FC<ThemePanelProps> = ({
                 <div>
                   <div className="micro-label">Weekday colour</div>
                   <div className="ritual-value">
-                    {ritual.colorName} ({ritual.colorHex})
+                    {ritual.colorName}
                   </div>
-                  <div className="ritual-sub">{ritual.colorNote}</div>
                 </div>
               </div>
 
@@ -257,7 +255,7 @@ export const ThemePanel: React.FC<ThemePanelProps> = ({
             </div>
 
             <div className="ritual-col">
-              <div className="micro-label">Surya Namaskar (Gentle Sequence)</div>
+              <div className="micro-label">Surya Namaskar (gentle version)</div>
               <p className="ritual-sub">{ritual.suryaFocus}</p>
               <ol className="surya-list">
                 {ritual.suryaSteps.map((step, i) => (

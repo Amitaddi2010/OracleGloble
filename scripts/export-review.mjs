@@ -27,6 +27,10 @@ for (const [planet, list] of Object.entries(houses.planets)) {
     if (note.classical) add('House wheel', item, `Paraphrase of ch. XX st. ${note.verse}`, note.classical);
   }
 }
+const { traditions } = JSON.parse(readFileSync('src/data/traditions.json', 'utf8'));
+for (const t of traditions) {
+  for (const e of t.entries) add(`Sign meanings: ${t.shortName}`, e.sign, 'Meaning', e.interpretation);
+}
 const dasha = JSON.parse(readFileSync('src/data/dashaThemes.json', 'utf8'));
 for (const [lord, text] of Object.entries(dasha.lords)) {
   add('Dasha', `${lord} period`, 'Theme', text.theme);

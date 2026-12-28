@@ -237,7 +237,7 @@ export function matchWestern(input: BirthInput): MatchedTraditionResult {
     tradition,
     entry,
     boundaryFlag: isCusp
-      ? 'Cusp date: exact solar ingress can shift by ±1 day depending on birth time and leap-year cycle.'
+      ? 'This date is on the edge of two signs. The Sun changes sign at a slightly different time each year, so yours could be the neighbouring one.'
       : null,
     computedDetail: `Ephemeris Sun ${sunLon.toFixed(2)}° (${signDeg.toFixed(1)}° in band, ${timeNote})`,
     userWeight: 1,
@@ -266,7 +266,7 @@ export function matchVedic(input: BirthInput): MatchedTraditionResult {
     tradition,
     entry,
     boundaryFlag: isBoundary
-      ? 'Sankranti boundary (sandhi): solar ingress depends on exact birth time and place.'
+      ? 'The Sun changed sign close to this date, so an exact birth time and city matter here.'
       : null,
     computedDetail: `Sidereal Sun ${siderealLon.toFixed(1)}° (Lahiri −${ayanamsa.toFixed(2)}°)${moonLabel}${
       ascendant === null ? '' : ` · Rising ${VEDIC_RASHI_SHORT[Math.floor(mod(ascendant - ayanamsa, 360) / 30)]}`
@@ -367,12 +367,12 @@ export function matchChinese(input: BirthInput): MatchedTraditionResult {
   if (Math.abs(diffDays) <= 2) {
     boundaryFlag =
       diffDays < 0
-        ? `Falls ${Math.abs(diffDays)} day${Math.abs(diffDays) === 1 ? '' : 's'} before ${year} Lunar New Year (${cny.month}/${cny.day}), so lunar year ${zodiacYear} applies.`
+        ? `This is ${Math.abs(diffDays)} day${Math.abs(diffDays) === 1 ? '' : 's'} before ${year} Lunar New Year, so it still belongs to the ${zodiacYear} lunar year.`
         : diffDays === 0
-          ? `Falls directly on ${year} Lunar New Year (${cny.month}/${cny.day}) — first day of ${entry.sign}.`
-          : `Falls ${diffDays} day${diffDays === 1 ? '' : 's'} after ${year} Lunar New Year (${cny.month}/${cny.day}).`;
+          ? `This falls directly on ${year} Lunar New Year, the first day of ${entry.sign}.`
+          : `This is ${diffDays} day${diffDays === 1 ? '' : 's'} after ${year} Lunar New Year.`;
   } else if (!cny.verified) {
-    boundaryFlag = `Outside 1950–2030 verified Spring Festival table; estimated CNY ${cny.month}/${cny.day}.`;
+    boundaryFlag = `The Lunar New Year date for ${year} is an estimate, so a birthday in January or February may belong to the neighbouring sign.`;
   }
 
   return {
@@ -414,11 +414,11 @@ export function matchNumerology(input: BirthInput): MatchedTraditionResult {
     tradition,
     entry,
     boundaryFlag: isMaster
-      ? `Master number ${lifePath} preserved (reduces further to ${reduceWithMasters(
+      ? `Master number ${lifePath} is kept as it is. Some systems reduce it to ${reduceWithMasters(
           String(lifePath)
             .split('')
             .reduce((a, c) => a + Number(c), 0),
-        )} in systems without master numbers).`
+        )}.`
       : null,
     computedDetail: `M(${month}→${rM}) + D(${day}→${rD}) + Y(${year}→${rY}) = ${rawTotal} → ${lifePath}`,
     userWeight: 1,
@@ -462,7 +462,7 @@ export function matchMayan(input: BirthInput): MatchedTraditionResult {
     entry,
     boundaryFlag:
       year === 2012 && month === 12 && day === 21
-        ? "GMT 584283 calibration anchor: 13.0.0.0.0 4 Ajaw (Ahau) 3 K'ank'in."
+        ? 'This is the famous date when a long cycle of the Mayan calendar ended.'
         : null,
     computedDetail: `${coefficient} ${entry.sign} · ${haabLabel} · LC ${baktun}.${katun}.${tun}.${uinal}.${kin}`,
     userWeight: 1,
@@ -481,7 +481,7 @@ export function matchCeltic(input: BirthInput): MatchedTraditionResult {
       tradition,
       entry,
       boundaryFlag:
-        'Solstice intercalary "Nameless Day" between Elder and Birch in Robert Graves’s 1948 poetic calendar.',
+        'This is the one “nameless day” that Robert Graves left between the Elder and Birch months.',
       computedDetail: 'Modern invention (1948) · Intercalary day Dec 23',
       userWeight: 1,
     };
@@ -520,7 +520,7 @@ export function matchCeltic(input: BirthInput): MatchedTraditionResult {
     tradition,
     entry,
     boundaryFlag: isEdge
-      ? 'Month transition boundary inside Graves’s 13×28+1 modern poetic calendar.'
+      ? 'This date is on the edge of two tree months.'
       : null,
     computedDetail: `Modern invention (1948) · ${entry.dateRule}`,
     userWeight: 1,

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "editorialDisclaimer": "Oracle Globe is a fantasy entertainment atlas exploring symbolic motifs across six cultural and literary calendars. Numeric theme weights (1–10) are editorial synthesis values designed solely to compare thematic emphasis across systems—they are not historical formulas, scientific measurements, or claims of predictive accuracy.",
+  "editorialDisclaimer": "Oracle Globe is for entertainment and reflection. The 1 to 10 points for each theme were chosen for this app so that six traditions can be compared. They do not come from old texts, they are not scientific, and they do not predict anything.",
   "themes": [
     {
       "key": "career",
@@ -92,7 +92,7 @@
       "eraNote": "Hellenistic tropical zodiac (c. 2nd century CE)",
       "modernInvention": false,
       "boundaryNote": "Standard calendar cusps shift slightly around leap years; exact solar ingress depends on birth time and year.",
-      "weightDisclaimer": "Sign names and seasonal order draw on classical Hellenistic astrology; 1–10 theme weights are modern editorial synthesis.",
+      "weightDisclaimer": "The sign names and their order come from ancient Greek astrology. The 1 to 10 points for each theme were chosen for this app.",
       "nodeLatDeg": 48,
       "nodeLonDeg": -40,
       "entries": [
@@ -103,7 +103,7 @@
           "dateRule": "Mar 21 – Apr 19",
           "themes": ["career", "growth"],
           "weights": { "career": 9, "growth": 8, "connection": 4, "creativity": 7, "calm": 2 },
-          "interpretation": "Vernal spark and direct initiative; favors starting visible projects and testing bold sketches in daylight.",
+          "interpretation": "You like to get things started. Bold ideas and quick first steps suit you.",
           "source": "Claudius Ptolemy, Tetrabiblos, Book I (c. 150 CE)",
           "sourceStatus": "verified",
           "sourceNote": "Classical equinoctial tropical zodiac framework; modern psychological theme wording is editorial."
@@ -115,7 +115,7 @@
           "dateRule": "Apr 20 – May 20",
           "themes": ["calm", "career"],
           "weights": { "career": 7, "growth": 4, "connection": 6, "creativity": 7, "calm": 9 },
-          "interpretation": "Patient steadiness and tactile craftsmanship; favors finishing well-made things at an unhurried tempo.",
+          "interpretation": "You are patient and good with your hands. You like to finish things well, in your own time.",
           "source": "Claudius Ptolemy, Tetrabiblos, Book I (c. 150 CE)",
           "sourceStatus": "verified"
         },
@@ -126,7 +126,7 @@
           "dateRule": "May 21 – Jun 20",
           "themes": ["growth", "connection", "creativity"],
           "weights": { "career": 5, "growth": 8, "connection": 9, "creativity": 8, "calm": 3 },
-          "interpretation": "Nimble curiosity and conversational range; thrives on comparing notes, sketching analogies, and lively exchange.",
+          "interpretation": "You are curious and easy to talk to. You enjoy swapping ideas and learning from people.",
           "source": "Claudius Ptolemy, Tetrabiblos, Book I (c. 150 CE)",
           "sourceStatus": "verified"
         },
@@ -137,7 +137,7 @@
           "dateRule": "Jun 21 – Jul 22",
           "themes": ["connection", "calm"],
           "weights": { "career": 4, "growth": 5, "connection": 9, "creativity": 6, "calm": 9 },
-          "interpretation": "Protective warmth and deep memory; honors shelter, loyal companionship, and quiet seasonal rhythms.",
+          "interpretation": "You are warm and protective. Home, close friends and good memories matter to you.",
           "source": "Claudius Ptolemy, Tetrabiblos, Book I (c. 150 CE)",
           "sourceStatus": "verified"
         },
@@ -148,7 +148,7 @@
           "dateRule": "Jul 23 – Aug 22",
           "themes": ["creativity", "career"],
           "weights": { "career": 8, "growth": 6, "connection": 7, "creativity": 10, "calm": 3 },
-          "interpretation": "Warm theatrical presence and generous expression; invites joyful making and confident stewardship of a room.",
+          "interpretation": "You are generous and expressive. You enjoy making things and lifting the mood of a room.",
           "source": "Claudius Ptolemy, Tetrabiblos, Book I (c. 150 CE)",
           "sourceStatus": "verified"
         },
@@ -159,7 +159,7 @@
           "dateRule": "Aug 23 – Sep 22",
           "themes": ["career", "calm"],
           "weights": { "career": 9, "growth": 7, "connection": 4, "creativity": 5, "calm": 8 },
-          "interpretation": "Careful observation and quiet refinement; finds satisfaction in tidy systems, lucid editing, and modest service.",
+          "interpretation": "You notice details others miss. Tidy systems and useful work feel good to you.",
           "source": "Claudius Ptolemy, Tetrabiblos, Book I (c. 150 CE)",
           "sourceStatus": "verified"
         },
@@ -170,7 +170,7 @@
           "dateRule": "Sep 23 – Oct 22",
           "themes": ["connection", "calm", "creativity"],
           "weights": { "career": 5, "growth": 5, "connection": 9, "creativity": 8, "calm": 8 },
-          "interpretation": "Equinoctial poise and diplomatic ear; seeks graceful proportion in dialogue, design, and shared agreements.",
+          "interpretation": "You value fairness and good manners. You help people find a balance.",
           "source": "Claudius Ptolemy, Tetrabiblos, Book I (c. 150 CE)",
           "sourceStatus": "verified"
         },
@@ -181,7 +181,7 @@
           "dateRule": "Oct 23 – Nov 21",
           "themes": ["growth", "career"],
           "weights": { "career": 8, "growth": 9, "connection": 6, "creativity": 6, "calm": 4 },
-          "interpretation": "Concentrated inquiry and emotional candor; favors going beneath surface chatter toward lasting insight.",
+          "interpretation": "You look below the surface. Honest feelings and deep questions interest you.",
           "source": "Claudius Ptolemy, Tetrabiblos, Book I (c. 150 CE)",
           "sourceStatus": "verified"
         },
@@ -192,7 +192,7 @@
           "dateRule": "Nov 22 – Dec 21",
           "themes": ["growth", "creativity"],
           "weights": { "career": 6, "growth": 10, "connection": 7, "creativity": 8, "calm": 3 },
-          "interpretation": "Wide-horizon optimism and love of study; drawn to maps, philosophy, candid humor, and open roads.",
+          "interpretation": "You are hopeful and love to learn. Travel, big ideas and good humour suit you.",
           "source": "Claudius Ptolemy, Tetrabiblos, Book I (c. 150 CE)",
           "sourceStatus": "verified"
         },
@@ -203,7 +203,7 @@
           "dateRule": "Dec 22 – Jan 19",
           "themes": ["career", "calm"],
           "weights": { "career": 10, "growth": 6, "connection": 4, "creativity": 4, "calm": 7 },
-          "interpretation": "Solstice discipline and long-arc architecture; values dependable craftsmanship built step by measured step.",
+          "interpretation": "You are disciplined and think long term. You build things one steady step at a time.",
           "source": "Claudius Ptolemy, Tetrabiblos, Book I (c. 150 CE)",
           "sourceStatus": "verified"
         },
@@ -214,7 +214,7 @@
           "dateRule": "Jan 20 – Feb 18",
           "themes": ["creativity", "connection", "growth"],
           "weights": { "career": 6, "growth": 8, "connection": 8, "creativity": 9, "calm": 5 },
-          "interpretation": "Inventive fellowship and unconventional perspective; enjoys imagining fairer tools and shared civic projects.",
+          "interpretation": "You see things differently. You enjoy new ideas and working with others for a good cause.",
           "source": "Claudius Ptolemy, Tetrabiblos, Book I (c. 150 CE)",
           "sourceStatus": "verified"
         },
@@ -225,7 +225,7 @@
           "dateRule": "Feb 19 – Mar 20",
           "themes": ["calm", "creativity"],
           "weights": { "career": 3, "growth": 6, "connection": 7, "creativity": 9, "calm": 10 },
-          "interpretation": "Dreamlike empathy and poetic resonance; lends gentle imagination to music, quiet listening, and reflection.",
+          "interpretation": "You are gentle and imaginative. Music, quiet and kindness come naturally to you.",
           "source": "Claudius Ptolemy, Tetrabiblos, Book I (c. 150 CE)",
           "sourceStatus": "verified"
         }
@@ -239,7 +239,7 @@
       "eraNote": "Sidereal solar Rashi via Lahiri ayanamsa",
       "modernInvention": false,
       "boundaryNote": "Approximated using solar longitude shifted by Lahiri ayanamsa (~23.85° at J2000 + 50.29\"/yr precession) without birth time or location. Traditional Jyotisha prioritizes Moon Rashi and Lagna.",
-      "weightDisclaimer": "Rashi names derive from classical Jyotisha; solar-only simplification and 1–10 theme weights are editorial atlas synthesis.",
+      "weightDisclaimer": "The rashi names come from classical Jyotisha. Using only the Sun here is a simplification. The 1 to 10 points for each theme were chosen for this app.",
       "nodeLatDeg": 24,
       "nodeLonDeg": 82,
       "entries": [
@@ -250,7 +250,7 @@
           "dateRule": "Sidereal 0° – 30° (~Apr 14 – May 14)",
           "themes": ["career", "growth"],
           "weights": { "career": 9, "growth": 7, "connection": 4, "creativity": 6, "calm": 2 },
-          "interpretation": "Energetic pioneering temperament linked to Mangala symbolism; favors clear action and courageous beginnings.",
+          "interpretation": "Energetic and brave, linked with Mars. Clear action and new beginnings suit this sign.",
           "source": "Brihat Parashara Hora Shastra (traditional attribution to Parashara)",
           "sourceStatus": "verified"
         },
@@ -261,7 +261,7 @@
           "dateRule": "Sidereal 30° – 60° (~May 15 – Jun 14)",
           "themes": ["calm", "creativity"],
           "weights": { "career": 6, "growth": 4, "connection": 6, "creativity": 8, "calm": 9 },
-          "interpretation": "Steadfast appreciation of beauty, music, and form; favors patient cultivation over hurried spectacle.",
+          "interpretation": "Steady, and fond of beauty, music and comfort. Good things grow here with patience.",
           "source": "Brihat Parashara Hora Shastra (traditional attribution to Parashara)",
           "sourceStatus": "verified"
         },
@@ -272,7 +272,7 @@
           "dateRule": "Sidereal 60° – 90° (~Jun 15 – Jul 15)",
           "themes": ["growth", "connection"],
           "weights": { "career": 6, "growth": 9, "connection": 8, "creativity": 7, "calm": 3 },
-          "interpretation": "Quick intellect and articulate exchange; enjoys learning through dialogue, reading, and playful synthesis.",
+          "interpretation": "Quick-minded and talkative. This sign learns best through reading, conversation and play.",
           "source": "Brihat Parashara Hora Shastra (traditional attribution to Parashara)",
           "sourceStatus": "verified"
         },
@@ -283,7 +283,7 @@
           "dateRule": "Sidereal 90° – 120° (~Jul 16 – Aug 16)",
           "themes": ["connection", "calm"],
           "weights": { "career": 4, "growth": 5, "connection": 9, "creativity": 5, "calm": 9 },
-          "interpretation": "Receptive lunar steadiness; prioritizes hearth, attentive listening, and gentle care for shared continuity.",
+          "interpretation": "Caring and close to family, linked with the Moon. Listening and looking after others come naturally.",
           "source": "Brihat Parashara Hora Shastra (traditional attribution to Parashara)",
           "sourceStatus": "verified"
         },
@@ -294,7 +294,7 @@
           "dateRule": "Sidereal 120° – 150° (~Aug 17 – Sep 16)",
           "themes": ["career", "creativity"],
           "weights": { "career": 9, "growth": 6, "connection": 6, "creativity": 9, "calm": 4 },
-          "interpretation": "Solar dignity and magnanimous focus; favors honorable stewardship, clear leadership, and expressive craft.",
+          "interpretation": "Dignified and warm-hearted, linked with the Sun. This sign suits leading fairly and creating with pride.",
           "source": "Brihat Parashara Hora Shastra (traditional attribution to Parashara)",
           "sourceStatus": "verified"
         },
@@ -305,7 +305,7 @@
           "dateRule": "Sidereal 150° – 180° (~Sep 17 – Oct 16)",
           "themes": ["career", "growth"],
           "weights": { "career": 9, "growth": 8, "connection": 4, "creativity": 5, "calm": 7 },
-          "interpretation": "Discriminating clarity and practical craft; finds quiet poise through organizing knowledge and useful detail.",
+          "interpretation": "Careful and practical. Sorting, learning and being useful bring calm here.",
           "source": "Brihat Parashara Hora Shastra (traditional attribution to Parashara)",
           "sourceStatus": "verified"
         },
@@ -316,7 +316,7 @@
           "dateRule": "Sidereal 180° – 210° (~Oct 17 – Nov 15)",
           "themes": ["connection", "calm"],
           "weights": { "career": 5, "growth": 5, "connection": 9, "creativity": 7, "calm": 8 },
-          "interpretation": "Weighing fairness and graceful symmetry; encourages tact, mutual respect, and aesthetic balance.",
+          "interpretation": "Fair and tactful. This sign looks for balance, respect and beauty.",
           "source": "Brihat Parashara Hora Shastra (traditional attribution to Parashara)",
           "sourceStatus": "verified"
         },
@@ -327,7 +327,7 @@
           "dateRule": "Sidereal 210° – 240° (~Nov 16 – Dec 15)",
           "themes": ["growth", "calm"],
           "weights": { "career": 7, "growth": 9, "connection": 5, "creativity": 6, "calm": 6 },
-          "interpretation": "Patient depth and steady resolve; drawn to research, hidden patterns, and quiet inward transformation.",
+          "interpretation": "Deep and determined. It suits research, hidden patterns and quiet inner change.",
           "source": "Brihat Parashara Hora Shastra (traditional attribution to Parashara)",
           "sourceStatus": "verified"
         },
@@ -338,7 +338,7 @@
           "dateRule": "Sidereal 240° – 270° (~Dec 16 – Jan 13)",
           "themes": ["growth", "career"],
           "weights": { "career": 7, "growth": 10, "connection": 6, "creativity": 7, "calm": 5 },
-          "interpretation": "Philosophical inquiry linked to Brihaspati; honors teaching, ethical clarity, and widening perspective.",
+          "interpretation": "Thoughtful and open-minded, linked with Jupiter. Teaching, honesty and big questions matter here.",
           "source": "Brihat Parashara Hora Shastra (traditional attribution to Parashara)",
           "sourceStatus": "verified"
         },
@@ -349,7 +349,7 @@
           "dateRule": "Sidereal 270° – 300° (~Jan 14 – Feb 12)",
           "themes": ["career", "calm"],
           "weights": { "career": 10, "growth": 6, "connection": 4, "creativity": 3, "calm": 8 },
-          "interpretation": "Measured endurance linked to Shani symbolism; prizes steady duty, simplicity, and patient construction.",
+          "interpretation": "Patient and hard-working, linked with Saturn. This sign respects duty, simplicity and slow, solid progress.",
           "source": "Brihat Parashara Hora Shastra (traditional attribution to Parashara)",
           "sourceStatus": "verified"
         },
@@ -360,7 +360,7 @@
           "dateRule": "Sidereal 300° – 330° (~Feb 13 – Mar 13)",
           "themes": ["growth", "connection", "creativity"],
           "weights": { "career": 6, "growth": 8, "connection": 8, "creativity": 8, "calm": 6 },
-          "interpretation": "Reflective service and civic imagination; favors thoughtful community effort and independent study.",
+          "interpretation": "Reflective and community-minded. Helping a group and studying alone both suit this sign.",
           "source": "Brihat Parashara Hora Shastra (traditional attribution to Parashara)",
           "sourceStatus": "verified"
         },
@@ -371,7 +371,7 @@
           "dateRule": "Sidereal 330° – 360° (~Mar 14 – Apr 13)",
           "themes": ["calm", "creativity"],
           "weights": { "career": 3, "growth": 7, "connection": 7, "creativity": 9, "calm": 10 },
-          "interpretation": "Contemplative grace and expansive empathy; supports quiet study, artistic nuance, and peaceful rest.",
+          "interpretation": "Gentle and full of feeling. Art, quiet study and rest suit this sign.",
           "source": "Brihat Parashara Hora Shastra (traditional attribution to Parashara)",
           "sourceStatus": "verified"
         }
@@ -385,7 +385,7 @@
       "eraNote": "12-year animal branch cycle (Han dynasty onward)",
       "modernInvention": false,
       "boundaryNote": "Switches on official Lunar New Year (UTC+8 Spring Festival, Jan 21–Feb 20), not January 1. Verified lookup table spans 1950–2030.",
-      "weightDisclaimer": "Animal cycle follows traditional 12-year Earthly Branch order; 1–10 theme weights are editorial atlas synthesis.",
+      "weightDisclaimer": "The animals follow the traditional 12-year order. The 1 to 10 points for each theme were chosen for this app.",
       "nodeLatDeg": 34,
       "nodeLonDeg": 135,
       "entries": [
@@ -396,7 +396,7 @@
           "dateRule": "Lunar years 1960, 1972, 1984, 1996, 2008, 2020...",
           "themes": ["career", "growth"],
           "weights": { "career": 9, "growth": 8, "connection": 6, "creativity": 7, "calm": 3 },
-          "interpretation": "Alert curiosity and swift adaptation; excels at spotting clever routes through intricate puzzles.",
+          "interpretation": "Curious and quick to adapt. The Rat is known for finding clever ways through a problem.",
           "source": "Wang Chong, Lunheng (c. 80 CE), 'Wu Shi' chapter",
           "sourceStatus": "verified"
         },
@@ -407,7 +407,7 @@
           "dateRule": "Lunar years 1961, 1973, 1985, 1997, 2009, 2021...",
           "themes": ["career", "calm"],
           "weights": { "career": 10, "growth": 5, "connection": 5, "creativity": 3, "calm": 8 },
-          "interpretation": "Dependable cadence and quiet endurance; honors honest craftsmanship built row by furrow.",
+          "interpretation": "Dependable and patient. The Ox is known for honest work, done a little at a time.",
           "source": "Wang Chong, Lunheng (c. 80 CE), 'Wu Shi' chapter",
           "sourceStatus": "verified"
         },
@@ -418,7 +418,7 @@
           "dateRule": "Lunar years 1950, 1962, 1974, 1986, 1998, 2010, 2022...",
           "themes": ["career", "creativity"],
           "weights": { "career": 8, "growth": 8, "connection": 5, "creativity": 9, "calm": 2 },
-          "interpretation": "Spirited courage and brisk momentum; energized by fresh horizons and principled independence.",
+          "interpretation": "Brave and full of energy. The Tiger likes fresh challenges and thinking for itself.",
           "source": "Wang Chong, Lunheng (c. 80 CE), 'Wu Shi' chapter",
           "sourceStatus": "verified"
         },
@@ -429,7 +429,7 @@
           "dateRule": "Lunar years 1951, 1963, 1975, 1987, 1999, 2011, 2023...",
           "themes": ["calm", "connection"],
           "weights": { "career": 4, "growth": 5, "connection": 8, "creativity": 7, "calm": 10 },
-          "interpretation": "Diplomatic poise and aesthetic calm; prefers gentle persuasion, thoughtful rooms, and quiet company.",
+          "interpretation": "Calm and tactful. The Rabbit prefers gentle words, pleasant spaces and good company.",
           "source": "Wang Chong, Lunheng (c. 80 CE), 'Wu Shi' chapter",
           "sourceStatus": "verified"
         },
@@ -440,7 +440,7 @@
           "dateRule": "Lunar years 1952, 1964, 1976, 1988, 2000, 2012, 2024...",
           "themes": ["creativity", "career", "growth"],
           "weights": { "career": 9, "growth": 9, "connection": 6, "creativity": 10, "calm": 2 },
-          "interpretation": "Sweeping ambition and mythic imagination; drawn to ambitious collaboration and bold cultural work.",
+          "interpretation": "Ambitious and imaginative. The Dragon enjoys big projects shared with others.",
           "source": "Wang Chong, Lunheng (c. 80 CE), 'Wu Shi' chapter",
           "sourceStatus": "verified"
         },
@@ -451,7 +451,7 @@
           "dateRule": "Lunar years 1953, 1965, 1977, 1989, 2001, 2013, 2025...",
           "themes": ["calm", "growth"],
           "weights": { "career": 7, "growth": 9, "connection": 4, "creativity": 7, "calm": 8 },
-          "interpretation": "Measured intuition and unhurried scrutiny; values elegance, restraint, and deep reading before speaking.",
+          "interpretation": "Thoughtful and observant. The Snake likes to think things through before speaking.",
           "source": "Wang Chong, Lunheng (c. 80 CE), 'Wu Shi' chapter",
           "sourceStatus": "verified"
         },
@@ -462,7 +462,7 @@
           "dateRule": "Lunar years 1954, 1966, 1978, 1990, 2002, 2014, 2026...",
           "themes": ["growth", "connection", "creativity"],
           "weights": { "career": 7, "growth": 10, "connection": 8, "creativity": 8, "calm": 2 },
-          "interpretation": "Open-road vitality and candid warmth; flourishes in motion, lively company, and varied craft.",
+          "interpretation": "Lively and warm. The Horse enjoys movement, good company and variety.",
           "source": "Wang Chong, Lunheng (c. 80 CE), 'Wu Shi' chapter",
           "sourceStatus": "verified"
         },
@@ -473,7 +473,7 @@
           "dateRule": "Lunar years 1955, 1967, 1979, 1991, 2003, 2015, 2027...",
           "themes": ["creativity", "calm", "connection"],
           "weights": { "career": 4, "growth": 5, "connection": 8, "creativity": 9, "calm": 9 },
-          "interpretation": "Tender imagination and cooperative grace; thrives in harmonious studios and unhurried conversation.",
+          "interpretation": "Kind and creative. The Goat does well in peaceful places and unhurried talks.",
           "source": "Wang Chong, Lunheng (c. 80 CE), 'Wu Shi' chapter",
           "sourceStatus": "verified"
         },
@@ -484,7 +484,7 @@
           "dateRule": "Lunar years 1956, 1968, 1980, 1992, 2004, 2016, 2028...",
           "themes": ["creativity", "growth"],
           "weights": { "career": 7, "growth": 9, "connection": 7, "creativity": 10, "calm": 2 },
-          "interpretation": "Witty dexterity and playful improvisation; delights in turning constraints into inventive experiments.",
+          "interpretation": "Witty and inventive. The Monkey enjoys turning a problem into a game.",
           "source": "Wang Chong, Lunheng (c. 80 CE), 'Wu Shi' chapter",
           "sourceStatus": "verified"
         },
@@ -495,7 +495,7 @@
           "dateRule": "Lunar years 1957, 1969, 1981, 1993, 2005, 2017, 2029...",
           "themes": ["career", "calm"],
           "weights": { "career": 9, "growth": 6, "connection": 5, "creativity": 6, "calm": 7 },
-          "interpretation": "Crisp observation and morning precision; enjoys well-kept ledgers, sharp clarity, and proud execution.",
+          "interpretation": "Observant and precise. The Rooster likes order, clear thinking and work to be proud of.",
           "source": "Wang Chong, Lunheng (c. 80 CE), 'Wu Shi' chapter",
           "sourceStatus": "verified"
         },
@@ -506,7 +506,7 @@
           "dateRule": "Lunar years 1958, 1970, 1982, 1994, 2006, 2018, 2030...",
           "themes": ["connection", "calm"],
           "weights": { "career": 6, "growth": 5, "connection": 10, "creativity": 4, "calm": 8 },
-          "interpretation": "Plainspoken fidelity and protective care; anchors communities with dependable fairness and warmth.",
+          "interpretation": "Loyal and fair. The Dog is known for honesty and looking after others.",
           "source": "Wang Chong, Lunheng (c. 80 CE), 'Wu Shi' chapter",
           "sourceStatus": "verified"
         },
@@ -517,7 +517,7 @@
           "dateRule": "Lunar years 1959, 1971, 1983, 1995, 2007, 2019, 2031...",
           "themes": ["connection", "calm"],
           "weights": { "career": 5, "growth": 6, "connection": 9, "creativity": 6, "calm": 9 },
-          "interpretation": "Sincere hospitality and easy patience; savors shared tables, honest warmth, and steady restorative ease.",
+          "interpretation": "Sincere and easy-going. The Pig enjoys shared meals, honest friends and good rest.",
           "source": "Wang Chong, Lunheng (c. 80 CE), 'Wu Shi' chapter",
           "sourceStatus": "verified"
         }
@@ -531,7 +531,7 @@
       "eraNote": "Modern birth-date digit reduction (no verified ancient text)",
       "modernInvention": false,
       "boundaryNote": "Reduces month, day, and year separately, preserving master numbers 11, 22, and 33 before final sum.",
-      "weightDisclaimer": "No primary ancient source verified for Life Path birth-date reduction; entries are explicitly flagged below.",
+      "weightDisclaimer": "We found no old source for Life Path numbers, so they are marked below. The 1 to 10 points for each theme were chosen for this app.",
       "nodeLatDeg": -42,
       "nodeLonDeg": -10,
       "entries": [
@@ -542,7 +542,7 @@
           "dateRule": "Component reduction sums to 1",
           "themes": ["career", "growth"],
           "weights": { "career": 10, "growth": 8, "connection": 4, "creativity": 7, "calm": 3 },
-          "interpretation": "Symbolic motif of self-starting focus, original direction, and carrying an idea from blank page to shape.",
+          "interpretation": "A number of beginnings. It suits thinking for yourself and turning an idea into something real.",
           "source": null,
           "sourceStatus": "flagged_no_source",
           "sourceNote": "No primary ancient source verified. Popularly attributed to Pythagoras without extant Pythagorean birth-date texts."
@@ -554,7 +554,7 @@
           "dateRule": "Component reduction sums to 2",
           "themes": ["connection", "calm"],
           "weights": { "career": 4, "growth": 5, "connection": 10, "creativity": 6, "calm": 9 },
-          "interpretation": "Quiet attunement and cooperative poise; emphasizes listening, tact, and unforced harmony between voices.",
+          "interpretation": "A number of partnership. It suits listening, tact and working well with others.",
           "source": null,
           "sourceStatus": "flagged_no_source",
           "sourceNote": "No primary ancient source verified for modern Life Path digit interpretations."
@@ -566,7 +566,7 @@
           "dateRule": "Component reduction sums to 3",
           "themes": ["creativity", "connection"],
           "weights": { "career": 5, "growth": 7, "connection": 8, "creativity": 10, "calm": 3 },
-          "interpretation": "Lively expressive play; honors language, music, humor, and sketching fresh forms to share with others.",
+          "interpretation": "A number of expression. It suits words, music, humour and sharing what you make.",
           "source": null,
           "sourceStatus": "flagged_no_source",
           "sourceNote": "No primary ancient source verified for modern Life Path digit interpretations."
@@ -578,7 +578,7 @@
           "dateRule": "Component reduction sums to 4",
           "themes": ["career", "calm"],
           "weights": { "career": 10, "growth": 5, "connection": 5, "creativity": 3, "calm": 8 },
-          "interpretation": "Orderly cadence and dependable craft; favors clear foundations, faithful routines, and durable work.",
+          "interpretation": "A number of order. It suits good routines, solid foundations and dependable work.",
           "source": null,
           "sourceStatus": "flagged_no_source",
           "sourceNote": "No primary ancient source verified for modern Life Path digit interpretations."
@@ -590,7 +590,7 @@
           "dateRule": "Component reduction sums to 5",
           "themes": ["growth", "creativity"],
           "weights": { "career": 6, "growth": 10, "connection": 7, "creativity": 8, "calm": 2 },
-          "interpretation": "Restless curiosity and flexible grace; drawn to new maps, varied scenes, and learning through experience.",
+          "interpretation": "A number of change. It suits new places, variety and learning by doing.",
           "source": null,
           "sourceStatus": "flagged_no_source",
           "sourceNote": "No primary ancient source verified for modern Life Path digit interpretations."
@@ -602,7 +602,7 @@
           "dateRule": "Component reduction sums to 6",
           "themes": ["connection", "calm"],
           "weights": { "career": 6, "growth": 5, "connection": 10, "creativity": 7, "calm": 8 },
-          "interpretation": "Warm responsibility toward craft and household; values beauty made useful and steady mutual care.",
+          "interpretation": "A number of care. It suits looking after home, family and beautiful, useful things.",
           "source": null,
           "sourceStatus": "flagged_no_source",
           "sourceNote": "No primary ancient source verified for modern Life Path digit interpretations."
@@ -614,7 +614,7 @@
           "dateRule": "Component reduction sums to 7",
           "themes": ["growth", "calm"],
           "weights": { "career": 5, "growth": 9, "connection": 3, "creativity": 6, "calm": 10 },
-          "interpretation": "Contemplative inquiry and quiet solitude; prefers depth, close study, and unhurried discernment.",
+          "interpretation": "A number of thought. It suits quiet time, close study and asking deeper questions.",
           "source": null,
           "sourceStatus": "flagged_no_source",
           "sourceNote": "No primary ancient source verified for modern Life Path digit interpretations."
@@ -626,7 +626,7 @@
           "dateRule": "Component reduction sums to 8",
           "themes": ["career", "growth"],
           "weights": { "career": 10, "growth": 7, "connection": 5, "creativity": 5, "calm": 4 },
-          "interpretation": "Focused coordination and large-scale stewardship; enjoys aligning structure, vision, and practical follow-through.",
+          "interpretation": "A number of organisation. It suits planning, leading and following through.",
           "source": null,
           "sourceStatus": "flagged_no_source",
           "sourceNote": "No primary ancient source verified for modern Life Path digit interpretations."
@@ -638,7 +638,7 @@
           "dateRule": "Component reduction sums to 9",
           "themes": ["connection", "creativity", "calm"],
           "weights": { "career": 5, "growth": 7, "connection": 9, "creativity": 9, "calm": 8 },
-          "interpretation": "Broad compassion and artistic completion; reflects on how personal craft serves wider fellowship.",
+          "interpretation": "A number of compassion. It suits art, helping others and finishing what was begun.",
           "source": null,
           "sourceStatus": "flagged_no_source",
           "sourceNote": "No primary ancient source verified for modern Life Path digit interpretations."
@@ -650,7 +650,7 @@
           "dateRule": "Preserved sum of 11 (reduces to 2)",
           "themes": ["creativity", "growth", "calm"],
           "weights": { "career": 6, "growth": 9, "connection": 8, "creativity": 9, "calm": 7 },
-          "interpretation": "Heightened sensitivity and visionary synthesis; pairs attentive listening with imaginative clarity.",
+          "interpretation": "A number of sensitivity. It pairs careful listening with imagination.",
           "source": null,
           "sourceStatus": "flagged_no_source",
           "sourceNote": "No primary ancient source verified; master-number conventions are modern 20th-century numerology."
@@ -662,7 +662,7 @@
           "dateRule": "Preserved sum of 22 (reduces to 4)",
           "themes": ["career", "growth", "creativity"],
           "weights": { "career": 10, "growth": 9, "connection": 6, "creativity": 8, "calm": 5 },
-          "interpretation": "Bridging expansive imagination with patient blueprint; turns wide ideas into grounded, lasting craft.",
+          "interpretation": "A number of big plans. It turns wide ideas into something solid and lasting.",
           "source": null,
           "sourceStatus": "flagged_no_source",
           "sourceNote": "No primary ancient source verified; master-number conventions are modern 20th-century numerology."
@@ -674,7 +674,7 @@
           "dateRule": "Preserved sum of 33 (reduces to 6)",
           "themes": ["connection", "creativity", "calm"],
           "weights": { "career": 5, "growth": 7, "connection": 10, "creativity": 9, "calm": 9 },
-          "interpretation": "Generous mentoring and creative grace; emphasizes steady encouragement and calm communal presence.",
+          "interpretation": "A number of encouragement. It suits teaching, kindness and helping others grow.",
           "source": null,
           "sourceStatus": "flagged_no_source",
           "sourceNote": "No primary ancient source verified; master-number conventions are modern 20th-century numerology."
@@ -689,7 +689,7 @@
       "eraNote": "260-day sacred count (GMT 584283 correlation)",
       "modernInvention": false,
       "boundaryNote": "Computed from Julian Day Number via GMT 584283 (verifying 2012-12-21 = 13.0.0.0.0 4 Ahau). Day coefficient (1–13) is also displayed.",
-      "weightDisclaimer": "Day names and GMT 584283 cycle are historically documented; 1–10 theme weights are modern fantasy editorial synthesis, not Maya priestly readings.",
+      "weightDisclaimer": "The day names and the calendar are historically recorded. The meanings are not readings by Maya priests. The 1 to 10 points for each theme were chosen for this app.",
       "nodeLatDeg": -10,
       "nodeLonDeg": -105,
       "entries": [
@@ -700,7 +700,7 @@
           "dateRule": "Tzolk'in index 0 (every 20 days)",
           "themes": ["creativity", "calm"],
           "weights": { "career": 4, "growth": 7, "connection": 7, "creativity": 9, "calm": 8 },
-          "interpretation": "Origin waters and fertile beginning; invites trusting early, unformed drafts and quiet intuition.",
+          "interpretation": "A day of beginnings, linked with water. Trust early ideas, even unfinished ones.",
           "source": "GMT 584283 correlation; day names via Diego de Landa (1566) & Books of Chilam Balam",
           "sourceStatus": "verified",
           "sourceNote": "Historical day-name sequence verified; thematic weight scores are editorial synthesis."
@@ -712,7 +712,7 @@
           "dateRule": "Tzolk'in index 1 (every 20 days)",
           "themes": ["connection", "creativity"],
           "weights": { "career": 5, "growth": 7, "connection": 9, "creativity": 9, "calm": 6 },
-          "interpretation": "Living breath and carried voice; favors lucid speech, music, and ideas traveling between friends.",
+          "interpretation": "A day of breath and voice. It suits clear words, music and sharing ideas with friends.",
           "source": "GMT 584283 correlation; day names via Diego de Landa (1566) & Books of Chilam Balam",
           "sourceStatus": "verified"
         },
@@ -723,7 +723,7 @@
           "dateRule": "Tzolk'in index 2 (every 20 days)",
           "themes": ["calm", "growth"],
           "weights": { "career": 4, "growth": 8, "connection": 5, "creativity": 7, "calm": 10 },
-          "interpretation": "Still twilight and inner sanctuary; honors quiet dreaming, deep rest, and unspoken reflection.",
+          "interpretation": "A day of dusk and rest. It suits dreams, quiet and private thoughts.",
           "source": "GMT 584283 correlation; day names via Diego de Landa (1566) & Books of Chilam Balam",
           "sourceStatus": "verified"
         },
@@ -734,7 +734,7 @@
           "dateRule": "Tzolk'in index 3 (every 20 days)",
           "themes": ["growth", "career"],
           "weights": { "career": 8, "growth": 10, "connection": 6, "creativity": 7, "calm": 5 },
-          "interpretation": "Patient germination and promise; rewards tending small ideas consistently until they mature.",
+          "interpretation": "A day of seeds. Small ideas grow when you look after them steadily.",
           "source": "GMT 584283 correlation; day names via Diego de Landa (1566) & Books of Chilam Balam",
           "sourceStatus": "verified"
         },
@@ -745,7 +745,7 @@
           "dateRule": "Tzolk'in index 4 (every 20 days)",
           "themes": ["growth", "career"],
           "weights": { "career": 8, "growth": 9, "connection": 5, "creativity": 7, "calm": 3 },
-          "interpretation": "Vital alertness and shedding old habits; encourages honest momentum and crisp attention.",
+          "interpretation": "A day of energy. It suits letting go of an old habit and paying close attention.",
           "source": "GMT 584283 correlation; day names via Diego de Landa (1566) & Books of Chilam Balam",
           "sourceStatus": "verified"
         },
@@ -756,7 +756,7 @@
           "dateRule": "Tzolk'in index 5 (every 20 days)",
           "themes": ["calm", "connection"],
           "weights": { "career": 4, "growth": 7, "connection": 7, "creativity": 5, "calm": 9 },
-          "interpretation": "Symbolic motif of gentle closure and release; invites letting finished chapters rest cleanly (not a prediction).",
+          "interpretation": "A day of gentle endings. Let a finished chapter rest, so that something new has room.",
           "source": "GMT 584283 correlation; day names via Diego de Landa (1566) & Books of Chilam Balam",
           "sourceStatus": "verified"
         },
@@ -767,7 +767,7 @@
           "dateRule": "Tzolk'in index 6 (every 20 days)",
           "themes": ["connection", "calm", "career"],
           "weights": { "career": 7, "growth": 6, "connection": 8, "creativity": 6, "calm": 8 },
-          "interpretation": "Steady craft of the hands and poised woodland stride; bridges useful work with calm stewardship.",
+          "interpretation": "A day of skilled hands. It suits useful work done calmly.",
           "source": "GMT 584283 correlation; day names via Diego de Landa (1566) & Books of Chilam Balam",
           "sourceStatus": "verified"
         },
@@ -778,7 +778,7 @@
           "dateRule": "Tzolk'in index 7 (every 20 days)",
           "themes": ["creativity", "connection"],
           "weights": { "career": 6, "growth": 6, "connection": 8, "creativity": 10, "calm": 6 },
-          "interpretation": "Evening-star poise and luminous symmetry; invites artistic polish and generous grace.",
+          "interpretation": "A day of the evening star. It suits art, beauty and being generous.",
           "source": "GMT 584283 correlation; day names via Diego de Landa (1566) & Books of Chilam Balam",
           "sourceStatus": "verified"
         },
@@ -789,7 +789,7 @@
           "dateRule": "Tzolk'in index 8 (every 20 days)",
           "themes": ["connection", "calm"],
           "weights": { "career": 4, "growth": 6, "connection": 9, "creativity": 7, "calm": 9 },
-          "interpretation": "Quiet gratitude and flowing reciprocity; nurtures emotional candor and shared remembrance.",
+          "interpretation": "A day of thanks and flowing water. It suits honest feelings and giving back.",
           "source": "GMT 584283 correlation; day names via Diego de Landa (1566) & Books of Chilam Balam",
           "sourceStatus": "verified"
         },
@@ -800,7 +800,7 @@
           "dateRule": "Tzolk'in index 9 (every 20 days)",
           "themes": ["connection", "calm"],
           "weights": { "career": 5, "growth": 6, "connection": 10, "creativity": 4, "calm": 7 },
-          "interpretation": "Faithful companionship along the trail; celebrates loyalty, honest affection, and shared trust.",
+          "interpretation": "A day of loyal friends. It suits trust, affection and keeping good company.",
           "source": "GMT 584283 correlation; day names via Diego de Landa (1566) & Books of Chilam Balam",
           "sourceStatus": "verified"
         },
@@ -811,7 +811,7 @@
           "dateRule": "Tzolk'in index 10 (every 20 days)",
           "themes": ["creativity", "growth"],
           "weights": { "career": 5, "growth": 8, "connection": 7, "creativity": 10, "calm": 3 },
-          "interpretation": "Playful mastery of weaving, carving, and thread; honors curiosity and inventive joy.",
+          "interpretation": "A day of weaving and making. It suits curiosity, play and crafts.",
           "source": "GMT 584283 correlation; day names via Diego de Landa (1566) & Books of Chilam Balam",
           "sourceStatus": "verified"
         },
@@ -822,7 +822,7 @@
           "dateRule": "Tzolk'in index 11 (every 20 days)",
           "themes": ["growth", "connection"],
           "weights": { "career": 6, "growth": 9, "connection": 8, "creativity": 5, "calm": 6 },
-          "interpretation": "Humble pathway shared by many feet; values patience, steady travel, and practical kindness.",
+          "interpretation": "A day of the shared road. It suits patience, steady travel and small kindnesses.",
           "source": "GMT 584283 correlation; day names via Diego de Landa (1566) & Books of Chilam Balam",
           "sourceStatus": "verified"
         },
@@ -833,7 +833,7 @@
           "dateRule": "Tzolk'in index 12 (every 20 days)",
           "themes": ["career", "growth"],
           "weights": { "career": 9, "growth": 8, "connection": 6, "creativity": 5, "calm": 5 },
-          "interpretation": "Upright column bridging earth and sky; highlights steady principles and quiet civic bearing.",
+          "interpretation": "A day of standing tall. It suits firm values and quiet leadership.",
           "source": "GMT 584283 correlation; day names via Diego de Landa (1566) & Books of Chilam Balam",
           "sourceStatus": "verified"
         },
@@ -844,7 +844,7 @@
           "dateRule": "Tzolk'in index 13 (every 20 days)",
           "themes": ["calm", "growth"],
           "weights": { "career": 6, "growth": 8, "connection": 5, "creativity": 7, "calm": 9 },
-          "interpretation": "Quiet watchful grace beneath forest canopy; favors stillness, sharpened perception, and patience.",
+          "interpretation": "A day of the quiet forest. It suits stillness, patience and noticing things.",
           "source": "GMT 584283 correlation; day names via Diego de Landa (1566) & Books of Chilam Balam",
           "sourceStatus": "verified"
         },
@@ -855,7 +855,7 @@
           "dateRule": "Tzolk'in index 14 (every 20 days)",
           "themes": ["growth", "career", "creativity"],
           "weights": { "career": 9, "growth": 10, "connection": 5, "creativity": 8, "calm": 4 },
-          "interpretation": "Wide aerial perspective above passing clutter; encourages taking the long view before acting.",
+          "interpretation": "A day of the wide view. It suits seeing the whole picture before you act.",
           "source": "GMT 584283 correlation; day names via Diego de Landa (1566) & Books of Chilam Balam",
           "sourceStatus": "verified"
         },
@@ -866,7 +866,7 @@
           "dateRule": "Tzolk'in index 15 (every 20 days)",
           "themes": ["calm", "growth"],
           "weights": { "career": 5, "growth": 8, "connection": 7, "creativity": 6, "calm": 10 },
-          "interpretation": "Candlelight patience and forgiveness; honors quiet reflection and learning from prior chapters.",
+          "interpretation": "A day of candlelight. It suits forgiveness, reflection and learning from the past.",
           "source": "GMT 584283 correlation; day names via Diego de Landa (1566) & Books of Chilam Balam",
           "sourceStatus": "verified"
         },
@@ -877,7 +877,7 @@
           "dateRule": "Tzolk'in index 16 (every 20 days)",
           "themes": ["growth", "calm", "career"],
           "weights": { "career": 7, "growth": 9, "connection": 6, "creativity": 6, "calm": 8 },
-          "interpretation": "Slow tectonic shift and grounded thought; values lucid analysis matched to natural tempo.",
+          "interpretation": "A day of the moving earth. It suits careful thinking at a natural pace.",
           "source": "GMT 584283 correlation; day names via Diego de Landa (1566) & Books of Chilam Balam",
           "sourceStatus": "verified"
         },
@@ -888,7 +888,7 @@
           "dateRule": "Tzolk'in index 17 (every 20 days)",
           "themes": ["career", "growth"],
           "weights": { "career": 9, "growth": 8, "connection": 4, "creativity": 6, "calm": 6 },
-          "interpretation": "Clear mirror edge and honest trimming; supports editing away clutter to reveal exact truth.",
+          "interpretation": "A day of the clear mirror. It suits honesty and clearing away what you do not need.",
           "source": "GMT 584283 correlation; day names via Diego de Landa (1566) & Books of Chilam Balam",
           "sourceStatus": "verified"
         },
@@ -899,7 +899,7 @@
           "dateRule": "Tzolk'in index 18 (every 20 days)",
           "themes": ["creativity", "calm"],
           "weights": { "career": 6, "growth": 8, "connection": 7, "creativity": 8, "calm": 7 },
-          "interpretation": "Clearing rain and warm shelter after clouds pass; refreshes imagination and shared hearth.",
+          "interpretation": "A day of rain and shelter. It suits fresh ideas and time with people at home.",
           "source": "GMT 584283 correlation; day names via Diego de Landa (1566) & Books of Chilam Balam",
           "sourceStatus": "verified"
         },
@@ -910,7 +910,7 @@
           "dateRule": "Tzolk'in index 19 (every 20 days; 2012-12-21 = 4 Ahau)",
           "themes": ["creativity", "career", "connection"],
           "weights": { "career": 9, "growth": 8, "connection": 8, "creativity": 9, "calm": 5 },
-          "interpretation": "Solar flowering and generous clarity; celebrates finished craft and warm stewardship.",
+          "interpretation": "A day of the Sun and flowers. It suits finishing work and sharing its warmth.",
           "source": "GMT 584283 correlation; day names via Diego de Landa (1566) & Books of Chilam Balam",
           "sourceStatus": "verified"
         }
@@ -925,7 +925,7 @@
       "modernInvention": true,
       "modernInventionLabel": "Modern invention",
       "boundaryNote": "13 months of 28 days (Dec 24–Dec 22) plus Dec 23 as the nameless solstice transition day. Unlike medieval Irish Ogham inscriptions (Bríatharogam word-lists, c. 4th–7th century CE), ancient Celts did not use a tree zodiac.",
-      "weightDisclaimer": "Entirely a 20th-century poetic invention popularized by Robert Graves in The White Goddess (1948); 1–10 theme weights are editorial synthesis.",
+      "weightDisclaimer": "This is a 20th-century invention, made popular by Robert Graves in The White Goddess (1948). The 1 to 10 points for each theme were chosen for this app.",
       "nodeLatDeg": 54,
       "nodeLonDeg": 16,
       "entries": [
@@ -936,7 +936,7 @@
           "dateRule": "Dec 24 – Jan 20",
           "themes": ["career", "growth"],
           "weights": { "career": 8, "growth": 9, "connection": 5, "creativity": 6, "calm": 6 },
-          "interpretation": "Pale pioneer bark marking fresh winter starts; encourages clear ambition and modest beginnings.",
+          "interpretation": "A tree of fresh starts. It suits clear goals and small beginnings.",
           "source": "Robert Graves, The White Goddess (1948)",
           "sourceStatus": "modern_invention",
           "sourceNote": "Modern literary invention, not an ancient Celtic calendar."
@@ -948,7 +948,7 @@
           "dateRule": "Jan 21 – Feb 17",
           "themes": ["creativity", "growth"],
           "weights": { "career": 5, "growth": 8, "connection": 6, "creativity": 9, "calm": 6 },
-          "interpretation": "Bright winter berries and visionary folklore; welcomes independent ideas and quiet foresight.",
+          "interpretation": "A tree of bright berries and old stories. It suits independent ideas and imagination.",
           "source": "Robert Graves, The White Goddess (1948)",
           "sourceStatus": "modern_invention"
         },
@@ -959,7 +959,7 @@
           "dateRule": "Feb 18 – Mar 17",
           "themes": ["growth", "calm", "creativity"],
           "weights": { "career": 5, "growth": 9, "connection": 6, "creativity": 8, "calm": 8 },
-          "interpretation": "Deep roots and arched branches linking earth to sky; balances imagination with patient study.",
+          "interpretation": "A tree with deep roots and wide branches. It balances imagination with patient study.",
           "source": "Robert Graves, The White Goddess (1948)",
           "sourceStatus": "modern_invention"
         },
@@ -970,7 +970,7 @@
           "dateRule": "Mar 18 – Apr 14",
           "themes": ["career", "growth"],
           "weights": { "career": 9, "growth": 8, "connection": 6, "creativity": 5, "calm": 4 },
-          "interpretation": "Waterside resilience and steady resolve; favors practical courage and crossing thresholds calmly.",
+          "interpretation": "A tree that stands firm in water. It suits practical courage and calm change.",
           "source": "Robert Graves, The White Goddess (1948)",
           "sourceStatus": "modern_invention"
         },
@@ -981,7 +981,7 @@
           "dateRule": "Apr 15 – May 12",
           "themes": ["calm", "creativity"],
           "weights": { "career": 3, "growth": 6, "connection": 7, "creativity": 9, "calm": 10 },
-          "interpretation": "Supple branches bowing with the stream; honors rhythm, poetic patience, and unforced grace.",
+          "interpretation": "A tree that bends with the wind. It suits patience, poetry and going gently.",
           "source": "Robert Graves, The White Goddess (1948)",
           "sourceStatus": "modern_invention"
         },
@@ -992,7 +992,7 @@
           "dateRule": "May 13 – Jun 9",
           "themes": ["connection", "creativity"],
           "weights": { "career": 5, "growth": 7, "connection": 9, "creativity": 8, "calm": 5 },
-          "interpretation": "Hedgerow blossom in brisk May wind; encourages candor, wit, and keeping lively balance.",
+          "interpretation": "A tree of May blossom. It suits honesty, humour and lively company.",
           "source": "Robert Graves, The White Goddess (1948)",
           "sourceStatus": "modern_invention"
         },
@@ -1003,7 +1003,7 @@
           "dateRule": "Jun 10 – Jul 7",
           "themes": ["career", "connection"],
           "weights": { "career": 9, "growth": 7, "connection": 8, "creativity": 5, "calm": 7 },
-          "interpretation": "Broad midsummer canopy offering shelter; celebrates hospitality, steadiness, and dependable craft.",
+          "interpretation": "A tree of broad shelter. It suits hospitality, steadiness and dependable work.",
           "source": "Robert Graves, The White Goddess (1948)",
           "sourceStatus": "modern_invention"
         },
@@ -1014,7 +1014,7 @@
           "dateRule": "Jul 8 – Aug 4",
           "themes": ["career", "calm"],
           "weights": { "career": 10, "growth": 6, "connection": 5, "creativity": 5, "calm": 6 },
-          "interpretation": "Glossy evergreen firmness; favors disciplined focus, noble fairness, and calm persistence.",
+          "interpretation": "A tree that stays green all winter. It suits focus, fairness and calm persistence.",
           "source": "Robert Graves, The White Goddess (1948)",
           "sourceStatus": "modern_invention"
         },
@@ -1025,7 +1025,7 @@
           "dateRule": "Aug 5 – Sep 1",
           "themes": ["growth", "creativity"],
           "weights": { "career": 6, "growth": 10, "connection": 5, "creativity": 9, "calm": 6 },
-          "interpretation": "Storybook nut of concentrated craft; honors study, careful composition, and quiet cleverness.",
+          "interpretation": "A tree of stories and nuts. It suits study, careful making and quiet cleverness.",
           "source": "Robert Graves, The White Goddess (1948)",
           "sourceStatus": "modern_invention"
         },
@@ -1036,7 +1036,7 @@
           "dateRule": "Sep 2 – Sep 29",
           "themes": ["connection", "creativity"],
           "weights": { "career": 5, "growth": 6, "connection": 9, "creativity": 8, "calm": 6 },
-          "interpretation": "Autumn harvest turning toward balance; welcomes aesthetic discernment and warm table fellowship.",
+          "interpretation": "A plant of the autumn harvest. It suits good taste and shared meals.",
           "source": "Robert Graves, The White Goddess (1948)",
           "sourceStatus": "modern_invention"
         },
@@ -1047,7 +1047,7 @@
           "dateRule": "Sep 30 – Oct 27",
           "themes": ["connection", "growth"],
           "weights": { "career": 7, "growth": 8, "connection": 9, "creativity": 6, "calm": 5 },
-          "interpretation": "Patient spiral holding old stone; highlights loyalty, grit, and steadily climbing craft.",
+          "interpretation": "A plant that climbs steadily. It suits loyalty, effort and slow progress.",
           "source": "Robert Graves, The White Goddess (1948)",
           "sourceStatus": "modern_invention"
         },
@@ -1058,7 +1058,7 @@
           "dateRule": "Oct 28 – Nov 24",
           "themes": ["growth", "calm"],
           "weights": { "career": 7, "growth": 9, "connection": 5, "creativity": 6, "calm": 7 },
-          "interpretation": "Hollow pen-reed of the quiet marsh; suited to careful inquiry, correspondence, and lucid notes.",
+          "interpretation": "A plant once used for pens. It suits careful questions, letters and clear notes.",
           "source": "Robert Graves, The White Goddess (1948)",
           "sourceStatus": "modern_invention"
         },
@@ -1069,7 +1069,7 @@
           "dateRule": "Nov 25 – Dec 22",
           "themes": ["calm", "growth"],
           "weights": { "career": 4, "growth": 8, "connection": 6, "creativity": 7, "calm": 9 },
-          "interpretation": "Late-year bough of pause and reflection; encourages editing out noise before winter turns.",
+          "interpretation": "A tree of late autumn. It suits a pause to think before the year turns.",
           "source": "Robert Graves, The White Goddess (1948)",
           "sourceStatus": "modern_invention"
         },
@@ -1080,7 +1080,7 @@
           "dateRule": "Dec 23 (between Elder and Birch)",
           "themes": ["calm", "creativity"],
           "weights": { "career": 3, "growth": 7, "connection": 5, "creativity": 8, "calm": 10 },
-          "interpretation": "A threshold day set outside the thirteen 28-day months—suited to stillness, quiet sketching, and fresh intent.",
+          "interpretation": "A day that stands outside the thirteen months. It suits stillness and fresh intentions.",
           "source": "Robert Graves, The White Goddess (1948)",
           "sourceStatus": "modern_invention",
           "sourceNote": "Intercalary transition day in Graves' 13×28+1 modern poetic calendar; specific symbolic meanings vary across modern adaptations."

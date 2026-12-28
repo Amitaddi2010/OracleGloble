@@ -828,14 +828,6 @@ code {
   margin-top: 8px;
 }
 
-.boundary-presets {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 22px;
-  padding-top: 14px;
-  border-top: 1px solid var(--hairline);
-}
 
 /* ============================================================================
    AGREEMENT INDEX — Hairline Editorial List (0px Chrome, No Cards)
@@ -2786,7 +2778,7 @@ details[open] > .math-formula-summary::before {
 
 .research-row {
   display: grid;
-  grid-template-columns: 36px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px 14px;
   padding: 16px 0;
   border-bottom: 1px solid var(--hairline);
@@ -2795,16 +2787,9 @@ details[open] > .math-formula-summary::before {
 
 @media (min-width: 768px) {
   .research-row {
-    grid-template-columns: 44px minmax(0, 1.8fr) minmax(140px, 0.7fr);
+    grid-template-columns: minmax(0, 1.8fr) minmax(140px, 0.7fr);
     gap: 18px;
   }
-}
-
-.research-id {
-  font-size: 11px;
-  color: var(--color-felt-gray);
-  font-variant-numeric: tabular-nums;
-  padding-top: 3px;
 }
 
 .research-main {
@@ -2835,14 +2820,12 @@ details[open] > .math-formula-summary::before {
 }
 
 .research-sample {
-  grid-column: 2;
   font-size: 11px;
   color: var(--color-felt-gray);
 }
 
 @media (min-width: 768px) {
   .research-sample {
-    grid-column: auto;
     text-align: right;
     padding-top: 3px;
   }
