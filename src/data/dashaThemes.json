@@ -1,0 +1,50 @@
+{
+ "note": "Written for this app from the planets' traditional associations. Not a translation; needs review by an astrologer.",
+ "lords": {
+  "ketu": {
+   "theme": "letting go and insight",
+   "about": "Traditionally a time for simplifying. Interest often turns inward, away from what is only for show.",
+   "ask": "What could you put down, so that there is room for what matters?"
+  },
+  "venus": {
+   "theme": "affection and enjoyment",
+   "about": "Traditionally a time for relationships, beauty and comfort. It is the longest period, so its lessons unfold slowly.",
+   "ask": "Who and what do you enjoy, and do they get enough of your time?"
+  },
+  "sun": {
+   "theme": "identity and confidence",
+   "about": "Traditionally a time for standing in your own light and taking responsibility. It is the shortest period.",
+   "ask": "Where are you ready to be seen as yourself?"
+  },
+  "moon": {
+   "theme": "feelings and comfort",
+   "about": "Traditionally a time for home, care and the emotional side of life. Moods and needs ask for attention.",
+   "ask": "What helps you feel at home, and who do you help feel at home?"
+  },
+  "mars": {
+   "theme": "energy and courage",
+   "about": "Traditionally a time for effort, initiative and clear boundaries. Strong energy does best with a good task.",
+   "ask": "Which one thing deserves your full effort now?"
+  },
+  "rahu": {
+   "theme": "ambition and new territory",
+   "about": "Traditionally a time for the unfamiliar: new places, new people and big wishes. Steady habits help keep it grounded.",
+   "ask": "Which wish is truly yours, and which did you borrow?"
+  },
+  "jupiter": {
+   "theme": "learning and growth",
+   "about": "Traditionally a time for study, teaching, faith and generosity. Good guides matter, and so does being one.",
+   "ask": "What are you ready to learn, and what could you pass on?"
+  },
+  "saturn": {
+   "theme": "patience and responsibility",
+   "about": "Traditionally a time for steady work and lasting foundations. Progress can feel slow while it is becoming solid.",
+   "ask": "What are you building that is worth doing slowly?"
+  },
+  "mercury": {
+   "theme": "thinking and speaking",
+   "about": "Traditionally a time for learning skills, trade, writing and conversation. Curiosity is the best tool here.",
+   "ask": "Which skill or conversation keeps calling you back?"
+  }
+ }
+}

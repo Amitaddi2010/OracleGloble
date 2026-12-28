@@ -12,7 +12,7 @@ import type { BirthInput } from '../engine/types';
 import { SIGNS } from './Zodiac';
 
 // In the old geocentric order, nearest first
-const PLANETS = [
+export const PLANETS = [
   { id: 'moon', image: moon, orbit: 62, size: 22 },
   { id: 'mercury', image: mercury, orbit: 75, size: 16 },
   { id: 'venus', image: venus, orbit: 87, size: 21 },

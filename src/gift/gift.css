@@ -78,7 +78,7 @@
 .studio-top .sky-dial { text-align: center; width: min(100%, 420px); }
 .studio-top :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .studio-desk { max-width: 1078px; margin: 0 auto; padding: 40px 20px 72px; display: grid; gap: 48px; }
-.studio-desk > section { min-width: 0; }
+.studio-desk > * { min-width: 0; }
 .studio-desk h2 { font: 400 clamp(1.9rem, 7vw, 2.6rem)/1.1 var(--font-display); margin-bottom: 8px; }
 .studio-clues, .studio-book ul { list-style: none; margin: 18px 0 0; padding: 0; }
 .studio-clues li { padding: 16px 0; border-top: 1px solid #ddd8cf; display: grid; gap: 4px; justify-items: start; }

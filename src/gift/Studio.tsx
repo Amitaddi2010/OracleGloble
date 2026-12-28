@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { Dasha } from '../components/Dasha';
 import { DateFields } from '../components/DateFields';
 import { Kundli } from '../components/Kundli';
 import { OracleLogo } from '../components/OracleLogo';
@@ -130,6 +131,7 @@ export const Studio: React.FC<StudioProps> = ({ userId, onReplay, onBack }) => {
       <div className="studio-desk">
         <div className="studio-kundli">
           <Kundli birthInput={birth} title={name.trim() ? `${name.trim()}’s kundli` : 'Their kundli'} />
+          <Dasha birthInput={birth} />
         </div>
 
         <section aria-labelledby="clues-heading">

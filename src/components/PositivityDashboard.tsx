@@ -13,6 +13,7 @@ import type { BirthInput, MatchedTraditionResult, RankedThemeResult, ThemeKey, T
 import { BirthDateForm } from './BirthDateForm';
 import { birthTimeLabel } from '../engine/birthTime';
 import { CompareDates } from './CompareDates';
+import { Dasha } from './Dasha';
 import { computeDailyReading } from '../engine/dailyGuidance';
 import { Kundli } from './Kundli';
 import { MoonDisc } from './MoonDisc';
@@ -460,6 +461,7 @@ export const PositivityDashboard: React.FC<PositivityDashboardProps> = ({
           <div className="band band-paper">
             <div className="container">
               <Kundli birthInput={birthInput} title="Your kundli" onEditBirth={() => onChangeTab('tools')} />
+              <Dasha birthInput={birthInput} />
               <div className="band-block">
                 <ResearchEvidence birthInput={birthInput} />
               </div>

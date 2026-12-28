@@ -1,0 +1,40 @@
+.dasha { margin-top: 56px; }
+.dasha-node { display: block; border-radius: 50%; border: 3px solid var(--sun); background: radial-gradient(circle, #04071a 45%, #2b3a66); }
+.dasha-now { display: flex; align-items: center; gap: 16px; margin-top: 22px; }
+.dasha-now img, .dasha-now .dasha-node { flex: none; width: 60px; height: 60px; object-fit: contain; }
+.dasha-now p { font-size: 16px; line-height: 1.5; }
+
+.dasha-ribbon { margin-top: 20px; overflow-x: auto; border-radius: 6px; background: var(--ground); scrollbar-color: #8d9bc4 var(--ground); }
+.dasha-track { display: flex; width: max-content; min-width: 100%; }
+.dasha-track button { position: relative; flex: 1 0 auto; display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 142px; padding: 14px 0; border: 0; border-left: 1px solid rgba(255, 195, 101, 0.55); background: transparent; color: #fff; font: 400 14px/1.2 var(--font-roobert); cursor: pointer; }
+.dasha-track button:first-child { border-left: 0; }
+.dasha-track img, .dasha-track .dasha-node { width: 46px; height: 46px; margin-bottom: 6px; object-fit: contain; }
+.dasha-track .is-short img, .dasha-track .is-short .dasha-node { width: 30px; height: 30px; }
+.dasha-track .is-short { font-size: 12px; }
+.dasha-track strong { font-weight: 600; }
+.dasha-track span:not(.dasha-node) { color: #c3cbe0; font-variant-numeric: tabular-nums; }
+.dasha-track button[aria-pressed='true'] { background: var(--sun); color: #1c1305; }
+.dasha-track button[aria-pressed='true'] span:not(.dasha-node) { color: #1c1305; }
+.dasha-track button[aria-pressed='true'] .dasha-node { border-color: #1c1305; }
+.dasha-track button:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+.dasha-track i { position: absolute; top: 0; width: 18px; height: 11px; margin-left: -9px; background: #fff; clip-path: polygon(0 0, 100% 0, 50% 100%); pointer-events: none; }
+.dasha-track button[aria-pressed='true'] i { background: #1c1305; }
+/* The picture has a dark halo that only suits a night sky */
+.dasha .is-sun { clip-path: circle(38%); transform: scale(1.25); }
+@media (hover: hover) { .dasha-track button[aria-pressed='false']:hover { background: #1a2a50; } }
+.dasha-hint { margin-top: 10px; font-size: 14px; color: #55524d; }
+
+.dasha-open { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 26px; font-size: 16px; line-height: 1.55; }
+.dasha-open > div:first-child { display: grid; gap: 12px; align-content: start; }
+.dasha-dates { font-size: 15px; color: #55524d; }
+.dasha-open h4 { font: 600 15px var(--font-roobert); margin-bottom: 8px; }
+.dasha-open ol { list-style: none; margin: 0; padding: 0; }
+.dasha-open li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 9px 12px; border-top: 1px solid #ddd8cf; font-size: 15px; }
+.dasha-open li span { grid-column: 1; font-size: 14px; color: #55524d; }
+.dasha-open li time { grid-column: 2; grid-row: 1; font-variant-numeric: tabular-nums; }
+.dasha-open li.is-now { background: #fff3dc; border-radius: 10px; }
+.dasha-open em { margin-left: 8px; font-style: normal; font-weight: 500; font-size: 13px; }
+
+@media (min-width: 800px) {
+  .dasha-open { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+}

@@ -27,6 +27,12 @@ for (const [planet, list] of Object.entries(houses.planets)) {
     if (note.classical) add('House wheel', item, `Paraphrase of ch. XX st. ${note.verse}`, note.classical);
   }
 }
+const dasha = JSON.parse(readFileSync('src/data/dashaThemes.json', 'utf8'));
+for (const [lord, text] of Object.entries(dasha.lords)) {
+  add('Dasha', `${lord} period`, 'Theme', text.theme);
+  add('Dasha', `${lord} period`, 'About', text.about);
+  add('Dasha', `${lord} period`, 'Question', text.ask);
+}
 
 const csv = rows.map((r) => r.map((v) => `"${String(v).replaceAll('"', '""')}"`).join(',')).join('\r\n');
 mkdirSync('review', { recursive: true });
