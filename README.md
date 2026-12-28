@@ -10,6 +10,7 @@ It is for entertainment and personal reflection only. It does not predict events
 - **Birth details** with optional time and a searchable list of about 34,000 cities
 - **Six traditions** compared side by side: Western, Vedic sidereal, Chinese, Numerology, Mayan and Celtic
 - **3D globe and 2D chart** of the planets and signs
+- **Kundli** in North and South Indian styles, with the rising sign, nine grahas, houses and birth stars
 - **House wheel** with sign and planet explanations and their sources
 - **Accounts** with email or Google sign-in, a private journal and account deletion
 - **Guest mode** that keeps everything in the browser

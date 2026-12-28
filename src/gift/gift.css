@@ -96,6 +96,6 @@
   .studio-sky { grid-template-columns: 1fr 1fr; align-items: center; }
   .studio-desk { grid-template-columns: 1fr 1fr; gap: 56px; }
   .studio-write { position: sticky; top: 24px; align-self: start; }
-  .studio-book { grid-column: 1 / -1; }
+  .studio-kundli, .studio-book { grid-column: 1 / -1; }
 }
 .reduced-motion .gift *, .reduced-motion .gift { animation: none !important; transition: none !important; }

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { DateFields } from '../components/DateFields';
+import { Kundli } from '../components/Kundli';
 import { OracleLogo } from '../components/OracleLogo';
 import { PlaceSelect } from '../components/PlaceSelect';
 import { SkyBackdrop } from '../components/SkyBackdrop';
@@ -127,6 +128,10 @@ export const Studio: React.FC<StudioProps> = ({ userId, onReplay, onBack }) => {
       </section>
 
       <div className="studio-desk">
+        <div className="studio-kundli">
+          <Kundli birthInput={birth} title={name.trim() ? `${name.trim()}’s kundli` : 'Their kundli'} />
+        </div>
+
         <section aria-labelledby="clues-heading">
           <h2 id="clues-heading">What the sky offers</h2>
           <p>Traditional meanings to start from. Pick the ones that feel right, then make them yours.</p>

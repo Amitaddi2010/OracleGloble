@@ -145,7 +145,7 @@ export const NAKSHATRAS: readonly string[] = [
   'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati',
 ];
 
-const VEDIC_RASHI_SHORT: readonly string[] = [
+export const VEDIC_RASHI_SHORT: readonly string[] = [
   'Mesha', 'Vrishabha', 'Mithuna', 'Karka', 'Simha', 'Kanya',
   'Tula', 'Vrishchika', 'Dhanu', 'Makara', 'Kumbha', 'Meena',
 ];
@@ -553,7 +553,7 @@ export interface SuryaLagnaChart {
   }>;
 }
 
-const HOUSE_DOMAINS: readonly string[] = [
+export const HOUSE_DOMAINS: readonly string[] = [
   'Identity & bearing',
   'Resources & craft',
   'Communication & siblings',

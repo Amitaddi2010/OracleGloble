@@ -18,7 +18,7 @@ const ELEMENTS = [
 ] as const;
 
 /** What astrology traditionally links with each body, in plain words. */
-const BODY_THEMES: Record<string, { color: string; theme: string }> = {
+export const BODY_THEMES: Record<string, { color: string; theme: string }> = {
   sun: { color: '#b4530f', theme: 'identity and confidence' },
   moon: { color: '#4b6584', theme: 'feelings and comfort' },
   mercury: { color: '#2f7d4f', theme: 'thinking and speaking' },
@@ -28,6 +28,8 @@ const BODY_THEMES: Record<string, { color: string; theme: string }> = {
   saturn: { color: '#3b3f5c', theme: 'patience and responsibility' },
   uranus: { color: '#0f766e', theme: 'change and new ideas' },
   neptune: { color: '#4338ca', theme: 'imagination and ideals' },
+  rahu: { color: '#44403c', theme: 'ambition and new territory' },
+  ketu: { color: '#7c5c46', theme: 'letting go and insight' },
 };
 
 const SIZE = 440;
@@ -59,7 +61,7 @@ function bodyPosition(houseIndex: number, i: number, count: number) {
   return toXY(houseIndex * 30 + 15 + offset, 134 - row * 23);
 }
 
-const PlanetInHouseNote: React.FC<{ bodyId: string; house: number }> = ({ bodyId, house }) => {
+export const PlanetInHouseNote: React.FC<{ bodyId: string; house: number }> = ({ bodyId, house }) => {
   const note = planetInHouse(bodyId, house);
   if (!note) return <p className="surya-note-small">Not covered by the classical text.</p>;
   return (
