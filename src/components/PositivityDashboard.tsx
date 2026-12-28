@@ -4,16 +4,19 @@ import { getPlanetByWeekday } from '../data/planets';
 import {
   emptyHabits,
   getRecentConstellation,
-  todayKey,
   type DailyHabitState,
   type UserProfile,
 } from '../engine/auth';
 import { CRISIS_SUPPORT_MESSAGE, isCrisisMessage } from '../engine/crisis';
 import type { BirthInput, MatchedTraditionResult, RankedThemeResult, ThemeKey, TraditionKey } from '../engine/types';
+import type { DashTab } from '../engine/route';
+import { useToday } from '../engine/useToday';
 import { BirthDateForm } from './BirthDateForm';
 import { birthTimeLabel } from '../engine/birthTime';
 import { CompareDates } from './CompareDates';
+import { CrashScreen } from './CrashScreen';
 import { Dasha } from './Dasha';
+import { ErrorBoundary } from './ErrorBoundary';
 import { computeDailyReading } from '../engine/dailyGuidance';
 import { Kundli } from './Kundli';
 import { MoonDisc } from './MoonDisc';
@@ -52,8 +55,6 @@ interface PositivityData {
 }
 
 const POSITIVITY = positivityRaw as PositivityData;
-
-export type DashTab = 'today' | 'atlas' | 'traditions' | 'research' | 'tools';
 
 interface PositivityDashboardProps {
   tab: DashTab;
@@ -142,7 +143,7 @@ export const PositivityDashboard: React.FC<PositivityDashboardProps> = ({
   const [selectedStarIdx, setSelectedStarIdx] = useState<number>(29);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
-  const today = todayKey();
+  const today = useToday();
   // Always pin "Today & Positivity" checklist to the actual calendar day (never drifts when browsing other planets!)
   const realTodayWeekday = new Date().getDay();
   const todayPlanet = getPlanetByWeekday(realTodayWeekday);
@@ -170,7 +171,7 @@ export const PositivityDashboard: React.FC<PositivityDashboardProps> = ({
       label: i === 29 ? 'Today' : `Day ${i + 1}`,
     }));
     return arr;
-  }, [user, completedCount]);
+  }, [user, completedCount, today]);
 
   const starsLit = constellation.filter((d) => d.count > 0).length;
 
@@ -213,7 +214,7 @@ export const PositivityDashboard: React.FC<PositivityDashboardProps> = ({
     setThought('');
   };
 
-  const reading = useMemo(() => computeDailyReading(birthInput, rankedThemes), [birthInput, rankedThemes]);
+  const reading = useMemo(() => computeDailyReading(birthInput, rankedThemes), [birthInput, rankedThemes, today]);
   const [shareNote, setShareNote] = useState('');
   const shareReading = async () => {
     const text = `${reading.headline} ${reading.simpleMeaning}`;
@@ -291,7 +292,8 @@ export const PositivityDashboard: React.FC<PositivityDashboardProps> = ({
       </nav>
 
       <main className="dash-main">
-        {/* Active Dashboard View */}
+        {/* A crash in one tab leaves the others working */}
+        <ErrorBoundary key={tab} fallback={<CrashScreen inTab />}>
         {tab === 'today' && (
           <div className="band band-paper">
             <div className="container dash-today-stack">
@@ -536,6 +538,7 @@ export const PositivityDashboard: React.FC<PositivityDashboardProps> = ({
             </div>
           </div>
         )}
+        </ErrorBoundary>
       </main>
 
       <footer className="site-footer">

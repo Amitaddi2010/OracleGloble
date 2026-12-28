@@ -1,9 +1,9 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { AuthScreen } from './components/AuthScreen';
-import { GlobeErrorBoundary } from './components/GlobeErrorBoundary';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { OracleGlobe2D } from './components/OracleGlobe2D';
 import { LandingPage } from './components/LandingPage';
-import { PositivityDashboard, type DashTab } from './components/PositivityDashboard';
+import { PositivityDashboard } from './components/PositivityDashboard';
 import {
   calculateAllTraditions,
   clampBirthInput,
@@ -28,6 +28,8 @@ import {
 } from './engine/auth';
 import { clearGift, giftRoleFor, giftSeen, markGiftSeen, type GiftRole } from './gift/access';
 import { rankThemes } from './engine/ranking';
+import { parseRoute, routeHash, routeTitle, type DashTab, type Route } from './engine/route';
+import { useToday } from './engine/useToday';
 import type { Mood } from './engine/checkin';
 import { decodePlace, encodePlace } from './data/places';
 import type { BirthInput, ThemeKey, TraditionKey } from './engine/types';
@@ -45,7 +47,7 @@ const STORAGE_KEY = 'oracle-globe-local-v1';
 const DEFAULT_BIRTH: BirthInput = { year: 1994, month: 5, day: 18 };
 const WEIGHT_KEYS: TraditionKey[] = ['western', 'vedic', 'chinese', 'numerology', 'mayan', 'celtic'];
 
-type AppView = 'landing' | 'auth' | 'dashboard' | 'studio';
+const PAGE_TITLE = document.title;
 
 function parseHashState(): {
   birth?: BirthInput;
@@ -85,17 +87,19 @@ function parseHashState(): {
   }
 }
 
+function hasStoredState(): boolean {
+  try {
+    return localStorage.getItem(STORAGE_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
+/** This person's own details on this device, never a shared link's. */
 function loadStoredState(): {
   birth: BirthInput;
   weights: Record<TraditionKey, number>;
 } {
-  const fromHash = parseHashState();
-  if (fromHash.birth) {
-    return {
-      birth: fromHash.birth,
-      weights: fromHash.weights ?? { ...DEFAULT_USER_WEIGHTS },
-    };
-  }
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return { birth: DEFAULT_BIRTH, weights: { ...DEFAULT_USER_WEIGHTS } };
@@ -120,15 +124,25 @@ function loadStoredState(): {
 }
 
 export default function App() {
-  const initial = useMemo(() => loadStoredState(), []);
-  const hasExplicitHash = useMemo(() => typeof window !== 'undefined' && Boolean(parseHashState().birth), []);
+  const [initial] = useState(() => {
+    const shared = parseHashState();
+    const own = loadStoredState();
+    return {
+      birth: shared.birth ?? own.birth,
+      weights: shared.birth ? (shared.weights ?? { ...DEFAULT_USER_WEIGHTS }) : own.weights,
+      sharedHash: shared.birth ? window.location.hash : null,
+      // Read before anything is written, so a first visit counts as having none
+      hasOwn: hasStoredState(),
+    };
+  });
+  const hasExplicitHash = initial.sharedHash !== null;
 
-  const [view, setView] = useState<AppView>('landing');
-  const [dashTab, setDashTab] = useState<DashTab>('today');
-  const [authMode, setAuthMode] = useState<'signin' | 'signup'>('signup');
+  const [route, setRoute] = useState<Route>(() => parseRoute(window.location.hash) ?? { view: 'landing' });
+  const { view } = route;
+  const dashTab: DashTab = route.view === 'dashboard' ? route.tab : 'today';
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(null);
   const [accountNotice, setAccountNotice] = useState<string | null>(null);
-  // While a shared #d= link is open, edits must not be written to the signed-in profile
+  // While a shared #d= link is open, nothing may be written over the person's own details
   const [isSharedView, setIsSharedView] = useState(hasExplicitHash);
   const [guestHabits, setGuestHabits] = useState<DailyHabitState>(() => emptyHabits());
 
@@ -136,6 +150,16 @@ export default function App() {
   const [userWeights, setUserWeights] = useState<Record<TraditionKey, number>>(initial.weights);
   const [selectedTheme, setSelectedTheme] = useState<ThemeKey | null>(null);
   const [weekdayIdx, setWeekdayIdx] = useState<number>(() => new Date().getDay());
+
+  // A new day starts with a clean list and its own planet
+  const today = useToday();
+  const [shownDay, setShownDay] = useState(today);
+  if (shownDay !== today) {
+    setShownDay(today);
+    setGuestHabits(emptyHabits());
+    setWeekdayIdx(new Date().getDay());
+  }
+
   const [use2D, setUse2D] = useState(false);
   const [webglReason, setWebglReason] = useState<string | undefined>(undefined);
   const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
@@ -152,6 +176,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (isSharedView) return;
     try {
       localStorage.setItem(
         STORAGE_KEY,
@@ -160,15 +185,49 @@ export default function App() {
     } catch {
       // Ignore storage quota or private mode failures
     }
-  }, [birthInput, userWeights]);
+  }, [birthInput, userWeights, isSharedView]);
+
+  /** Opens a screen and gives it a place in the browser's history. */
+  const navigate = useCallback((next: Route, replace = false) => {
+    setRoute(next);
+    const hash = routeHash(next);
+    if (hash !== window.location.hash) {
+      window.history[replace ? 'replaceState' : 'pushState'](null, '', `${window.location.pathname}${hash}`);
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
+  const endSharedView = useCallback(() => {
+    setIsSharedView(false);
+    if (parseHashState().birth) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  }, []);
+
+  // Back, Forward, or an address typed into the same tab
+  useEffect(() => {
+    const onMove = () => {
+      const { hash } = window.location;
+      if (parseHashState().birth && !(isSharedView && hash === initial.sharedHash)) {
+        // Another shared link: start again with it
+        window.location.reload();
+        return;
+      }
+      setRoute(parseRoute(hash) ?? { view: 'landing' });
+    };
+    window.addEventListener('popstate', onMove);
+    return () => window.removeEventListener('popstate', onMove);
+  }, [isSharedView, initial]);
 
   const handleChangeBirth = useCallback((next: BirthInput) => {
     setBirthInput(next);
+    // With nothing of their own saved, typing a date makes it theirs
+    if (isSharedView && !currentUser && !initial.hasOwn) endSharedView();
     if (currentUser && !isSharedView) {
       const updated = updateUserBirthInput(currentUser.id, next);
       if (updated) setCurrentUser(updated);
     }
-  }, [currentUser, isSharedView]);
+  }, [currentUser, isSharedView, initial, endSharedView]);
 
   const matches = useMemo(
     () => calculateAllTraditions(birthInput, userWeights),
@@ -241,17 +300,8 @@ export default function App() {
   }, [birthInput, userWeights]);
 
   const openAuth = useCallback((mode: 'signin' | 'signup') => {
-    setAuthMode(mode);
-    setView('auth');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, []);
-
-  const endSharedView = useCallback(() => {
-    setIsSharedView(false);
-    if (window.location.hash) {
-      window.history.replaceState(null, '', window.location.pathname);
-    }
-  }, []);
+    navigate({ view: 'auth', mode });
+  }, [navigate]);
 
   const restoreOwnProfile = useCallback((user: UserProfile) => {
     endSharedView();
@@ -260,13 +310,23 @@ export default function App() {
     setSelectedTheme(null);
   }, [endSharedView]);
 
-  // The dashboard is personal, so a signed-in user always sees their own data there
+  const restoreOwn = useCallback(() => {
+    if (currentUser) {
+      restoreOwnProfile(currentUser);
+      return;
+    }
+    const own = loadStoredState();
+    endSharedView();
+    setBirthInput(own.birth);
+    setUserWeights(own.weights);
+    setSelectedTheme(null);
+  }, [currentUser, restoreOwnProfile, endSharedView]);
+
+  // The dashboard is personal, so people with details of their own always see those there
   const openDashboard = useCallback((tab: DashTab = 'today') => {
-    setDashTab(tab);
-    if (currentUser && isSharedView) restoreOwnProfile(currentUser);
-    setView('dashboard');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [currentUser, isSharedView, restoreOwnProfile]);
+    if (isSharedView && (currentUser || initial.hasOwn)) restoreOwn();
+    navigate({ view: 'dashboard', tab });
+  }, [currentUser, isSharedView, initial, restoreOwn, navigate]);
 
   // problem 2: nothing personal may survive sign-out or account deletion
   const resetToAnonymous = useCallback(() => {
@@ -276,17 +336,15 @@ export default function App() {
     setSelectedTheme(null);
     setBirthInput(DEFAULT_BIRTH);
     setUserWeights({ ...DEFAULT_USER_WEIGHTS });
-    setView('landing');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [endSharedView]);
+    navigate({ view: 'landing' }, true);
+  }, [endSharedView, navigate]);
 
   const handleAuthSuccess = useCallback((user: UserProfile) => {
     setCurrentUser(user);
     restoreOwnProfile(user);
-    setDashTab('today');
-    setView('dashboard');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [restoreOwnProfile]);
+    // Replaces the sign-in page, so Back does not return to it
+    navigate({ view: 'dashboard', tab: 'today' }, true);
+  }, [restoreOwnProfile, navigate]);
 
   const handleSignOut = useCallback(() => {
     resetToAnonymous();
@@ -302,15 +360,23 @@ export default function App() {
       setCurrentUser(user);
       if (hasExplicitHash) return;
       restoreOwnProfile(user);
-      setView((v) => (v === 'landing' ? 'dashboard' : v));
+      const here = parseRoute(window.location.hash);
+      if (!here || here.view === 'auth') navigate({ view: 'dashboard', tab: 'today' }, true);
     });
     return () => {
       cancelled = true;
     };
-  }, [hasExplicitHash, restoreOwnProfile]);
+  }, [hasExplicitHash, restoreOwnProfile, navigate]);
 
   const [giftRole, setGiftRole] = useState<GiftRole | null>(null);
   const [giftOpen, setGiftOpen] = useState(false);
+
+  // Without a studio, that address shows Today
+  const pageTitle = routeTitle(view === 'studio' && !giftRole ? { view: 'dashboard', tab: 'today' } : route);
+  useEffect(() => {
+    document.title = pageTitle ? `${pageTitle} · Oracle Globe` : PAGE_TITLE;
+  }, [pageTitle]);
+
   const userId = currentUser?.id;
   const userEmail = currentUser?.email;
   useEffect(() => {
@@ -335,9 +401,8 @@ export default function App() {
 
   const openStudio = useCallback(() => {
     closeGift();
-    setView('studio');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [closeGift]);
+    navigate({ view: 'studio' });
+  }, [closeGift, navigate]);
 
   const handleSaveCheckin = useCallback((dateKey: string, mood: Mood) => {
     if (!currentUser) return;
@@ -385,7 +450,7 @@ export default function App() {
   const globeNode = use2D ? (
     globeFallback2D
   ) : (
-    <GlobeErrorBoundary fallback={globeFallback2D}>
+    <ErrorBoundary fallback={globeFallback2D}>
       <Suspense fallback={globeFallback2D}>
         <OracleGlobe3D
           rankedThemes={rankedThemes}
@@ -396,25 +461,21 @@ export default function App() {
           onWebGLUnavailable={handleWebGLUnavailable}
         />
       </Suspense>
-    </GlobeErrorBoundary>
+    </ErrorBoundary>
   );
 
   // Route 1: Sign In / Sign Up screen
-  if (view === 'auth') {
+  if (route.view === 'auth') {
     return (
       <div className={`monopo-shell${reducedMotion ? ' reduced-motion' : ''}`}>
         <AuthScreen
-          initialMode={authMode}
-          defaultBirth={birthInput}
+          key={route.mode}
+          initialMode={route.mode}
+          // Never offer a friend's shared date as this person's own
+          defaultBirth={isSharedView ? loadStoredState().birth : birthInput}
           onSuccess={handleAuthSuccess}
-          onGuestContinue={() => {
-            setView('dashboard');
-            window.scrollTo({ top: 0, behavior: 'instant' });
-          }}
-          onBackToLanding={() => {
-            setView('landing');
-            window.scrollTo({ top: 0, behavior: 'instant' });
-          }}
+          onGuestContinue={() => openDashboard()}
+          onBackToLanding={() => navigate({ view: 'landing' })}
         />
       </div>
     );
@@ -467,10 +528,7 @@ export default function App() {
         )}
         <PositivityDashboard
           tab={dashTab}
-          onChangeTab={(tab) => {
-            setDashTab(tab);
-            window.scrollTo({ top: 0, behavior: 'instant' });
-          }}
+          onChangeTab={(tab) => navigate({ view: 'dashboard', tab })}
           user={currentUser}
           onOpenStudio={giftRole ? openStudio : undefined}
           guestHabits={guestHabits}
@@ -497,10 +555,7 @@ export default function App() {
           shareUrlBuilder={shareUrlBuilder}
           onOpenAuth={openAuth}
           onSignOut={handleSignOut}
-          onViewLanding={() => {
-            setView('landing');
-            window.scrollTo({ top: 0, behavior: 'instant' });
-          }}
+          onViewLanding={() => navigate({ view: 'landing' })}
           globeNode={globeNode}
         />
       </div>
@@ -513,7 +568,8 @@ export default function App() {
       <LandingPage
         userName={currentUser?.name ?? null}
         isSharedView={isSharedView}
-        onLeaveSharedView={() => currentUser && restoreOwnProfile(currentUser)}
+        hasOwn={Boolean(currentUser) || initial.hasOwn}
+        onLeaveSharedView={restoreOwn}
         birthInput={birthInput}
         onChangeBirth={handleChangeBirth}
         rankedThemes={rankedThemes}

@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { computeDailyReading, type DailyReading } from '../engine/dailyGuidance';
+import { useToday } from '../engine/useToday';
 import type { BirthInput, RankedThemeResult } from '../engine/types';
 
 interface TodayReadingCardProps {
@@ -54,9 +55,11 @@ export const TodayReadingCard: React.FC<TodayReadingCardProps> = ({
   rankedBlueprint,
   compact = false,
 }) => {
+  const today = useToday();
   const reading = useMemo(
     () => computeDailyReading(birthInput, rankedBlueprint),
-    [birthInput, rankedBlueprint],
+    // A new day needs a new reading
+    [birthInput, rankedBlueprint, today],
   );
   return <TodayReadingView reading={reading} compact={compact} />;
 };

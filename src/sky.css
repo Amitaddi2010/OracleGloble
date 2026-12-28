@@ -285,3 +285,11 @@
 .gift-wait { min-height: 100svh; background: #060a19; }
 
 .trad-meta summary { min-height: 32px; cursor: pointer; font-size: 14px; }
+
+/* When something stops working */
+.crash { min-height: 100svh; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 32px 20px; background: linear-gradient(#0b1428, #1a2f58); color: #fff; text-align: center; font-size: 17px; line-height: 1.5; }
+.crash h1, .crash h2 { font: 400 clamp(2rem, 8vw, 3.2rem)/1.1 var(--font-display); text-wrap: balance; }
+.crash p { max-width: 38ch; }
+.crash a { display: inline-flex; align-items: center; text-decoration: none; }
+.crash > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
+.crash-tab { min-height: 60svh; }

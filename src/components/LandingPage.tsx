@@ -16,6 +16,8 @@ const MOMENTS = [
 interface LandingPageProps {
   userName: string | null;
   isSharedView: boolean;
+  /** Whether there are own details to go back to */
+  hasOwn: boolean;
   onLeaveSharedView: () => void;
   birthInput: BirthInput;
   onChangeBirth: (next: BirthInput) => void;
@@ -91,7 +93,7 @@ export const LandingPage: React.FC<LandingPageProps> = (props) => {
           <SkyDial birthInput={birthInput} />
 
           <div className="land-form">
-            {props.isSharedView && userName && (
+            {props.isSharedView && props.hasOwn && (
               <p role="status">
                 This is a shared date. Your own is unchanged.{' '}
                 <button type="button" className="solo-clear-btn" onClick={props.onLeaveSharedView}>Back to mine</button>

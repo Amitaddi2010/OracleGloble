@@ -7,12 +7,16 @@ import '@fontsource/im-fell-english/latin-400.css';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import { CrashScreen } from './components/CrashScreen';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import './index.css';
 import './sky.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <App />
+    <ErrorBoundary fallback={<CrashScreen />}>
+      <App />
+    </ErrorBoundary>
   </React.StrictMode>,
 );
 
