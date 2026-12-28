@@ -252,7 +252,7 @@ export const PositivityDashboard: React.FC<PositivityDashboardProps> = ({
             </div>
             <div className="app-hero-words">
               <p className="app-greeting">
-                {getGreeting()}{user ? `, ${user.name}` : ''}.{' '}
+                {getGreeting()}{user ? <>, <strong className="app-name">{user.name}</strong></> : '. '}
                 {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}
               </p>
               <h1>{reading.headline}</h1>

@@ -1,6 +1,7 @@
 // Writes every reading text to one spreadsheet file for an astrologer to review.
 // Usage: npm run export:review
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { DAY_AHEAD, DAY_TONES } from '../src/engine/dayAhead.ts';
 import { ACTIONS, MOON_PLACES, STAR_TONES } from '../src/engine/dailyContent.ts';
 
 const rows = [['Set', 'Item', 'Field', 'Current text', 'OK? (yes/no)', 'Suggested change']];
@@ -10,8 +11,15 @@ MOON_PLACES.forEach((p, i) => {
   const item = `Moon ${i + 1} from birth Moon sign`;
   add('Daily: Moon position', item, 'About', p.about);
   add('Daily: Moon position', item, 'Meaning', p.meaning);
+  const d = DAY_AHEAD[i];
+  add('Daily: Moon position', item, 'Work and study', d.work);
+  add('Daily: Moon position', item, 'Love and family', d.people);
+  add('Daily: Moon position', item, 'Energy and mood', d.energy);
+  add('Daily: Moon position', item, 'Good for', d.goodFor.join('; '));
+  add('Daily: Moon position', item, 'Go easy on', d.goEasyOn.join('; '));
   p.headlines.forEach((h, n) => add('Daily: Moon position', item, `Headline ${n + 1}`, h));
 });
+for (const t of Object.values(DAY_TONES)) add('Daily: day label', t.title, 'Text', t.text);
 STAR_TONES.forEach((s, i) => {
   add('Daily: birth star', `Step ${i + 1} of 9`, 'What to expect', s.expect);
   add('Daily: birth star', `Step ${i + 1} of 9`, 'Nudge', s.nudge);

@@ -1,6 +1,8 @@
 import { EclipticGeoMoon, MoonPhase } from 'astronomy-engine';
 import { clampBirthInput, computeLahiriAyanamsa, computeVedicMoon } from './astroCalc';
 import type { DailyHabitState } from './auth';
+import { DAY_AHEAD, DAY_TONES, dayTone, type DayAhead } from './dayAhead';
+import { computeDasha, periodAt, type DashaLord } from './dasha';
 import { ACTIONS, MOON_PLACES, STAR_TONES, type DailyAction } from './dailyContent';
 import type { BirthInput, RankedThemeResult, ThemeKey } from './types';
 
@@ -31,9 +33,25 @@ export interface DailyReading {
   gentleNudge: string;
   /** Three choices; doing any one is enough */
   actions: DailyAction[];
+  /** The day in one label, from two traditional counts */
+  tone: { title: string; text: string };
+  ahead: DayAhead;
+  /** The Moon's sign today: one stretch, or two when it changes sign during the day */
+  moonPath: MoonStretch[];
+  tomorrow: { headline: string; tone: string };
+  /** The dasha running today, or null when the birth details leave it uncertain */
+  period: DashaLord | null;
   /** Set when a missing birth time leaves the Moon sign uncertain */
   birthTimeNote: string | null;
   areas: DailyAreaReading[];
+}
+
+export interface MoonStretch {
+  /** Null at the start of the day */
+  from: Date | null;
+  /** 0 = Mesha (Aries) */
+  signIndex: number;
+  about: string;
 }
 
 function mod(n: number, m: number): number {
@@ -97,6 +115,53 @@ function pickActions(theme: ThemeKey, dayNumber: number): DailyAction[] {
   return habits.map((habit) => ({ habit, text: ACTIONS[habit][dayNumber % ACTIONS[habit].length] }));
 }
 
+/** The Moon's sidereal longitude (Lahiri) at an instant. */
+function siderealMoon(when: Date): number {
+  const ayanamsa = computeLahiriAyanamsa(when.getFullYear(), when.getMonth() + 1, when.getDate());
+  return mod(EclipticGeoMoon(when).lon - ayanamsa, 360);
+}
+
+const STAR_SPAN = 360 / 27;
+const signOf = (lon: number) => Math.floor(lon / 30);
+const starOf = (lon: number) => Math.floor(lon / STAR_SPAN);
+
+/** What the noon Moon says for a calendar day, given the birth Moon. */
+function readMoon(year: number, month: number, day: number, natalLon: number) {
+  // Noon on the reader's calendar day, so one day always gives one reading
+  const noon = new Date(year, month, day, 12);
+  const dayNumber = Math.round(Date.UTC(year, month, day) / 86_400_000);
+  const lon = siderealMoon(noon);
+  const house = mod(signOf(lon) - signOf(natalLon), 12);
+  const star = mod(starOf(lon) - starOf(natalLon), 27) % 9;
+  const { headlines } = MOON_PLACES[house];
+  return {
+    noon, dayNumber, house, star,
+    headline: headlines[dayNumber % headlines.length],
+    tone: DAY_TONES[dayTone(house, star)],
+  };
+}
+
+/** The sign or signs the Moon passes through on a day. It never crosses two borders in 24 hours. */
+function moonPathFor(year: number, month: number, day: number, natalLon: number): MoonStretch[] {
+  const start = new Date(year, month, day);
+  const end = new Date(year, month, day + 1);
+  const stretch = (from: Date | null, signIndex: number): MoonStretch => ({
+    from, signIndex, about: MOON_PLACES[mod(signIndex - signOf(natalLon), 12)].about,
+  });
+  const first = signOf(siderealMoon(start));
+  const last = signOf(siderealMoon(new Date(end.getTime() - 1)));
+  if (first === last) return [stretch(null, first)];
+
+  let lo = start.getTime();
+  let hi = end.getTime() - 1;
+  while (hi - lo > 30_000) {
+    const mid = (lo + hi) / 2;
+    if (signOf(siderealMoon(new Date(mid))) === first) lo = mid;
+    else hi = mid;
+  }
+  return [stretch(null, first), stretch(new Date(hi), last)];
+}
+
 /**
  * A daily reflection from the Moon's position today, counted from your birth
  * Moon sign and birth star (Vedic, Lahiri). The same inputs always give the same
@@ -110,24 +175,15 @@ export function computeDailyReading(
   const safeBirth = clampBirthInput(birthInput);
   const dateKey = `${targetDate.getFullYear()}-${String(targetDate.getMonth() + 1).padStart(2, '0')}-${String(targetDate.getDate()).padStart(2, '0')}`;
 
-  // Noon on the reader's calendar day, so one day always gives one reading
-  const noon = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate(), 12);
-  const dayNumber = Math.round(
-    Date.UTC(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate()) / 86_400_000,
-  );
+  const ymd = [targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate()] as const;
+  const natal = computeVedicMoon(safeBirth);
+  const { noon, dayNumber, house, star: tone, headline, tone: toneText } = readMoon(...ymd, natal.siderealLon);
+  const tomorrow = readMoon(ymd[0], ymd[1], ymd[2] + 1, natal.siderealLon);
 
   const phaseDeg = MoonPhase(noon);
   const illumPct = Math.round(((1 - Math.cos((phaseDeg * Math.PI) / 180)) / 2) * 100);
   const moonMeta = getMoonPhaseMeta(phaseDeg);
 
-  const ayanamsa = computeLahiriAyanamsa(
-    targetDate.getFullYear(), targetDate.getMonth() + 1, targetDate.getDate(),
-  );
-  const transit = mod(EclipticGeoMoon(noon).lon - ayanamsa, 360);
-  const natal = computeVedicMoon(safeBirth);
-  const starSpan = 360 / 27;
-  const house = mod(Math.floor(transit / 30) - Math.floor(natal.siderealLon / 30), 12);
-  const tone = mod(Math.floor(transit / starSpan) - Math.floor(natal.siderealLon / starSpan), 27) % 9;
   const place = MOON_PLACES[house];
   const star = STAR_TONES[tone];
 
@@ -140,6 +196,11 @@ export function computeDailyReading(
         'The Moon changed position on your birth date. Adding your birth time may change this reading.';
     }
   }
+
+  const dasha = computeDasha(safeBirth, noon);
+  const period = dasha.unsure && dasha.unsure.lordsNow.length !== 1
+    ? null
+    : periodAt(dasha.periods, noon)?.lord ?? null;
 
   // The day's theme leads; the rest follow your birth blueprint
   const areas: DailyAreaReading[] = rankedBlueprint.map((rt) => {
@@ -162,12 +223,17 @@ export function computeDailyReading(
     moonAdvice: moonMeta.advice,
     mainTheme: place.theme,
     mainThemeLabel: areas.find((x) => x.key === place.theme)?.label ?? place.theme,
-    headline: place.headlines[dayNumber % place.headlines.length],
+    headline,
     simpleMeaning: place.meaning,
     why: `Today the Moon is in the ${ordinal(house + 1)} sign counted from your birth Moon sign, which astrology links with ${place.about}.`,
-    expect: `${star.expect} Your choices still shape the day.`,
+    expect: star.expect,
     gentleNudge: star.nudge,
     actions: pickActions(place.theme, dayNumber),
+    tone: toneText,
+    ahead: DAY_AHEAD[house],
+    moonPath: moonPathFor(...ymd, natal.siderealLon),
+    tomorrow: { headline: tomorrow.headline, tone: tomorrow.tone.title },
+    period,
     birthTimeNote,
     areas,
   };

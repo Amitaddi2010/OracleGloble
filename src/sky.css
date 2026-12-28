@@ -111,6 +111,7 @@
 @keyframes moon-rise { from { transform: translateY(60px); opacity: 0; } }
 .app-hero-words { text-shadow: 0 1px 16px rgba(5, 10, 25, 0.6); }
 .app-greeting { font-size: 15px; }
+.app-name { display: block; width: fit-content; max-width: 100%; margin: 2px 0 6px; font: 400 clamp(2rem, 7.4vw, 2.9rem)/1.1 var(--font-display); color: var(--sun); overflow-wrap: anywhere; }
 .app-hero h1 { font-size: clamp(2.3rem, 9.6vw, 4.4rem); margin: 6px 0 12px; }
 .app-hero-words > p:not(.app-greeting):not(.app-for) { font-size: 17px; line-height: 1.5; max-width: 46ch; }
 .app-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 18px 0 14px; font-size: 14px; }
@@ -130,11 +131,25 @@
 /* Today */
 .app-heading, .dash-today-stack .whisper-heading { font: 400 clamp(1.8rem, 7vw, 2.6rem)/1.1 var(--font-display); letter-spacing: 0; color: inherit; }
 .app-note { margin-top: 12px; font-size: 14px; color: #55524d; }
-.today-notes { display: grid; gap: 20px; }
-.today-notes h2 { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
-.today-notes p { font-size: 17px; line-height: 1.5; }
-.today-notes summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
-.today-notes details p { font-size: 15px; margin-bottom: 8px; color: #55524d; }
+.day-lead { margin-top: 10px; font-size: 18px; line-height: 1.5; max-width: 62ch; }
+.day-ahead h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.day-ahead p, .day-lists li { font-size: 17px; line-height: 1.5; }
+.day-areas { display: grid; gap: 22px; margin-top: 28px; }
+.day-lists { display: grid; gap: 22px; margin-top: 30px; padding: 24px 20px; border-radius: 16px; background: #fff1d8; }
+.day-lists ul { list-style: none; margin: 0; padding: 0; }
+.day-lists li { position: relative; padding-left: 28px; }
+.day-lists li::before { content: ''; position: absolute; left: 3px; top: 7px; width: 6px; height: 11px; border: solid #8a5a0a; border-width: 0 2px 2px 0; transform: rotate(42deg); }
+.day-lists .is-easy li::before { top: 12px; width: 13px; height: 0; border-width: 2px 0 0; transform: none; }
+.day-path { list-style: none; margin: 14px 0 0; padding: 6px 20px; border-radius: 16px; background: linear-gradient(#0c1734, #1a2f58); color: #fff; }
+.day-path li { display: grid; grid-template: 26px auto / 1fr auto; gap: 4px 14px; align-items: center; padding: 16px 0; }
+.day-path li + li { border-top: 1px solid rgba(255, 255, 255, 0.18); }
+.day-path p { grid-area: 2 / 1 / 3 / -1; font-size: 16px; }
+.day-path strong { display: block; font: 400 1.4rem/1.2 var(--font-display); }
+.day-path svg { grid-area: 1 / 2; width: 26px; height: 26px; color: var(--sun); }
+.day-when { grid-area: 1 / 1; color: var(--sun); font-size: 15px; font-weight: 600; }
+.day-period { margin-top: 22px; max-width: 62ch; }
+.day-ahead summary { min-height: 44px; margin-top: 10px; display: flex; align-items: center; cursor: pointer; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+.day-ahead details p { font-size: 15px; margin-bottom: 8px; color: #55524d; max-width: 70ch; }
 .action-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
 .action-row { display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 14px 18px; border: 1px solid #d5d8df; border-radius: 16px; font-size: 17px; line-height: 1.35; cursor: pointer; transition: background-color 0.3s; }
 .action-row input { appearance: none; flex: none; width: 30px; height: 30px; margin: 0; border: 1.5px solid #6b7285; border-radius: 50%; cursor: pointer; }
@@ -164,8 +179,12 @@
   .moment .sky-horizon { height: 60%; }
   .action-list { grid-template-columns: repeat(3, 1fr); }
   .action-row { height: 100%; align-items: flex-start; flex-direction: column; justify-content: space-between; min-height: 150px; }
-  .today-notes { grid-template-columns: 1fr 1fr; gap: 12px 40px; }
-  .today-notes details { grid-column: 1 / -1; }
+  .day-areas { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .day-lists { grid-template-columns: repeat(3, 1fr); gap: 32px; padding: 26px 28px; }
+  .day-path { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 10px 28px; }
+  .day-path li { align-content: start; }
+  .day-path li + li { border-top: 0; border-left: 1px solid rgba(255, 255, 255, 0.18); padding-left: 28px; }
+  .day-path li:not(:last-child) { padding-right: 28px; }
   .app-hero-grid { grid-template-columns: 1fr auto; align-items: center; gap: 40px; padding: 20px 36px 60px; }
   .app-moon { order: 2; }
   .moon-disc { width: clamp(190px, 27vw, 330px); }
